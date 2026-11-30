@@ -55,9 +55,9 @@
     .pin-input {
       width: 100%;
       padding: 14px;
-      font-size: 26px;
+      font-size: 28px;
       text-align: center;
-      letter-spacing: 6px;
+      letter-spacing: 8px;
       border: 2px solid var(--border);
       border-radius: 10px;
       outline: none;
@@ -165,6 +165,12 @@
     }
     .day-tab .dt-short { font-size: 13px; font-weight: 800; line-height: 1.1; }
     .day-tab .dt-date { font-size: 10px; color: var(--muted); margin-top: 2px; font-weight: 600; }
+    .day-tab.past {
+      background: #e2e8f0;
+      border-color: #cbd5e1;
+      color: #94a3b8;
+    }
+    .day-tab.past .dt-date { color: #94a3b8; }
     .day-tab.active {
       background: var(--primary);
       border-color: var(--primary);
@@ -172,6 +178,13 @@
       box-shadow: 0 2px 6px rgba(29, 78, 216, 0.25);
     }
     .day-tab.active .dt-date { color: #dbeafe; }
+    .day-tab.past.active {
+      background: #64748b;
+      border-color: #475569;
+      color: #fff;
+      box-shadow: none;
+    }
+    .day-tab.past.active .dt-date { color: #e2e8f0; }
     .day-tab.has-my::after {
       content: '';
       width: 6px;
@@ -182,7 +195,9 @@
       top: 4px;
       right: 4px;
     }
+    .day-tab.past.has-my::after { background: #94a3b8; }
     .day-tab.active.has-my::after { background: #6ee7b7; }
+    .day-tab.past.active.has-my::after { background: #e2e8f0; }
 
     /* Карточка дня */
     .day-card {
@@ -192,6 +207,9 @@
       margin-bottom: 14px;
       overflow: hidden;
     }
+    .day-card.day-archived {
+      border-color: #cbd5e1;
+    }
     .day-header {
       background: #f8fafc;
       border-bottom: 1px solid var(--border);
@@ -199,9 +217,26 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .day-card.day-archived .day-header {
+      background: #e2e8f0;
     }
     .day-title { font-weight: 800; font-size: 16px; color: var(--dark); }
+    .archive-badge {
+      display: inline-block;
+      background: #64748b;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
     .day-body { padding: 10px 12px; }
+    .day-card.day-archived .day-body { opacity: 0.88; }
 
     /* Цветовое разделение смен */
     .shift-box {
@@ -292,6 +327,12 @@
       padding-top: 8px;
       border-top: 1px solid rgba(15,23,42,0.08);
       align-items: center;
+    }
+
+    .clear-day-wrap {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed #cbd5e1;
     }
 
     /* Поле выпадающего списка с поиском */
@@ -495,12 +536,12 @@
 <div id="loginScreen" class="login-wrap">
   <div class="login-card">
     <h1 class="login-title">Дежурка</h1>
-    <p class="login-sub">Введите ваш цифровой пароль для входа</p>
-    <input type="tel" id="pinInput" class="pin-input" placeholder="••••" inputmode="numeric" pattern="[0-9]*" autocomplete="off">
+    <p class="login-sub">Введите ваш 4-значный цифровой пароль</p>
+    <input type="tel" id="pinInput" class="pin-input" placeholder="••••" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" oninput="this.value=this.value.replace(/\D/g,'').slice(0,4)">
     <button id="loginBtn" class="btn btn-primary btn-block" onclick="doLogin()">Войти</button>
     <p id="loginError" style="color:var(--danger);font-size:13px;margin:12px 0 0;font-weight:600;"></p>
   </div>
-  <div class="footer">Created by Sheriff ✡ Ver.004, december 2026</div>
+  <div class="footer">Created by Sheriff ✡ Ver.005, december 2026</div>
 </div>
 
 <!-- ОСНОВНОЕ ПРИЛОЖЕНИЕ -->
@@ -552,8 +593,8 @@
           <input type="text" id="editUserName" placeholder="Например: Мунко 019">
         </div>
         <div class="form-group">
-          <label>Пароль (только цифры, уникальный)</label>
-          <input type="text" id="editUserPin" inputmode="numeric" placeholder="Например: 4582">
+          <label>Пароль (ровно 4 цифры, уникальный)</label>
+          <input type="text" id="editUserPin" inputmode="numeric" maxlength="4" placeholder="Например: 0512" oninput="this.value=this.value.replace(/\D/g,'').slice(0,4)">
         </div>
         <div style="display:flex;gap:8px;margin-bottom:10px;">
           <div style="flex:1;">
@@ -585,7 +626,7 @@
           <span id="adminCounterBadge" class="badge badge-admin">Админов: 0 / 4</span>
         </div>
         <p style="font-size:12px;color:var(--muted);margin:0 0 10px;">
-          Роль «Админ» (не более 4 человек) даёт право записываться на любую смену в любой день через кнопку «+ Доп. смена».
+          Роль «Админ» (не более 4 человек) даёт право записываться в любую смену сверх лимита мест (под номером 11 и т.д.) по общим правилам.
         </p>
         <div class="inline-search-wrap">
           <span>🔍</span>
@@ -695,7 +736,7 @@
     </div>
   </div>
 
-  <div class="footer">Created by Sheriff ✡ Ver.004, december 2026</div>
+  <div class="footer">Created by Sheriff ✡ Ver.005, december 2026</div>
 </div>
 
 <!-- МОДАЛКА ПОДТВЕРЖДЕНИЯ ЗАПИСИ -->
@@ -709,45 +750,6 @@
     <div class="modal-actions">
       <button class="btn btn-outline" onclick="closeModal('confirmModal')">Отмена</button>
       <button id="confirmYesBtn" class="btn btn-success">Да, записаться</button>
-    </div>
-  </div>
-</div>
-
-<!-- МОДАЛКА ДОБАВЛЕНИЯ СТРОКИ (+ ДОП. СМЕНА) -->
-<div id="customModal" class="modal-backdrop hidden">
-  <div class="modal">
-    <h3 id="customModalTitle">Добавить смену (+)</h3>
-    <input type="hidden" id="customDate">
-    <div id="customDriverGroup" class="form-group hidden">
-      <label>Водитель</label>
-      <input type="hidden" id="customDriverValue" value="">
-      <button type="button" class="picker-trigger" id="customDriverTrigger" onclick="openDriverPicker('customDriverValue', 'customDriverTrigger')">
-        <span class="picker-placeholder">Выбрать водителя...</span>
-        <span class="picker-arrow">▾</span>
-      </button>
-    </div>
-    <div class="form-group">
-      <label>Быстрый выбор смены</label>
-      <select id="customPreset" onchange="applyCustomPreset()"></select>
-    </div>
-    <div class="form-group">
-      <label>Категория</label>
-      <select id="customCategory">
-        <option value="main">Основное дежурство</option>
-        <option value="podhvat">Подхват</option>
-      </select>
-    </div>
-    <div class="form-group">
-      <label>Название смены</label>
-      <input type="text" id="customShiftName" value="Дневное дежурство">
-    </div>
-    <div class="form-group">
-      <label>Время дежурства</label>
-      <input type="text" id="customShiftTime" value="06:00 - 18:00" placeholder="Например: 06:00 - 18:00">
-    </div>
-    <div class="modal-actions">
-      <button class="btn btn-outline" onclick="closeModal('customModal')">Отмена</button>
-      <button class="btn btn-prio" onclick="submitCustomBook()">Записать</button>
     </div>
   </div>
 </div>
@@ -786,24 +788,59 @@
   let activeTab = 'cur';
   let selectedDayCur = null;
   let selectedDayNext = 1;
-  let showPins = false;
+  let sessionCounter = 0;
+  let activeControllers = new Set();
 
   let pickerTargetValueId = null;
   let pickerTargetTriggerId = null;
 
-  async function apiCall(payload, retries = 3) {
+  function abortAllRequests() {
+    activeControllers.forEach(c => {
+      try { c.abort(); } catch (e) {}
+    });
+    activeControllers.clear();
+  }
+
+  async function apiCall(payload, retries = 2, timeoutMs = 12000) {
+    const mySession = sessionCounter;
     for (let attempt = 1; attempt <= retries; attempt++) {
+      if (mySession !== sessionCounter) {
+        const cancelErr = new Error('CANCELLED');
+        cancelErr.isCancelled = true;
+        throw cancelErr;
+      }
+      const controller = new AbortController();
+      activeControllers.add(controller);
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
       try {
         const res = await fetch(API_URL, {
           method: 'POST',
-          body: JSON.stringify(payload)
+          cache: 'no-store',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload),
+          signal: controller.signal
         });
+        clearTimeout(timer);
+        activeControllers.delete(controller);
+        if (mySession !== sessionCounter) {
+          const cancelErr = new Error('CANCELLED');
+          cancelErr.isCancelled = true;
+          throw cancelErr;
+        }
         return await res.json();
       } catch (err) {
+        clearTimeout(timer);
+        activeControllers.delete(controller);
+        if (mySession !== sessionCounter) {
+          const cancelErr = new Error('CANCELLED');
+          cancelErr.isCancelled = true;
+          throw cancelErr;
+        }
         if (attempt === retries) {
           throw new Error('Нет связи с сервером. Проверьте интернет и попробуйте снова.');
         }
-        await new Promise(r => setTimeout(r, 900 * attempt));
+        await new Promise(r => setTimeout(r, 700 * attempt));
       }
     }
   }
@@ -892,6 +929,16 @@
     return 'shift-day';
   }
 
+  function getTodayYMD(stateObj) {
+    if (stateObj && stateObj.todayDate) return stateObj.todayDate;
+    const offset = (stateObj && stateObj.settings && stateObj.settings.timezone_offset) ? Number(stateObj.settings.timezone_offset) : 8;
+    const d = new Date(((stateObj && stateObj.nowMs) || Date.now()) + offset * 3600000);
+    const y = d.getUTCFullYear();
+    const m = String(d.getUTCMonth() + 1).padStart(2, '0');
+    const day = String(d.getUTCDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
   function getTodayIsoDay(stateObj) {
     const offset = (stateObj.settings && stateObj.settings.timezone_offset) ? Number(stateObj.settings.timezone_offset) : 8;
     const localMs = (stateObj.nowMs || Date.now()) + offset * 3600000;
@@ -904,7 +951,7 @@
       if (e.key === 'Enter') doLogin();
     });
     if (currentPin) {
-      document.getElementById('pinInput').value = currentPin;
+      document.getElementById('pinInput').value = currentPin.slice(0, 4);
       const cachedRaw = localStorage.getItem('dezhurka_cache_' + currentPin);
       if (cachedRaw) {
         try {
@@ -924,19 +971,23 @@
   });
 
   async function doLogin(silent = false) {
-    const pin = document.getElementById('pinInput').value.trim();
+    const pin = document.getElementById('pinInput').value.replace(/\D/g, '').slice(0, 4);
     const errEl = document.getElementById('loginError');
     const btn = document.getElementById('loginBtn');
-    if (!pin) {
-      errEl.textContent = 'Введите пароль';
+    if (pin.length < 4) {
+      errEl.textContent = 'Введите 4-значный пароль';
       return;
     }
+
+    abortAllRequests();
+    sessionCounter++;
+
     errEl.textContent = '';
     btn.disabled = true;
     btn.textContent = 'Вход...';
 
     try {
-      const res = await apiCall({ action: 'login', pin });
+      const res = await apiCall({ action: 'login', pin }, 2, 12000);
       if (!res.ok) {
         errEl.textContent = res.error || 'Ошибка входа';
         if (silent) localStorage.removeItem('dezhurka_pin');
@@ -949,7 +1000,7 @@
       document.getElementById('loginScreen').classList.add('hidden');
       document.getElementById('appScreen').classList.remove('hidden');
     } catch (e) {
-      errEl.textContent = e.message;
+      if (!e.isCancelled) errEl.textContent = e.message;
     } finally {
       btn.disabled = false;
       btn.textContent = 'Войти';
@@ -957,6 +1008,8 @@
   }
 
   function logout() {
+    sessionCounter++;
+    abortAllRequests();
     if (currentPin) localStorage.removeItem('dezhurka_cache_' + currentPin);
     localStorage.removeItem('dezhurka_pin');
     currentPin = '';
@@ -964,16 +1017,21 @@
     window._tabInitialized = false;
     selectedDayCur = null;
     selectedDayNext = 1;
+    const btn = document.getElementById('loginBtn');
+    btn.disabled = false;
+    btn.textContent = 'Войти';
+    document.getElementById('loginError').textContent = '';
     document.getElementById('pinInput').value = '';
     document.getElementById('appScreen').classList.add('hidden');
     document.getElementById('loginScreen').classList.remove('hidden');
   }
 
   async function refreshState(notify = false) {
+    if (!currentPin) return;
     const btn = document.getElementById('refreshBtn');
     if (btn) btn.disabled = true;
     try {
-      const res = await apiCall({ action: 'getState', pin: currentPin });
+      const res = await apiCall({ action: 'getState', pin: currentPin }, 2, 12000);
       if (!res.ok) {
         showToast(res.error || 'Ошибка обновления', 'err');
         if (String(res.error || '').includes('пароль') || String(res.error || '').includes('заблокирован')) {
@@ -985,7 +1043,7 @@
       applyState(res, false);
       if (notify) showToast('График обновлён', 'ok');
     } catch (e) {
-      showToast(e.message, 'err');
+      if (!e.isCancelled && notify) showToast(e.message, 'err');
     } finally {
       if (btn) btn.disabled = false;
     }
@@ -1078,15 +1136,17 @@
     const selectedDay = activeTab === 'cur' ? (selectedDayCur || 1) : (selectedDayNext || 1);
     const mode = activeTab === 'cur' ? state.rules.currentWeekMode : state.rules.nextWeekMode;
     const canBookRegular = mode !== 'CLOSED' && mode !== 'VIEW_ONLY';
+    const todayYMD = getTodayYMD(state);
 
     const isManager = state.user.role === 'superadmin' || state.user.role === 'developer';
-    const canAddCustom = state.user.role === 'admin' || isManager;
+    const isPriorityAdmin = state.user.role === 'admin';
 
     const subTabsEl = document.getElementById('daySubTabs');
     subTabsEl.innerHTML = weekDates.map(d => {
       const isAct = d.dayOfWeek === selectedDay;
+      const isPast = d.date < todayYMD;
       const hasMy = state.bookings.some(b => b.date === d.date && b.driverName === state.user.name);
-      return `<button class="day-tab ${isAct ? 'active' : ''} ${hasMy ? 'has-my' : ''}" onclick="selectDay(${d.dayOfWeek})">
+      return `<button class="day-tab ${isPast ? 'past' : ''} ${isAct ? 'active' : ''} ${hasMy ? 'has-my' : ''}" onclick="selectDay(${d.dayOfWeek})">
         <span class="dt-short">${DAY_SHORT[d.dayOfWeek]}</span>
         <span class="dt-date">${formatShortDate(d.date)}</span>
       </button>`;
@@ -1099,15 +1159,16 @@
       return;
     }
 
+    const isPastDay = d.date < todayYMD;
     const dayLimits = state.limits.filter(l => l.dayOfWeek === d.dayOfWeek);
     const dayBookings = state.bookings.filter(b => b.date === d.date);
     const dayUserBookings = dayBookings.filter(b => b.driverName === state.user.name);
-    const customBookings = dayBookings.filter(b => b.isPriority || b.limitId === 'CUSTOM');
+    const legacyCustomBookings = dayBookings.filter(b => b.isPriority || b.limitId === 'CUSTOM');
 
-    let html = `<div class="day-card">`;
+    let html = `<div class="day-card ${isPastDay ? 'day-archived' : ''}">`;
     html += `<div class="day-header">
       <div class="day-title">${DAY_NAMES[d.dayOfWeek]} <span style="color:var(--muted);font-weight:600;font-size:14px;">${formatShortDate(d.date)}</span></div>
-      ${canAddCustom ? `<button class="btn btn-prio btn-xs" onclick="openCustomModal('${d.date}', ${d.dayOfWeek})">+ Доп. смена</button>` : ''}
+      ${isPastDay ? `<span class="archive-badge">В архиве</span>` : ''}
     </div>`;
     html += `<div class="day-body">`;
 
@@ -1137,17 +1198,27 @@
       });
       html += `</ul>`;
 
-      if (canBookRegular && freeCount > 0 && !alreadyInSlot) {
-        if (dayConflict) {
-          html += `<div class="conflict-note">${esc(dayConflict)}</div>`;
-        } else {
-          html += `<button class="btn btn-success btn-sm btn-block" style="margin-top:8px;" onclick="askBook('${d.date}', '${DAY_NAMES[d.dayOfWeek]}', '${lim.id}', '${esc(lim.name)}', '${esc(lim.time)}', '${lim.category}')">
-            + Записаться (свободно: ${freeCount})
-          </button>`;
+      if (!isPastDay && canBookRegular && !alreadyInSlot) {
+        if (freeCount > 0) {
+          if (dayConflict) {
+            html += `<div class="conflict-note">${esc(dayConflict)}</div>`;
+          } else {
+            html += `<button class="btn btn-success btn-sm btn-block" style="margin-top:8px;" onclick="askBook('${d.date}', '${DAY_NAMES[d.dayOfWeek]}', '${lim.id}', '${esc(lim.name)}', '${esc(lim.time)}', '${lim.category}')">
+              + Записаться (свободно: ${freeCount})
+            </button>`;
+          }
+        } else if (isPriorityAdmin) {
+          if (dayConflict) {
+            html += `<div class="conflict-note">${esc(dayConflict)}</div>`;
+          } else {
+            html += `<button class="btn btn-prio btn-sm btn-block" style="margin-top:8px;" onclick="askBook('${d.date}', '${DAY_NAMES[d.dayOfWeek]}', '${lim.id}', '${esc(lim.name)}', '${esc(lim.time)}', '${lim.category}')">
+              + Записаться сверх лимита (место #${slotBookings.length + 1})
+            </button>`;
+          }
         }
       }
 
-      if (isManager && state.users && state.users.length > 0) {
+      if (!isPastDay && isManager && state.users && state.users.length > 0) {
         const valId = `sel_${d.date}_${lim.id}`;
         const trigId = `trig_${d.date}_${lim.id}`;
         html += `<div class="admin-assign-row">
@@ -1163,19 +1234,29 @@
       html += `</div>`;
     }
 
-    if (customBookings.length > 0) {
+    // Отображаем старые доп. записи, только если они остались в таблице с прошлых версий
+    if (legacyCustomBookings.length > 0) {
       html += `<div class="shift-box shift-prio">
         <div class="shift-head">
-          <div class="shift-name" style="color:#831843;">Доп. смены</div>
+          <div class="shift-name" style="color:#831843;">Доп. смены (архив)</div>
         </div>
         <ul class="driver-list">`;
-      customBookings.forEach((b, idx) => {
+      legacyCustomBookings.forEach((b, idx) => {
         html += `<li class="driver-item prio-row">
           <span>${idx + 1}. ${esc(b.driverName)} <small style="font-weight:400;">(${esc(b.name)}, ${esc(b.time)})</small></span>
           ${isManager ? `<button class="btn btn-danger btn-xs" onclick="adminDeleteBooking('${b.id}', '${esc(b.driverName)}')">✕</button>` : ''}
         </li>`;
       });
       html += `</ul></div>`;
+    }
+
+    // Кнопка полной очистки дня (для Разработчика и Суперадмина)
+    if (isManager && dayBookings.length > 0) {
+      html += `<div class="clear-day-wrap">
+        <button class="btn btn-danger btn-sm btn-block" onclick="adminClearDay('${d.date}', '${DAY_NAMES[d.dayOfWeek]} ${formatShortDate(d.date)}')">
+          Удалить все записи на текущий день
+        </button>
+      </div>`;
     }
 
     html += `</div></div>`;
@@ -1263,7 +1344,7 @@
       closeModal('confirmModal');
       showToast('Записываем...');
       try {
-        const res = await apiCall({ action: 'book', pin: currentPin, date, limitId });
+        const res = await apiCall({ action: 'book', pin: currentPin, date, limitId }, 3, 15000);
         if (!res.ok) {
           showToast(res.error || 'Не удалось записаться', 'err');
           refreshState(false);
@@ -1272,7 +1353,7 @@
         applyState(res, false);
         showToast('Вы успешно записаны!', 'ok');
       } catch (e) {
-        showToast(e.message, 'err');
+        if (!e.isCancelled) showToast(e.message, 'err');
       }
     };
     document.getElementById('confirmModal').classList.remove('hidden');
@@ -1280,75 +1361,6 @@
 
   function closeModal(id) {
     document.getElementById(id).classList.add('hidden');
-  }
-
-  function openCustomModal(date, dayOfWeek) {
-    document.getElementById('customDate').value = date;
-    const isManager = state.user.role === 'superadmin' || state.user.role === 'developer';
-    const drvGroup = document.getElementById('customDriverGroup');
-    if (isManager && state.users && state.users.length > 0) {
-      drvGroup.classList.remove('hidden');
-      document.getElementById('customDriverValue').value = '';
-      document.getElementById('customDriverTrigger').innerHTML =
-        '<span class="picker-placeholder">Выбрать водителя...</span><span class="picker-arrow">▾</span>';
-    } else {
-      drvGroup.classList.add('hidden');
-    }
-
-    const dayLimits = state.limits.filter(l => l.dayOfWeek === dayOfWeek);
-    const presetSel = document.getElementById('customPreset');
-    let opts = dayLimits.map(l => `<option value="${l.id}">${esc(l.name)} (${esc(l.time)})</option>`).join('');
-    opts += `<option value="">Свой вариант времени...</option>`;
-    presetSel.innerHTML = opts;
-    applyCustomPreset();
-
-    document.getElementById('customModal').classList.remove('hidden');
-  }
-
-  function applyCustomPreset() {
-    const id = document.getElementById('customPreset').value;
-    if (!id) return;
-    const lim = state.limits.find(l => l.id === id);
-    if (!lim) return;
-    document.getElementById('customCategory').value = lim.category;
-    document.getElementById('customShiftName').value = lim.name;
-    document.getElementById('customShiftTime').value = lim.time;
-  }
-
-  async function submitCustomBook() {
-    const date = document.getElementById('customDate').value;
-    const category = document.getElementById('customCategory').value;
-    const shiftName = document.getElementById('customShiftName').value.trim();
-    const shiftTime = document.getElementById('customShiftTime').value.trim();
-    const isManager = state.user.role === 'superadmin' || state.user.role === 'developer';
-    const driverName = isManager ? document.getElementById('customDriverValue').value.trim() : state.user.name;
-
-    if (isManager && !driverName) {
-      showToast('Выберите водителя из списка', 'err');
-      return;
-    }
-
-    closeModal('customModal');
-    showToast('Добавляем смену...');
-    try {
-      const res = await apiCall({
-        action: 'priorityBook',
-        pin: currentPin,
-        date,
-        category,
-        shiftName,
-        shiftTime,
-        driverName
-      });
-      if (!res.ok) {
-        showToast(res.error || 'Ошибка', 'err');
-        return;
-      }
-      applyState(res, false);
-      showToast('Дополнительная смена добавлена!', 'ok');
-    } catch (e) {
-      showToast(e.message, 'err');
-    }
   }
 
   async function adminAssign(date, limitId) {
@@ -1360,7 +1372,7 @@
     }
     showToast('Записываем водителя...');
     try {
-      const res = await apiCall({ action: 'adminAssign', pin: currentPin, date, limitId, driverName });
+      const res = await apiCall({ action: 'adminAssign', pin: currentPin, date, limitId, driverName }, 3, 15000);
       if (!res.ok) {
         showToast(res.error || 'Ошибка', 'err');
         return;
@@ -1368,7 +1380,7 @@
       applyState(res, false);
       showToast(`${driverName} записан`, 'ok');
     } catch (e) {
-      showToast(e.message, 'err');
+      if (!e.isCancelled) showToast(e.message, 'err');
     }
   }
 
@@ -1376,7 +1388,7 @@
     if (!confirm(`Снять водителя ${driverName} со смены?`)) return;
     showToast('Удаляем...');
     try {
-      const res = await apiCall({ action: 'adminDeleteBooking', pin: currentPin, bookingId });
+      const res = await apiCall({ action: 'adminDeleteBooking', pin: currentPin, bookingId }, 3, 15000);
       if (!res.ok) {
         showToast(res.error || 'Ошибка', 'err');
         return;
@@ -1384,7 +1396,25 @@
       await refreshState(false);
       showToast('Запись удалена', 'ok');
     } catch (e) {
-      showToast(e.message, 'err');
+      if (!e.isCancelled) showToast(e.message, 'err');
+    }
+  }
+
+  async function adminClearDay(date, dayTitle) {
+    if (!confirm(`1. Удалить все записи на текущий день (${dayTitle})?`)) return;
+    if (!confirm(`2. Точно удалить? Все записи за ${dayTitle} будут удалены безвозвратно.`)) return;
+
+    showToast('Удаляем все записи за день...');
+    try {
+      const res = await apiCall({ action: 'adminClearDay', pin: currentPin, date }, 2, 18000);
+      if (!res.ok) {
+        showToast(res.error || 'Ошибка очистки дня', 'err');
+        return;
+      }
+      applyState(res, false);
+      showToast('Все записи за день удалены', 'ok');
+    } catch (e) {
+      if (!e.isCancelled) showToast(e.message, 'err');
     }
   }
 
@@ -1464,21 +1494,14 @@
       ? sorted.filter(u => String(u.name || '').toLowerCase().includes(query))
       : sorted;
 
-    let html = '';
-    if (isDev) {
-      html += `<div style="margin-bottom:8px;text-align:right;">
-        <button class="btn btn-outline btn-xs" onclick="showPins=!showPins;renderUsersAdmin();">${showPins ? '🙈 Скрыть пароли' : '👁 Показать пароли'}</button>
-      </div>`;
-    }
-
     if (filtered.length === 0) {
-      html += '<div style="padding:10px;text-align:center;color:var(--muted);font-size:13px;">Никого не найдено</div>';
-      listEl.innerHTML = html;
+      listEl.innerHTML = '<div style="padding:10px;text-align:center;color:var(--muted);font-size:13px;">Никого не найдено</div>';
       return;
     }
 
+    let html = '';
     for (const u of filtered) {
-      const pinText = isDev ? (showPins ? ` • Пароль: <b>${esc(u.pin)}</b>` : ' • Пароль: ••••') : '';
+      const pinText = u.pin ? ` • Пароль: <b>${esc(u.pin)}</b>` : ' • Пароль: ••••';
       const roleRu = ROLE_LABELS[u.role] || u.role;
       const canToggleAdmin = u.role === 'user' || u.role === 'admin';
 
@@ -1505,7 +1528,7 @@
   async function toggleAdminRole(targetName) {
     showToast('Обновляем роль...');
     try {
-      const res = await apiCall({ action: 'managerToggleAdmin', pin: currentPin, targetName });
+      const res = await apiCall({ action: 'managerToggleAdmin', pin: currentPin, targetName }, 3, 15000);
       if (!res.ok) {
         showToast(res.error || 'Ошибка', 'err');
         return;
@@ -1513,7 +1536,7 @@
       await refreshState(false);
       showToast('Роль обновлена', 'ok');
     } catch (e) {
-      showToast(e.message, 'err');
+      if (!e.isCancelled) showToast(e.message, 'err');
     }
   }
 
@@ -1539,17 +1562,17 @@
   async function saveUser() {
     const oldPin = document.getElementById('editOldPin').value;
     const name = document.getElementById('editUserName').value.trim();
-    const newPin = document.getElementById('editUserPin').value.trim();
+    const newPin = document.getElementById('editUserPin').value.replace(/\D/g, '').slice(0, 4);
     const role = document.getElementById('editUserRole').value;
     const blocked = document.getElementById('editUserBlocked').value === '1';
 
-    if (!name || !newPin) {
-      showToast('Заполните имя и пароль', 'err');
+    if (!name || newPin.length < 4) {
+      showToast('Укажите имя и 4-значный цифровой пароль', 'err');
       return;
     }
     showToast('Сохраняем...');
     try {
-      const res = await apiCall({ action: 'devSaveUser', pin: currentPin, oldPin, newPin, name, role, blocked });
+      const res = await apiCall({ action: 'devSaveUser', pin: currentPin, oldPin, newPin, name, role, blocked }, 3, 15000);
       if (!res.ok) {
         showToast(res.error || 'Ошибка', 'err');
         return;
@@ -1558,20 +1581,20 @@
       await refreshState(false);
       showToast('Пользователь сохранён!', 'ok');
     } catch (e) {
-      showToast(e.message, 'err');
+      if (!e.isCancelled) showToast(e.message, 'err');
     }
   }
 
   async function deleteUser(oldPin, name) {
     if (!confirm(`Удалить пользователя ${name}?`)) return;
     try {
-      const res = await apiCall({ action: 'devDeleteUser', pin: currentPin, oldPin });
+      const res = await apiCall({ action: 'devDeleteUser', pin: currentPin, oldPin }, 3, 15000);
       if (res.ok) {
         await refreshState(false);
         showToast('Удалено', 'ok');
       }
     } catch (e) {
-      showToast(e.message, 'err');
+      if (!e.isCancelled) showToast(e.message, 'err');
     }
   }
 
@@ -1631,7 +1654,7 @@
     }
     showToast('Сохраняем смену...');
     try {
-      const res = await apiCall({ action: 'adminSaveLimit', pin: currentPin, id, dayOfWeek, category, name, time, capacity });
+      const res = await apiCall({ action: 'adminSaveLimit', pin: currentPin, id, dayOfWeek, category, name, time, capacity }, 3, 15000);
       if (res.ok) {
         document.getElementById('filterLimitDay').value = String(dayOfWeek);
         resetLimitForm();
@@ -1639,20 +1662,20 @@
         showToast('Смена сохранена!', 'ok');
       }
     } catch (e) {
-      showToast(e.message, 'err');
+      if (!e.isCancelled) showToast(e.message, 'err');
     }
   }
 
   async function deleteLimit(limitId) {
     if (!confirm('Удалить эту смену из шаблона недели?')) return;
     try {
-      const res = await apiCall({ action: 'adminDeleteLimit', pin: currentPin, limitId });
+      const res = await apiCall({ action: 'adminDeleteLimit', pin: currentPin, limitId }, 3, 15000);
       if (res.ok) {
         await refreshState(false);
         showToast('Смена удалена', 'ok');
       }
     } catch (e) {
-      showToast(e.message, 'err');
+      if (!e.isCancelled) showToast(e.message, 'err');
     }
   }
 
@@ -1676,13 +1699,13 @@
     };
     showToast('Сохраняем настройки...');
     try {
-      const res = await apiCall({ action: 'devSaveSettings', pin: currentPin, settings });
+      const res = await apiCall({ action: 'devSaveSettings', pin: currentPin, settings }, 3, 15000);
       if (res.ok) {
         await refreshState(false);
         showToast('Настройки применены!', 'ok');
       }
     } catch (e) {
-      showToast(e.message, 'err');
+      if (!e.isCancelled) showToast(e.message, 'err');
     }
   }
 </script>
