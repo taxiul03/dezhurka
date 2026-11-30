@@ -291,7 +291,31 @@
       margin-top: 8px;
       padding-top: 8px;
       border-top: 1px solid rgba(15,23,42,0.08);
+      align-items: center;
     }
+
+    /* Поле выпадающего списка с поиском */
+    .picker-trigger {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: #fff;
+      color: var(--text);
+      font-size: 14px;
+      text-align: left;
+      cursor: pointer;
+      min-height: 36px;
+    }
+    .picker-trigger:active { background: #f8fafc; }
+    .picker-placeholder { color: var(--muted); }
+    .picker-arrow { color: var(--muted); font-size: 12px; flex-shrink: 0; }
+
     select, input[type="text"], input[type="number"] {
       padding: 8px 10px;
       border: 1px solid var(--border);
@@ -326,6 +350,99 @@
     .form-group { margin-bottom: 12px; }
     .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: #334155; }
     .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; }
+
+    /* Выпадающий список-пикер с лупой сверху */
+    .picker-backdrop {
+      z-index: 160;
+      align-items: flex-start;
+      padding-top: 8vh;
+    }
+    .picker-modal {
+      padding: 14px;
+      max-height: 78vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .picker-search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border: 2px solid var(--primary);
+      border-radius: 9px;
+      padding: 4px 8px;
+      background: #fff;
+      margin-bottom: 10px;
+    }
+    .picker-search-icon { font-size: 16px; flex-shrink: 0; }
+    .picker-search-input {
+      border: none !important;
+      outline: none !important;
+      padding: 6px 4px !important;
+      font-size: 15px !important;
+      width: 100%;
+    }
+    .picker-clear-btn {
+      border: none;
+      background: #e2e8f0;
+      color: #334155;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      font-size: 12px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .picker-list {
+      overflow-y: auto;
+      max-height: 52vh;
+      border: 1px solid #e2e8f0;
+      border-radius: 9px;
+    }
+    .picker-item {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border: none;
+      border-bottom: 1px solid #f1f5f9;
+      background: #fff;
+      color: var(--text);
+      font-size: 15px;
+      text-align: left;
+      cursor: pointer;
+    }
+    .picker-item:last-child { border-bottom: none; }
+    .picker-item:hover, .picker-item:active { background: #eff6ff; }
+    .opt-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .opt-super { background: #ccfbf1; color: #0f766e; }
+    .opt-admin { background: #ede9fe; color: #6d28d9; }
+
+    /* Поиск в списке управления */
+    .inline-search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px 8px;
+      background: #f8fafc;
+      margin-bottom: 10px;
+    }
+    .inline-search-wrap input {
+      border: none !important;
+      background: transparent !important;
+      outline: none !important;
+      padding: 5px 2px !important;
+    }
 
     /* Уведомление Toast */
     .toast {
@@ -383,7 +500,7 @@
     <button id="loginBtn" class="btn btn-primary btn-block" onclick="doLogin()">Войти</button>
     <p id="loginError" style="color:var(--danger);font-size:13px;margin:12px 0 0;font-weight:600;"></p>
   </div>
-  <div class="footer">Created by Sheriff ✡ Ver.003, december 2026</div>
+  <div class="footer">Created by Sheriff ✡ Ver.004, december 2026</div>
 </div>
 
 <!-- ОСНОВНОЕ ПРИЛОЖЕНИЕ -->
@@ -470,6 +587,10 @@
         <p style="font-size:12px;color:var(--muted);margin:0 0 10px;">
           Роль «Админ» (не более 4 человек) даёт право записываться на любую смену в любой день через кнопку «+ Доп. смена».
         </p>
+        <div class="inline-search-wrap">
+          <span>🔍</span>
+          <input type="text" id="adminUsersSearch" placeholder="Поиск водителя..." oninput="renderUsersAdmin()" autocomplete="off">
+        </div>
         <div id="adminUsersList"></div>
       </div>
     </div>
@@ -574,7 +695,7 @@
     </div>
   </div>
 
-  <div class="footer">Created by Sheriff ✡ Ver.003, december 2026</div>
+  <div class="footer">Created by Sheriff ✡ Ver.004, december 2026</div>
 </div>
 
 <!-- МОДАЛКА ПОДТВЕРЖДЕНИЯ ЗАПИСИ -->
@@ -583,7 +704,7 @@
     <h3>Подтвердите запись</h3>
     <p id="confirmText" style="margin:0 0 10px;font-size:15px;"></p>
     <p style="font-size:12px;color:var(--muted);margin:0;">
-      Проверьте выбранный день и смену. После подтверждения снять запись сможет только Суперадмин или Разработчик.
+      Проверьте выбранный день и смену. После подтверждения снять запись сможет только Суперадмин.
     </p>
     <div class="modal-actions">
       <button class="btn btn-outline" onclick="closeModal('confirmModal')">Отмена</button>
@@ -599,7 +720,11 @@
     <input type="hidden" id="customDate">
     <div id="customDriverGroup" class="form-group hidden">
       <label>Водитель</label>
-      <select id="customDriverSelect"></select>
+      <input type="hidden" id="customDriverValue" value="">
+      <button type="button" class="picker-trigger" id="customDriverTrigger" onclick="openDriverPicker('customDriverValue', 'customDriverTrigger')">
+        <span class="picker-placeholder">Выбрать водителя...</span>
+        <span class="picker-arrow">▾</span>
+      </button>
     </div>
     <div class="form-group">
       <label>Быстрый выбор смены</label>
@@ -627,6 +752,21 @@
   </div>
 </div>
 
+<!-- ВЫПАДАЮЩИЙ СПИСОК ВОДИТЕЛЕЙ С ПОИСКОМ (ЛУПА + АЛФАВИТ) -->
+<div id="driverPickerModal" class="modal-backdrop picker-backdrop hidden" onclick="if(event.target===this) closeModal('driverPickerModal')">
+  <div class="modal picker-modal">
+    <div class="picker-search-wrap">
+      <span class="picker-search-icon">🔍</span>
+      <input type="text" id="driverSearchInput" class="picker-search-input" placeholder="Поиск по имени (нику)..." oninput="renderDriverPickerList()" autocomplete="off">
+      <button type="button" class="picker-clear-btn" onclick="clearDriverSearch()">✕</button>
+    </div>
+    <div id="driverPickerList" class="picker-list"></div>
+    <div class="modal-actions" style="margin-top:10px;">
+      <button class="btn btn-outline btn-sm" onclick="closeModal('driverPickerModal')">Закрыть</button>
+    </div>
+  </div>
+</div>
+
 <div id="toastBox" class="toast hidden"></div>
 
 <script>
@@ -647,6 +787,9 @@
   let selectedDayCur = null;
   let selectedDayNext = 1;
   let showPins = false;
+
+  let pickerTargetValueId = null;
+  let pickerTargetTriggerId = null;
 
   async function apiCall(payload, retries = 3) {
     for (let attempt = 1; attempt <= retries; attempt++) {
@@ -685,6 +828,20 @@
   function formatShortDate(ymd) {
     const p = ymd.split('-');
     return p.length === 3 ? `${p[2]}.${p[1]}` : ymd;
+  }
+
+  function sortByNameRu(list) {
+    return [...list].sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'ru', { sensitivity: 'base' }));
+  }
+
+  function getDropdownRoleTagHtml(role) {
+    if (role === 'developer' || role === 'superadmin') {
+      return '<span class="opt-tag opt-super">Суперадмин</span>';
+    }
+    if (role === 'admin') {
+      return '<span class="opt-tag opt-admin">Админ</span>';
+    }
+    return '';
   }
 
   function getShiftSubtype(category, name, time) {
@@ -843,7 +1000,6 @@
     const u = state.user;
     document.getElementById('uiUserName').textContent = u.name;
 
-    // 4 роли в шапке: Разработчик / Суперадмин / Админ / (Водитель без плашки)
     const badge = document.getElementById('uiUserBadge');
     if (u.role === 'developer') {
       badge.textContent = 'Разработчик';
@@ -992,12 +1148,14 @@
       }
 
       if (isManager && state.users && state.users.length > 0) {
-        const options = state.users
-          .filter(u => !u.blocked)
-          .map(u => `<option value="${esc(u.name)}">${esc(u.name)}${u.role === 'admin' ? ' ★' : ''}</option>`)
-          .join('');
+        const valId = `sel_${d.date}_${lim.id}`;
+        const trigId = `trig_${d.date}_${lim.id}`;
         html += `<div class="admin-assign-row">
-          <select id="sel_${d.date}_${lim.id}">${options}</select>
+          <input type="hidden" id="${valId}" value="">
+          <button type="button" class="picker-trigger" id="${trigId}" onclick="openDriverPicker('${valId}', '${trigId}')">
+            <span class="picker-placeholder">Выбрать водителя...</span>
+            <span class="picker-arrow">▾</span>
+          </button>
           <button class="btn btn-primary btn-sm" onclick="adminAssign('${d.date}', '${lim.id}')">Вписать</button>
         </div>`;
       }
@@ -1008,12 +1166,12 @@
     if (customBookings.length > 0) {
       html += `<div class="shift-box shift-prio">
         <div class="shift-head">
-          <div class="shift-name" style="color:#831843;">★ Доп. смены</div>
+          <div class="shift-name" style="color:#831843;">Доп. смены</div>
         </div>
         <ul class="driver-list">`;
       customBookings.forEach((b, idx) => {
         html += `<li class="driver-item prio-row">
-          <span>${idx + 1}. ★ ${esc(b.driverName)} <small style="font-weight:400;">(${esc(b.name)}, ${esc(b.time)})</small></span>
+          <span>${idx + 1}. ${esc(b.driverName)} <small style="font-weight:400;">(${esc(b.name)}, ${esc(b.time)})</small></span>
           ${isManager ? `<button class="btn btn-danger btn-xs" onclick="adminDeleteBooking('${b.id}', '${esc(b.driverName)}')">✕</button>` : ''}
         </li>`;
       });
@@ -1024,7 +1182,65 @@
     container.innerHTML = html;
   }
 
-  // Запись водителя с мгновенной локальной проверкой недельного лимита + подтверждением
+  // --- ВЫПАДАЮЩИЙ СПИСОК ВОДИТЕЛЕЙ С ПОИСКОМ И АЛФАВИТОМ ---
+  function openDriverPicker(valueInputId, triggerBtnId) {
+    pickerTargetValueId = valueInputId;
+    pickerTargetTriggerId = triggerBtnId;
+    document.getElementById('driverSearchInput').value = '';
+    renderDriverPickerList();
+    document.getElementById('driverPickerModal').classList.remove('hidden');
+  }
+
+  function clearDriverSearch() {
+    const inp = document.getElementById('driverSearchInput');
+    inp.value = '';
+    renderDriverPickerList();
+    inp.focus();
+  }
+
+  function renderDriverPickerList() {
+    const query = document.getElementById('driverSearchInput').value.trim().toLowerCase();
+    const listEl = document.getElementById('driverPickerList');
+    const activeUsers = sortByNameRu((state.users || []).filter(u => !u.blocked));
+    const filtered = query
+      ? activeUsers.filter(u => String(u.name || '').toLowerCase().includes(query))
+      : activeUsers;
+
+    if (filtered.length === 0) {
+      listEl.innerHTML = '<div style="padding:14px;text-align:center;color:var(--muted);font-size:14px;">Водитель не найден</div>';
+      return;
+    }
+
+    listEl.innerHTML = filtered.map(u => `
+      <button type="button" class="picker-item" data-name="${esc(u.name)}" data-role="${esc(u.role)}" onclick="selectDriverFromPicker(this)">
+        <span>${esc(u.name)}</span>
+        ${getDropdownRoleTagHtml(u.role)}
+      </button>
+    `).join('');
+  }
+
+  function selectDriverFromPicker(btnEl) {
+    const name = btnEl.dataset.name;
+    const role = btnEl.dataset.role;
+    if (pickerTargetValueId) {
+      const valEl = document.getElementById(pickerTargetValueId);
+      if (valEl) valEl.value = name;
+    }
+    if (pickerTargetTriggerId) {
+      const trigEl = document.getElementById(pickerTargetTriggerId);
+      if (trigEl) {
+        trigEl.innerHTML = `
+          <span style="display:flex;align-items:center;gap:6px;overflow:hidden;">
+            <span style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(name)}</span>
+            ${getDropdownRoleTagHtml(role)}
+          </span>
+          <span class="picker-arrow">▾</span>
+        `;
+      }
+    }
+    closeModal('driverPickerModal');
+  }
+
   function askBook(date, dayName, limitId, shiftName, shiftTime, category) {
     const weekDatesSet = (activeTab === 'cur' ? state.currentWeekDates : state.nextWeekDates).map(d => d.date);
     const userWeekBookings = state.bookings.filter(b => weekDatesSet.includes(b.date) && b.driverName === state.user.name);
@@ -1066,16 +1282,15 @@
     document.getElementById(id).classList.add('hidden');
   }
 
-  // Окно "+" (Админ, Суперадмин или Разработчик)
   function openCustomModal(date, dayOfWeek) {
     document.getElementById('customDate').value = date;
     const isManager = state.user.role === 'superadmin' || state.user.role === 'developer';
     const drvGroup = document.getElementById('customDriverGroup');
     if (isManager && state.users && state.users.length > 0) {
       drvGroup.classList.remove('hidden');
-      document.getElementById('customDriverSelect').innerHTML = state.users
-        .map(u => `<option value="${esc(u.name)}" ${u.name === state.user.name ? 'selected' : ''}>${esc(u.name)}</option>`)
-        .join('');
+      document.getElementById('customDriverValue').value = '';
+      document.getElementById('customDriverTrigger').innerHTML =
+        '<span class="picker-placeholder">Выбрать водителя...</span><span class="picker-arrow">▾</span>';
     } else {
       drvGroup.classList.add('hidden');
     }
@@ -1105,7 +1320,13 @@
     const category = document.getElementById('customCategory').value;
     const shiftName = document.getElementById('customShiftName').value.trim();
     const shiftTime = document.getElementById('customShiftTime').value.trim();
-    const driverName = document.getElementById('customDriverSelect').value;
+    const isManager = state.user.role === 'superadmin' || state.user.role === 'developer';
+    const driverName = isManager ? document.getElementById('customDriverValue').value.trim() : state.user.name;
+
+    if (isManager && !driverName) {
+      showToast('Выберите водителя из списка', 'err');
+      return;
+    }
 
     closeModal('customModal');
     showToast('Добавляем смену...');
@@ -1132,8 +1353,11 @@
 
   async function adminAssign(date, limitId) {
     const sel = document.getElementById(`sel_${date}_${limitId}`);
-    const driverName = sel ? sel.value : '';
-    if (!driverName) return;
+    const driverName = sel ? sel.value.trim() : '';
+    if (!driverName) {
+      showToast('Сначала выберите водителя из списка', 'err');
+      return;
+    }
     showToast('Записываем водителя...');
     try {
       const res = await apiCall({ action: 'adminAssign', pin: currentPin, date, limitId, driverName });
@@ -1188,7 +1412,7 @@
 
       const custom = dayBookings.filter(b => b.isPriority || b.limitId === 'CUSTOM');
       if (custom.length > 0) {
-        lines.push('Дополнительно (★):');
+        lines.push('Дополнительно:');
         custom.forEach((b, idx) => {
           lines.push(`${idx + 1}. ${b.driverName} (${b.time})`);
         });
@@ -1233,6 +1457,13 @@
     const adminCount = state.users.filter(u => u.role === 'admin').length;
     document.getElementById('adminCounterBadge').textContent = `Админов: ${adminCount} / 4`;
 
+    const searchInp = document.getElementById('adminUsersSearch');
+    const query = searchInp ? searchInp.value.trim().toLowerCase() : '';
+    const sorted = sortByNameRu(state.users || []);
+    const filtered = query
+      ? sorted.filter(u => String(u.name || '').toLowerCase().includes(query))
+      : sorted;
+
     let html = '';
     if (isDev) {
       html += `<div style="margin-bottom:8px;text-align:right;">
@@ -1240,7 +1471,13 @@
       </div>`;
     }
 
-    for (const u of state.users) {
+    if (filtered.length === 0) {
+      html += '<div style="padding:10px;text-align:center;color:var(--muted);font-size:13px;">Никого не найдено</div>';
+      listEl.innerHTML = html;
+      return;
+    }
+
+    for (const u of filtered) {
       const pinText = isDev ? (showPins ? ` • Пароль: <b>${esc(u.pin)}</b>` : ' • Пароль: ••••') : '';
       const roleRu = ROLE_LABELS[u.role] || u.role;
       const canToggleAdmin = u.role === 'user' || u.role === 'admin';
