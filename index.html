@@ -16,6 +16,8 @@
       --success-bg: #dcfce7;
       --danger: #dc2626;
       --danger-bg: #fee2e2;
+      --orange: #c2410c;
+      --orange-bg: #ffedd5;
       --prio: #6d28d9;
       --dark: #0f172a;
     }
@@ -60,13 +62,17 @@
     .pin-input {
       width: 100%;
       padding: 14px 44px 14px 14px;
-      font-size: 22px;
+      font-size: 26px;
       text-align: center;
-      letter-spacing: 3px;
+      letter-spacing: 6px;
       border: 2px solid var(--border);
       border-radius: 10px;
       outline: none;
       font-weight: 700;
+    }
+    .pin-input.pin-masked {
+      -webkit-text-security: disc;
+      text-security: disc;
     }
     .pin-input:focus { border-color: var(--primary); }
     .eye-btn {
@@ -93,6 +99,34 @@
       margin-bottom: 12px;
     }
 
+    /* Плашка добавления на рабочий стол (8 сек) */
+    .install-banner {
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      color: #1e3a8a;
+      border-radius: 11px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      line-height: 1.35;
+      box-shadow: 0 2px 8px rgba(29, 78, 216, 0.1);
+    }
+    .install-banner-close {
+      border: none;
+      background: transparent;
+      color: #1e40af;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0 4px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
     /* Кнопки */
     .btn {
       display: inline-flex;
@@ -106,6 +140,7 @@
       font-weight: 600;
       cursor: pointer;
       transition: opacity 0.15s;
+      text-decoration: none;
     }
     .btn:active { opacity: 0.8; }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
@@ -115,7 +150,6 @@
     .btn-danger { background: var(--danger); color: #fff; }
     .btn-prio { background: var(--prio); color: #fff; }
     .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
-    .btn-top { background: #1e293b; color: #f8fafc; border: 1px solid #334155; }
     .btn-sm { padding: 6px 10px; font-size: 13px; border-radius: 7px; }
     .btn-xs { padding: 3px 8px; font-size: 12px; border-radius: 6px; }
 
@@ -362,9 +396,14 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
       margin-top: 8px;
+    }
+    .schedule-bottom-left {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     /* Поле выпадающего списка с поиском */
@@ -389,7 +428,7 @@
     .picker-placeholder { color: var(--muted); }
     .picker-arrow { color: var(--muted); font-size: 12px; flex-shrink: 0; }
 
-    select, input[type="text"], input[type="number"], input[type="date"] {
+    select, input[type="text"], input[type="number"], input[type="date"], input[type="tel"] {
       padding: 8px 10px;
       border: 1px solid var(--border);
       border-radius: 7px;
@@ -397,6 +436,12 @@
       background: #fff;
       color: var(--text);
       width: 100%;
+    }
+    .pin-input {
+      padding: 14px 44px 14px 14px !important;
+      font-size: 26px !important;
+      border: 2px solid var(--border) !important;
+      border-radius: 10px !important;
     }
 
     /* Модальные окна */
@@ -438,16 +483,21 @@
     .rules-list li { margin-bottom: 4px; }
     .rules-list li:last-child { margin-bottom: 0; }
 
-    /* Архив */
+    /* Архив и Статистика */
     .archive-presets {
       display: flex;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: wrap;
       margin-bottom: 10px;
     }
+    .period-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
     .archive-results {
       margin-top: 12px;
-      max-height: 44vh;
+      max-height: 46vh;
       overflow-y: auto;
       border-top: 1px solid #e2e8f0;
       padding-top: 10px;
@@ -462,6 +512,44 @@
     .archive-day-title { font-weight: 800; font-size: 14px; margin-bottom: 6px; color: var(--dark); }
     .archive-shift-title { font-weight: 700; font-size: 13px; color: var(--primary); margin: 6px 0 3px; }
     .archive-drivers { font-size: 13px; color: #334155; padding-left: 10px; }
+
+    .stats-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 7px 10px;
+    }
+    .stats-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      border: 1px solid transparent;
+    }
+    .stats-row:last-child { margin-bottom: 0; }
+    .stats-green { background: #ecfdf5; border-color: #a7f3d0; }
+    .stats-orange { background: #fff7ed; border-color: #fed7aa; }
+    .stats-red { background: #fef2f2; border-color: #fecaca; }
+    .stats-name { font-weight: 700; font-size: 14px; }
+    .stats-green .stats-name { color: #047857; }
+    .stats-orange .stats-name { color: #c2410c; }
+    .stats-red .stats-name { color: #dc2626; }
+    .stats-detail { font-size: 11px; color: #475569; margin-top: 2px; }
+    .stats-score {
+      font-weight: 800;
+      font-size: 13px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .stats-green .stats-score { color: #047857; }
+    .stats-orange .stats-score { color: #c2410c; }
+    .stats-red .stats-score { color: #dc2626; }
 
     /* Выпадающий список-пикер с лупой сверху */
     .picker-backdrop {
@@ -618,11 +706,11 @@
   <div class="login-card">
     <h1 class="login-title">Дежурка</h1>
 
-    <!-- Обычная форма входа -->
+    <!-- Обычная форма входа (6 цифр) -->
     <div id="loginFormBox">
-      <p class="login-sub">Введите ваш личный пароль (буквы и/или цифры)</p>
+      <p class="login-sub">Введите ваш 6-значный цифровой пароль</p>
       <div class="pin-wrap">
-        <input type="password" id="pinInput" class="pin-input" placeholder="Пароль" maxlength="12" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" oninput="this.value=this.value.replace(/\s/g,'').slice(0,12)">
+        <input type="tel" id="pinInput" class="pin-input pin-masked" placeholder="••••••" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" oninput="this.value=this.value.replace(/\D/g,'').slice(0,6)">
         <button type="button" class="eye-btn" id="eyeToggleBtn" onclick="togglePinVisibility()" title="Показать/скрыть пароль">👁</button>
       </div>
       <button id="loginBtn" class="btn btn-primary btn-block" onclick="doLogin()">Войти</button>
@@ -639,17 +727,23 @@
         Ввести код разблокировки
       </button>
       <div id="unlockForm" class="hidden" style="margin-top:10px;">
-        <input type="text" id="unlockCodeInput" placeholder="Код от Суперадмина" autocapitalize="none" autocomplete="off" style="text-align:center;margin-bottom:8px;font-weight:700;">
+        <input type="tel" id="unlockCodeInput" inputmode="numeric" placeholder="Код от Суперадмина" autocomplete="off" style="text-align:center;margin-bottom:8px;font-weight:700;">
         <button type="button" id="unlockBtn" class="btn btn-primary btn-sm btn-block" onclick="submitUnlockDevice()">Разблокировать</button>
         <p id="unlockError" style="color:var(--danger);font-size:12px;margin:8px 0 0;font-weight:600;"></p>
       </div>
     </div>
   </div>
-  <div class="footer">Created by Sheriff ✡ Ver.006, december 2026</div>
+  <div class="footer">Created by Sheriff ✡ Ver.008, december 2026</div>
 </div>
 
 <!-- ОСНОВНОЕ ПРИЛОЖЕНИЕ -->
 <div id="appScreen" class="container hidden">
+  <!-- Временное предложение добавить на рабочий стол (8 сек) -->
+  <div id="installHintBanner" class="install-banner hidden">
+    <div id="installHintText"></div>
+    <button type="button" class="install-banner-close" onclick="hideInstallBanner()">✕</button>
+  </div>
+
   <div class="topbar">
     <div class="user-info">
       <div class="user-name">
@@ -659,7 +753,7 @@
       <span id="uiSyncTime" style="font-size:11px;color:#94a3b8;">Синхронизация...</span>
     </div>
     <div class="top-actions">
-      <button class="btn btn-top btn-sm" onclick="openRulesModal()">Правила</button>
+      <button class="btn btn-success btn-sm" onclick="openRulesModal()">Правила</button>
       <button id="refreshBtn" class="btn btn-outline btn-sm" onclick="refreshState(true)">↻ Обновить</button>
       <button class="btn btn-outline btn-sm" onclick="logout()">Выйти</button>
     </div>
@@ -676,7 +770,10 @@
     <div id="daySubTabs" class="day-tabs"></div>
     <div id="daysContainer"></div>
     <div class="schedule-bottom-bar">
-      <button id="archiveOpenBtn" class="btn btn-outline btn-sm hidden" onclick="openArchiveModal()">📁 Архив</button>
+      <div class="schedule-bottom-left">
+        <button id="archiveOpenBtn" class="btn btn-outline btn-sm hidden" onclick="openArchiveModal()">📁 Архив</button>
+        <button id="statsOpenBtn" class="btn btn-outline btn-sm hidden" onclick="openStatsModal()">📊 Статистика по водителям</button>
+      </div>
       <button class="btn btn-outline btn-sm" style="margin-left:auto;" onclick="copyWeekText()">📋 Скопировать график недели</button>
     </div>
   </div>
@@ -703,8 +800,8 @@
           <input type="text" id="editUserName" placeholder="Например: Мунко 019">
         </div>
         <div class="form-group">
-          <label>Пароль (4–12 символов: буквы и/или цифры, без пробелов)</label>
-          <input type="text" id="editUserPin" maxlength="12" autocapitalize="none" placeholder="Например: 05k9 или 4582" oninput="this.value=this.value.replace(/[^a-zA-Zа-яА-ЯёЁ0-9]/g,'').slice(0,12)">
+          <label>Пароль (ровно 6 цифр, уникальный)</label>
+          <input type="tel" id="editUserPin" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="Например: 482915" oninput="this.value=this.value.replace(/\D/g,'').slice(0,6)">
         </div>
         <div style="display:flex;gap:8px;margin-bottom:10px;">
           <div style="flex:1;">
@@ -850,7 +947,7 @@
     </div>
   </div>
 
-  <div class="footer">Created by Sheriff ✡ Ver.006, december 2026</div>
+  <div class="footer">Created by Sheriff ✡ Ver.008, december 2026</div>
 </div>
 
 <!-- МОДАЛКА: ПОРЯДОК ЗАПОЛНЕНИЯ ДЕЖУРКИ -->
@@ -859,7 +956,7 @@
     <h3>Порядок заполнения дежурки</h3>
     <p><b>Уважаемые коллеги!</b></p>
     <p>Этот сервис создан для автоматизации записи на дежурства и облегчения работы Вадима Михайловича — он продолжает вести график в статусе <b>Суперадмина</b>.</p>
-    <p>Каждому из вас выдан личный пароль для входа. Пожалуйста, сохраните его, чтобы не потерять доступ.</p>
+    <p>Каждому из вас выдан личный 6-значный пароль для входа. Пожалуйста, сохраните его, чтобы не потерять доступ.</p>
 
     <div class="rules-block">
       <div class="rules-block-title">Этапы записи (открытие с 16:00)</div>
@@ -880,9 +977,34 @@
       </ul>
     </div>
 
-    <p style="margin-bottom:0;">По всем вопросам графика (замена, подмена, снятие с дежурства и т.д.) пишите <b>Суперадмину (Вадиму)</b> в группу «Дежурка».</p>
+    <p style="margin-bottom:8px;">По всем вопросам, касающимся графика (замена, подмена, снятие с дежурства, непредвиденные обстоятельства, форс-мажоры и т.п.), пишите <b>Суперадмину (Вадиму)</b> в группе <b>«Дежурка 2»</b>:</p>
+    <a class="btn btn-success btn-sm btn-block" href="https://xlnk.ms/join/chat/w5bzehStXbe0hKw1IEQR4A:341uuRBbTvunQrkJ-uKNYg:QVvJenXoVYKAeFnwungl-w" target="_blank" rel="noopener noreferrer">💬 Перейти в группу «Дежурка 2»</a>
+
+    <p style="margin:12px 0 8px;">По всем вопросам, связанным с работой программы и её функционалом, пишите <b>Разработчику программы</b> — рассмотрим все предложения и пожелания:</p>
+    <a class="btn btn-primary btn-sm btn-block" href="https://max.ru/u/f9LHodD0cOLZqpb_MDC1fK-aUhgyQaoS6QGXQQ7RQQcUxLrQkuF_A0H-3-A" target="_blank" rel="noopener noreferrer">✉️ Написать Разработчику</a>
+
     <div class="modal-actions">
-      <button class="btn btn-primary btn-sm" onclick="closeModal('rulesModal')">Понятно</button>
+      <button class="btn btn-outline btn-sm" onclick="closeModal('rulesModal')">Понятно</button>
+    </div>
+  </div>
+</div>
+
+<!-- МОДАЛКА: СТАТИСТИКА ПО ВОДИТЕЛЯМ (ДЛЯ РАЗРАБОТЧИКА И СУПЕРАДМИНА) -->
+<div id="statsModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('statsModal')">
+  <div class="modal">
+    <h3>📊 Статистика по водителям</h3>
+    <div class="archive-presets" id="statsPeriodBtns">
+      <button type="button" class="btn btn-outline btn-xs period-btn active" data-period="1w" onclick="loadStats('1w')">Прошедшая нед.</button>
+      <button type="button" class="btn btn-outline btn-xs period-btn" data-period="2w" onclick="loadStats('2w')">2 недели</button>
+      <button type="button" class="btn btn-outline btn-xs period-btn" data-period="1m" onclick="loadStats('1m')">1 месяц</button>
+      <button type="button" class="btn btn-outline btn-xs period-btn" data-period="2m" onclick="loadStats('2m')">2 месяца</button>
+      <button type="button" class="btn btn-outline btn-xs period-btn" data-period="3m" onclick="loadStats('3m')">3 месяца</button>
+    </div>
+    <div id="statsMetaBox" class="stats-meta hidden"></div>
+    <div id="statsResults" class="archive-results" style="margin-top:6px;"></div>
+    <div class="modal-actions">
+      <button type="button" id="statsCopyBtn" class="btn btn-outline btn-sm hidden" onclick="copyStatsText()">📋 Скопировать</button>
+      <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('statsModal')">Закрыть</button>
     </div>
   </div>
 </div>
@@ -968,6 +1090,8 @@
   let sessionCounter = 0;
   let activeControllers = new Set();
   let lastArchiveBookings = [];
+  let lastStatsData = null;
+  let installBannerTimer = null;
 
   let pickerTargetValueId = null;
   let pickerTargetTriggerId = null;
@@ -999,7 +1123,32 @@
 
   function togglePinVisibility() {
     const inp = document.getElementById('pinInput');
-    inp.type = inp.type === 'password' ? 'text' : 'password';
+    inp.classList.toggle('pin-masked');
+  }
+
+  // Плашка предложения добавить на рабочий стол на 8 секунд
+  function showInstallBanner() {
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    if (isStandalone) return;
+
+    const ua = navigator.userAgent || '';
+    const isIOS = /iPad|iPhone|iPod/.test(ua);
+    const textEl = document.getElementById('installHintText');
+    if (isIOS) {
+      textEl.innerHTML = '<b>📲 Добавьте «Дежурку» на рабочий стол:</b> нажмите кнопку <b>«Поделиться»</b> внизу экрана → <b>«На экран Домой»</b>.';
+    } else {
+      textEl.innerHTML = '<b>📲 Добавьте «Дежурку» на рабочий стол:</b> откройте меню браузера (<b>⋮</b> или <b>≡</b>) → <b>«Добавить на главный экран»</b>.';
+    }
+
+    const banner = document.getElementById('installHintBanner');
+    banner.classList.remove('hidden');
+    clearTimeout(installBannerTimer);
+    installBannerTimer = setTimeout(hideInstallBanner, 8000);
+  }
+
+  function hideInstallBanner() {
+    clearTimeout(installBannerTimer);
+    document.getElementById('installHintBanner').classList.add('hidden');
   }
 
   function abortAllRequests() {
@@ -1120,7 +1269,6 @@
     return 'day_main';
   }
 
-  // Разрешено: оба подхвата (утренний + вечерний) в один день, если нет несовместимого основного дежурства
   function checkSameDayConflict(dayUserBookings, newLimit) {
     const newSub = getShiftSubtype(newLimit.category, newLimit.name, newLimit.time);
     for (const b of dayUserBookings) {
@@ -1178,7 +1326,7 @@
     });
     if (getAttemptsLeft() <= 0) return;
 
-    if (currentPin) {
+    if (currentPin && /^\d{6}$/.test(currentPin)) {
       document.getElementById('pinInput').value = currentPin;
       const cachedRaw = localStorage.getItem('dezhurka_cache_' + currentPin);
       if (cachedRaw) {
@@ -1189,12 +1337,17 @@
             document.getElementById('loginScreen').classList.add('hidden');
             document.getElementById('appScreen').classList.remove('hidden');
             document.getElementById('uiSyncTime').textContent = 'Обновление данных...';
+            showInstallBanner();
             refreshState(false);
             return;
           }
         } catch (e) {}
       }
       doLogin(true);
+    } else if (currentPin) {
+      // Если в памяти остался старый 4-значный пароль, сбрасываем для нового входа
+      localStorage.removeItem('dezhurka_pin');
+      currentPin = '';
     }
   });
 
@@ -1204,11 +1357,11 @@
       return;
     }
 
-    const pin = document.getElementById('pinInput').value.replace(/\s/g, '').trim();
+    const pin = document.getElementById('pinInput').value.replace(/\D/g, '').slice(0, 6);
     const errEl = document.getElementById('loginError');
     const btn = document.getElementById('loginBtn');
-    if (pin.length < 4) {
-      errEl.textContent = 'Пароль должен содержать минимум 4 символа';
+    if (pin.length < 6) {
+      errEl.textContent = 'Введите 6-значный цифровой пароль';
       return;
     }
 
@@ -1242,6 +1395,7 @@
       applyState(res, false);
       document.getElementById('loginScreen').classList.add('hidden');
       document.getElementById('appScreen').classList.remove('hidden');
+      showInstallBanner();
     } catch (e) {
       if (!e.isCancelled) errEl.textContent = e.message;
     } finally {
@@ -1284,6 +1438,7 @@
   function logout() {
     sessionCounter++;
     abortAllRequests();
+    hideInstallBanner();
     if (currentPin) localStorage.removeItem('dezhurka_cache_' + currentPin);
     localStorage.removeItem('dezhurka_pin');
     currentPin = '';
@@ -1357,6 +1512,7 @@
     const isManager = u.role === 'superadmin' || isDev;
     document.getElementById('tabAdmin').classList.toggle('hidden', !isManager);
     document.getElementById('archiveOpenBtn').classList.toggle('hidden', !isManager);
+    document.getElementById('statsOpenBtn').classList.toggle('hidden', !isManager);
     document.getElementById('devAddUserBox').classList.toggle('hidden', !isDev);
     document.getElementById('subSettings').classList.toggle('hidden', !isDev);
 
@@ -1543,6 +1699,111 @@
 
     html += `</div></div>`;
     container.innerHTML = html;
+  }
+
+  // --- СТАТИСТИКА ПО ВОДИТЕЛЯМ ---
+  function openStatsModal() {
+    document.getElementById('statsModal').classList.remove('hidden');
+    loadStats('1w');
+  }
+
+  async function loadStats(period) {
+    document.querySelectorAll('#statsPeriodBtns .period-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.period === period);
+    });
+
+    const metaBox = document.getElementById('statsMetaBox');
+    const resBox = document.getElementById('statsResults');
+    const copyBtn = document.getElementById('statsCopyBtn');
+
+    metaBox.classList.add('hidden');
+    copyBtn.classList.add('hidden');
+    resBox.innerHTML = '<div style="text-align:center;color:var(--muted);padding:18px;font-size:14px;">Подсчёт статистики...</div>';
+
+    try {
+      const res = await apiCall({ action: 'getStats', pin: currentPin, period }, 2, 15000);
+      if (!res.ok) {
+        resBox.innerHTML = `<div style="text-align:center;color:var(--danger);padding:14px;">${esc(res.error || 'Ошибка')}</div>`;
+        return;
+      }
+      lastStatsData = res;
+      renderStatsResults(res);
+    } catch (e) {
+      if (!e.isCancelled) {
+        resBox.innerHTML = `<div style="text-align:center;color:var(--danger);padding:14px;">${esc(e.message)}</div>`;
+      }
+    }
+  }
+
+  function renderStatsResults(data) {
+    const metaBox = document.getElementById('statsMetaBox');
+    const resBox = document.getElementById('statsResults');
+    const copyBtn = document.getElementById('statsCopyBtn');
+    const rows = data.rows || [];
+
+    const greenCnt = rows.filter(r => r.status === 'green').length;
+    const orangeCnt = rows.filter(r => r.status === 'orange').length;
+    const redCnt = rows.filter(r => r.status === 'red' || r.status === 'red_excl').length;
+
+    metaBox.innerHTML = `
+      <div><b>Период:</b> ${formatFullDate(data.dateFrom)} – ${formatFullDate(data.dateTo)} (${data.weeksCount} нед., норма: ${data.normTotal})</div>
+      <div style="margin-top:4px;">🟢 Норма: <b>${greenCnt}</b> • 🟠 Недобор: <b>${orangeCnt}</b> • 🔴 Нарушение / 0: <b>${redCnt}</b></div>
+    `;
+    metaBox.classList.remove('hidden');
+
+    if (rows.length === 0) {
+      resBox.innerHTML = '<div style="text-align:center;color:var(--muted);padding:14px;font-size:14px;">Нет водителей для расчёта статистики.</div>';
+      return;
+    }
+
+    resBox.innerHTML = rows.map(r => {
+      let cls = 'stats-green';
+      let prefix = '';
+      if (r.status === 'orange') cls = 'stats-orange';
+      else if (r.status === 'red') cls = 'stats-red';
+      else if (r.status === 'red_excl') {
+        cls = 'stats-red';
+        prefix = '❗ ';
+      }
+
+      let extra = '';
+      if (data.weeksCount > 1) {
+        if (r.zeroWeeks > 0) extra = ` • пустых нед.: ${r.zeroWeeks}`;
+        else if (r.missedWeeks > 0) extra = ` • нед. с недобором: ${r.missedWeeks}`;
+      }
+
+      return `<div class="stats-row ${cls}">
+        <div>
+          <div class="stats-name">${prefix}${esc(r.name)}</div>
+          <div class="stats-detail">${r.main} осн., ${r.podhvat} подхв.${extra}</div>
+        </div>
+        <div class="stats-score">${r.credits} / ${data.normTotal}</div>
+      </div>`;
+    }).join('');
+
+    copyBtn.classList.remove('hidden');
+  }
+
+  function copyStatsText() {
+    if (!lastStatsData || !lastStatsData.rows) return;
+    const d = lastStatsData;
+    const lines = [
+      `📊 СТАТИСТИКА ПО ВОДИТЕЛЯМ (${formatFullDate(d.dateFrom)} – ${formatFullDate(d.dateTo)}):`,
+      `Норма: ${d.normTotal} деж. (${d.weeksCount} нед.)\n`
+    ];
+    d.rows.forEach(r => {
+      let mark = '🟢';
+      if (r.status === 'orange') mark = '🟠';
+      else if (r.status === 'red') mark = '🔴';
+      else if (r.status === 'red_excl') mark = '🔴❗';
+      lines.push(`${mark} ${r.name} — ${r.credits}/${d.normTotal} (${r.main} осн., ${r.podhvat} подхв.)`);
+    });
+    const text = lines.join('\n');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast('Статистика скопирована!', 'ok')).catch(() => fallbackCopy(text));
+    } else {
+      fallbackCopy(text);
+    }
   }
 
   // --- АРХИВ ЗАПИСЕЙ ---
@@ -1788,7 +2049,6 @@
       return;
     }
 
-    // Предупреждение при повторном внесении того же водителя в этот список
     const alreadyInThisSlot = state.bookings.some(b =>
       b.date === date && b.limitId === limitId && !b.isPriority && b.driverName === driverName
     );
@@ -1931,7 +2191,7 @@
 
     let html = '';
     for (const u of filtered) {
-      const pinText = u.pin ? ` • Пароль: <b>${esc(u.pin)}</b>` : ' • Пароль: ••••';
+      const pinText = u.pin ? ` • Пароль: <b>${esc(u.pin)}</b>` : ' • Пароль: ••••••';
       const roleRu = ROLE_LABELS[u.role] || u.role;
       const canToggleAdmin = u.role === 'user' || u.role === 'admin';
 
@@ -1948,7 +2208,7 @@
             ${u.role === 'admin' ? '★ Админ' : '☆ В Админы'}
           </button>` : ''}
           ${isDev ? `<button class="btn btn-outline btn-xs" onclick="fillUserForm('${esc(u.pin)}')">Изм.</button>` : ''}
-          ${isDev && u.pin.toLowerCase() !== currentPin.toLowerCase() ? `<button class="btn btn-danger btn-xs" onclick="deleteUser('${esc(u.pin)}', '${esc(u.name)}')">✕</button>` : ''}
+          ${isDev && u.pin !== currentPin ? `<button class="btn btn-danger btn-xs" onclick="deleteUser('${esc(u.pin)}', '${esc(u.name)}')">✕</button>` : ''}
         </div>
       </div>`;
     }
@@ -1992,12 +2252,12 @@
   async function saveUser() {
     const oldPin = document.getElementById('editOldPin').value;
     const name = document.getElementById('editUserName').value.trim();
-    const newPin = document.getElementById('editUserPin').value.replace(/[^a-zA-Zа-яА-ЯёЁ0-9]/g, '').slice(0, 12);
+    const newPin = document.getElementById('editUserPin').value.replace(/\D/g, '').slice(0, 6);
     const role = document.getElementById('editUserRole').value;
     const blocked = document.getElementById('editUserBlocked').value === '1';
 
-    if (!name || newPin.length < 4) {
-      showToast('Укажите имя и пароль от 4 до 12 символов (буквы/цифры)', 'err');
+    if (!name || newPin.length !== 6) {
+      showToast('Укажите имя и ровно 6 цифр пароля', 'err');
       return;
     }
     showToast('Сохраняем...');
