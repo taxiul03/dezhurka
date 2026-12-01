@@ -61,12 +61,12 @@
     }
     .pin-input {
       width: 100%;
-      padding: 14px 44px 14px 14px;
-      font-size: 26px;
+      padding: 14px 44px 14px 14px !important;
+      font-size: 26px !important;
       text-align: center;
       letter-spacing: 6px;
-      border: 2px solid var(--border);
-      border-radius: 10px;
+      border: 2px solid var(--border) !important;
+      border-radius: 10px !important;
       outline: none;
       font-weight: 700;
     }
@@ -74,7 +74,7 @@
       -webkit-text-security: disc;
       text-security: disc;
     }
-    .pin-input:focus { border-color: var(--primary); }
+    .pin-input:focus { border-color: var(--primary) !important; }
     .eye-btn {
       position: absolute;
       right: 8px;
@@ -125,6 +125,18 @@
       padding: 0 4px;
       line-height: 1;
       flex-shrink: 0;
+    }
+
+    /* Баннер для заблокированного пользователя */
+    .blocked-banner {
+      background: var(--danger-bg);
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 700;
     }
 
     /* Кнопки */
@@ -437,12 +449,6 @@
       color: var(--text);
       width: 100%;
     }
-    .pin-input {
-      padding: 14px 44px 14px 14px !important;
-      font-size: 26px !important;
-      border: 2px solid var(--border) !important;
-      border-radius: 10px !important;
-    }
 
     /* Модальные окна */
     .modal-backdrop {
@@ -482,6 +488,16 @@
     .rules-list { margin: 0; padding-left: 18px; font-size: 14px; }
     .rules-list li { margin-bottom: 4px; }
     .rules-list li:last-child { margin-bottom: 0; }
+    .rules-note {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
 
     /* Архив и Статистика */
     .archive-presets {
@@ -647,11 +663,21 @@
     .unlock-info-box {
       background: #f0f9ff;
       border: 1px solid #bae6fd;
-      border-radius: 9px;
-      padding: 10px 12px;
+      border-radius: 10px;
+      padding: 11px 12px;
       margin-bottom: 12px;
       font-size: 13px;
       color: #0c4a6e;
+    }
+    .unlock-edit-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      margin-top: 8px;
+    }
+    .unlock-edit-row input {
+      padding: 6px 8px;
+      font-size: 13px;
     }
 
     /* Уведомление Toast */
@@ -691,6 +717,12 @@
       gap: 8px;
     }
     .admin-row:last-child { border-bottom: none; }
+    .admin-user-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
     .footer {
       text-align: center;
       color: var(--muted);
@@ -727,13 +759,13 @@
         Ввести код разблокировки
       </button>
       <div id="unlockForm" class="hidden" style="margin-top:10px;">
-        <input type="tel" id="unlockCodeInput" inputmode="numeric" placeholder="Код от Суперадмина" autocomplete="off" style="text-align:center;margin-bottom:8px;font-weight:700;">
+        <input type="tel" id="unlockCodeInput" inputmode="numeric" placeholder="Код от Суперадмина" autocomplete="off" style="text-align:center;margin-bottom:8px;font-weight:700;" oninput="this.value=this.value.replace(/\D/g,'').slice(0,12)">
         <button type="button" id="unlockBtn" class="btn btn-primary btn-sm btn-block" onclick="submitUnlockDevice()">Разблокировать</button>
         <p id="unlockError" style="color:var(--danger);font-size:12px;margin:8px 0 0;font-weight:600;"></p>
       </div>
     </div>
   </div>
-  <div class="footer">Created by Sheriff ✡ Ver.008, december 2026</div>
+  <div class="footer">Created by Sheriff ✡ Ver.009, december 2026</div>
 </div>
 
 <!-- ОСНОВНОЕ ПРИЛОЖЕНИЕ -->
@@ -757,6 +789,11 @@
       <button id="refreshBtn" class="btn btn-outline btn-sm" onclick="refreshState(true)">↻ Обновить</button>
       <button class="btn btn-outline btn-sm" onclick="logout()">Выйти</button>
     </div>
+  </div>
+
+  <!-- Предупреждение для заблокированного водителя -->
+  <div id="blockedUserBanner" class="blocked-banner hidden">
+    ⛔ Запись на дежурства для вас заблокирована Суперадмином. Ваши уже взятые дежурства сохранены.
   </div>
 
   <div class="tabs">
@@ -789,7 +826,11 @@
     <!-- Подвкладка: Водители и Админы -->
     <div id="adminDriversPanel">
       <div class="unlock-info-box">
-        🔑 Код разблокировки устройств (после 5 ошибок пароля): <b id="uiUnlockCodeView">—</b>
+        <div>🔑 Код разблокировки устройств (после 5 ошибок пароля): <b id="uiUnlockCodeView">—</b></div>
+        <div class="unlock-edit-row">
+          <input type="tel" id="quickUnlockCodeInput" inputmode="numeric" pattern="[0-9]*" maxlength="12" placeholder="Новый код (4–12 цифр)" oninput="this.value=this.value.replace(/\D/g,'').slice(0,12)">
+          <button type="button" id="quickUnlockSaveBtn" class="btn btn-primary btn-sm" style="white-space:nowrap;" onclick="saveQuickUnlockCode()">Изменить</button>
+        </div>
       </div>
 
       <div id="devAddUserBox" class="admin-card hidden">
@@ -833,7 +874,7 @@
           <span id="adminCounterBadge" class="badge badge-admin">Админов: 0 / 4</span>
         </div>
         <p style="font-size:12px;color:var(--muted);margin:0 0 10px;">
-          Роль «Админ» (не более 4 человек) даёт право записываться в любую смену сверх лимита мест (под номером 11 и т.д.) по общим правилам.
+          Кнопка «Заблок» запрещает водителю записываться на новые смены (уже взятые смены сохраняются). Роль «Админ» (не более 4 чел.) позволяет вставать в смену сверх лимита мест.
         </p>
         <div class="inline-search-wrap">
           <span>🔍</span>
@@ -939,15 +980,15 @@
           </div>
         </div>
         <div class="form-group">
-          <label>Код разблокировки устройств (после 5 ошибок)</label>
-          <input type="text" id="cfgUnlockCode" maxlength="12" placeholder="842619">
+          <label>Код разблокировки устройств (4–12 цифр)</label>
+          <input type="tel" id="cfgUnlockCode" inputmode="numeric" maxlength="12" placeholder="842619" oninput="this.value=this.value.replace(/\D/g,'').slice(0,12)">
         </div>
         <button class="btn btn-primary btn-block" onclick="saveSettings()">Сохранить настройки</button>
       </div>
     </div>
   </div>
 
-  <div class="footer">Created by Sheriff ✡ Ver.008, december 2026</div>
+  <div class="footer">Created by Sheriff ✡ Ver.009, december 2026</div>
 </div>
 
 <!-- МОДАЛКА: ПОРЯДОК ЗАПОЛНЕНИЯ ДЕЖУРКИ -->
@@ -955,8 +996,8 @@
   <div class="modal rules-body">
     <h3>Порядок заполнения дежурки</h3>
     <p><b>Уважаемые коллеги!</b></p>
-    <p>Этот сервис создан для автоматизации записи на дежурства и облегчения работы Вадима Михайловича — он продолжает вести график в статусе <b>Суперадмина</b>.</p>
-    <p>Каждому из вас выдан личный 6-значный пароль для входа. Пожалуйста, сохраните его, чтобы не потерять доступ.</p>
+    <p>Этот сервис создан для автоматизации записи на дежурства.</p>
+    <p>Каждому из Вас выдан личный 6-значный пароль для входа в приложение. Пожалуйста, сохраните его, чтобы не потерять доступ.</p>
 
     <div class="rules-block">
       <div class="rules-block-title">Этапы записи (открытие с 16:00)</div>
@@ -972,9 +1013,14 @@
       <div class="rules-block-title">Время дежурств</div>
       <ul class="rules-list">
         <li><b>День:</b> 06:00 – 18:00</li>
+        <li><b>День (выходные):</b> 07:00 – 18:00</li>
         <li><b>Ночь (будни):</b> 18:00 – 02:00</li>
         <li><b>Ночь (выходные):</b> 18:00 – 06:00</li>
       </ul>
+    </div>
+
+    <div class="rules-note">
+      Три любых подхвата в неделю приравниваются к одному дежурству.
     </div>
 
     <p style="margin-bottom:8px;">По всем вопросам, касающимся графика (замена, подмена, снятие с дежурства, непредвиденные обстоятельства, форс-мажоры и т.п.), пишите <b>Суперадмину (Вадиму)</b> в группе <b>«Дежурка 2»</b>:</p>
@@ -1126,7 +1172,6 @@
     inp.classList.toggle('pin-masked');
   }
 
-  // Плашка предложения добавить на рабочий стол на 8 секунд
   function showInstallBanner() {
     const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
     if (isStandalone) return;
@@ -1158,7 +1203,8 @@
     activeControllers.clear();
   }
 
-  async function apiCall(payload, retries = 2, timeoutMs = 12000) {
+  // Повышенная стабильность запросов: 3 попытки, таймаут 20 сек и защита от кэша
+  async function apiCall(payload, retries = 3, timeoutMs = 20000) {
     const mySession = sessionCounter;
     for (let attempt = 1; attempt <= retries; attempt++) {
       if (mySession !== sessionCounter) {
@@ -1170,7 +1216,8 @@
       activeControllers.add(controller);
       const timer = setTimeout(() => controller.abort(), timeoutMs);
       try {
-        const res = await fetch(API_URL, {
+        const urlWithTs = API_URL + '?t=' + Date.now() + '_' + attempt;
+        const res = await fetch(urlWithTs, {
           method: 'POST',
           cache: 'no-store',
           redirect: 'follow',
@@ -1185,6 +1232,7 @@
           cancelErr.isCancelled = true;
           throw cancelErr;
         }
+        if (!res.ok) throw new Error('HTTP ' + res.status);
         return await res.json();
       } catch (err) {
         clearTimeout(timer);
@@ -1197,7 +1245,7 @@
         if (attempt === retries) {
           throw new Error('Нет связи с сервером. Проверьте интернет и попробуйте снова.');
         }
-        await new Promise(r => setTimeout(r, 700 * attempt));
+        await new Promise(r => setTimeout(r, 800 * attempt));
       }
     }
   }
@@ -1207,7 +1255,7 @@
     el.textContent = msg;
     el.className = 'toast ' + type;
     clearTimeout(el._t);
-    el._t = setTimeout(() => el.classList.add('hidden'), 3400);
+    el._t = setTimeout(() => el.classList.add('hidden'), 3600);
   }
 
   function esc(str) {
@@ -1345,7 +1393,6 @@
       }
       doLogin(true);
     } else if (currentPin) {
-      // Если в памяти остался старый 4-значный пароль, сбрасываем для нового входа
       localStorage.removeItem('dezhurka_pin');
       currentPin = '';
     }
@@ -1373,7 +1420,7 @@
     btn.textContent = 'Вход...';
 
     try {
-      const res = await apiCall({ action: 'login', pin }, 2, 12000);
+      const res = await apiCall({ action: 'login', pin }, 3, 20000);
       if (!res.ok) {
         if (res.wrongPin && !silent) {
           const left = getAttemptsLeft() - 1;
@@ -1416,7 +1463,7 @@
     btn.disabled = true;
     btn.textContent = 'Проверка...';
     try {
-      const res = await apiCall({ action: 'unlockDevice', code }, 2, 12000);
+      const res = await apiCall({ action: 'unlockDevice', code }, 3, 20000);
       if (!res.ok) {
         errEl.textContent = res.error || 'Неверный код';
         return;
@@ -1461,10 +1508,10 @@
     const btn = document.getElementById('refreshBtn');
     if (btn) btn.disabled = true;
     try {
-      const res = await apiCall({ action: 'getState', pin: currentPin }, 2, 12000);
+      const res = await apiCall({ action: 'getState', pin: currentPin }, 3, 20000);
       if (!res.ok) {
         showToast(res.error || 'Ошибка обновления', 'err');
-        if (res.wrongPin || String(res.error || '').includes('заблокирован')) {
+        if (res.wrongPin) {
           logout();
         }
         return;
@@ -1503,13 +1550,15 @@
       badge.className = 'badge hidden';
     }
 
+    document.getElementById('blockedUserBanner').classList.toggle('hidden', !u.blocked);
+
     if (!fromCache) {
       const nowStr = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
       document.getElementById('uiSyncTime').textContent = 'Обновлено в ' + nowStr;
     }
 
-    const isDev = u.role === 'developer';
-    const isManager = u.role === 'superadmin' || isDev;
+    const isDev = !u.blocked && u.role === 'developer';
+    const isManager = !u.blocked && (u.role === 'superadmin' || u.role === 'developer');
     document.getElementById('tabAdmin').classList.toggle('hidden', !isManager);
     document.getElementById('archiveOpenBtn').classList.toggle('hidden', !isManager);
     document.getElementById('statsOpenBtn').classList.toggle('hidden', !isManager);
@@ -1575,11 +1624,12 @@
     const weekDates = activeTab === 'cur' ? state.currentWeekDates : state.nextWeekDates;
     const selectedDay = activeTab === 'cur' ? (selectedDayCur || 1) : (selectedDayNext || 1);
     const mode = activeTab === 'cur' ? state.rules.currentWeekMode : state.rules.nextWeekMode;
-    const canBookRegular = mode !== 'CLOSED' && mode !== 'VIEW_ONLY';
+    const isBlocked = !!state.user.blocked;
+    const canBookRegular = !isBlocked && mode !== 'CLOSED' && mode !== 'VIEW_ONLY';
     const todayYMD = getTodayYMD(state);
 
-    const isManager = state.user.role === 'superadmin' || state.user.role === 'developer';
-    const isPriorityAdmin = state.user.role === 'admin';
+    const isManager = !isBlocked && (state.user.role === 'superadmin' || state.user.role === 'developer');
+    const isPriorityAdmin = !isBlocked && state.user.role === 'admin';
 
     const subTabsEl = document.getElementById('daySubTabs');
     subTabsEl.innerHTML = weekDates.map(d => {
@@ -1721,7 +1771,7 @@
     resBox.innerHTML = '<div style="text-align:center;color:var(--muted);padding:18px;font-size:14px;">Подсчёт статистики...</div>';
 
     try {
-      const res = await apiCall({ action: 'getStats', pin: currentPin, period }, 2, 15000);
+      const res = await apiCall({ action: 'getStats', pin: currentPin, period }, 3, 20000);
       if (!res.ok) {
         resBox.innerHTML = `<div style="text-align:center;color:var(--danger);padding:14px;">${esc(res.error || 'Ошибка')}</div>`;
         return;
@@ -1861,7 +1911,7 @@
     copyBtn.classList.add('hidden');
 
     try {
-      const res = await apiCall({ action: 'getArchive', pin: currentPin, dateFrom, dateTo }, 2, 15000);
+      const res = await apiCall({ action: 'getArchive', pin: currentPin, dateFrom, dateTo }, 3, 20000);
       if (!res.ok) {
         showToast(res.error || 'Ошибка загрузки архива', 'err');
         return;
@@ -2001,6 +2051,10 @@
   }
 
   function askBook(date, dayName, limitId, shiftName, shiftTime, category) {
+    if (state.user.blocked) {
+      showToast('Запись на дежурства для вас заблокирована Суперадмином.', 'err');
+      return;
+    }
     const weekDatesSet = (activeTab === 'cur' ? state.currentWeekDates : state.nextWeekDates).map(d => d.date);
     const userWeekBookings = state.bookings.filter(b => weekDatesSet.includes(b.date) && b.driverName === state.user.name);
     const mainCount = userWeekBookings.filter(b => b.category === 'main').length;
@@ -2022,7 +2076,7 @@
       closeModal('confirmModal');
       showToast('Записываем...');
       try {
-        const res = await apiCall({ action: 'book', pin: currentPin, date, limitId }, 3, 15000);
+        const res = await apiCall({ action: 'book', pin: currentPin, date, limitId }, 3, 20000);
         if (!res.ok) {
           showToast(res.error || 'Не удалось записаться', 'err');
           refreshState(false);
@@ -2062,7 +2116,7 @@
 
     showToast('Записываем водителя...');
     try {
-      const res = await apiCall({ action: 'adminAssign', pin: currentPin, date, limitId, driverName }, 3, 15000);
+      const res = await apiCall({ action: 'adminAssign', pin: currentPin, date, limitId, driverName }, 3, 20000);
       if (!res.ok) {
         showToast(res.error || 'Ошибка', 'err');
         return;
@@ -2078,7 +2132,7 @@
     if (!confirm(`Снять водителя ${driverName} со смены?`)) return;
     showToast('Удаляем...');
     try {
-      const res = await apiCall({ action: 'adminDeleteBooking', pin: currentPin, bookingId }, 3, 15000);
+      const res = await apiCall({ action: 'adminDeleteBooking', pin: currentPin, bookingId }, 3, 20000);
       if (!res.ok) {
         showToast(res.error || 'Ошибка', 'err');
         return;
@@ -2096,7 +2150,7 @@
 
     showToast('Удаляем все записи за день...');
     try {
-      const res = await apiCall({ action: 'adminClearDay', pin: currentPin, date }, 2, 18000);
+      const res = await apiCall({ action: 'adminClearDay', pin: currentPin, date }, 3, 22000);
       if (!res.ok) {
         showToast(res.error || 'Ошибка очистки дня', 'err');
         return;
@@ -2171,6 +2225,41 @@
     document.getElementById('adminSettingsPanel').classList.toggle('hidden', sub !== 'settings');
   }
 
+  // Смена кода разблокировки прямо в панели управления (Разработчик и Суперадмин)
+  async function saveQuickUnlockCode() {
+    const inp = document.getElementById('quickUnlockCodeInput');
+    const btn = document.getElementById('quickUnlockSaveBtn');
+    const newCode = inp.value.replace(/\D/g, '').trim();
+
+    if (newCode.length < 4 || newCode.length > 12) {
+      showToast('Введите от 4 до 12 цифр', 'err');
+      return;
+    }
+
+    // Мгновенная локальная проверка на совпадение с видимыми паролями + основная проверка на сервере
+    if (state.users && state.users.some(u => u.pin && String(u.pin).trim() === newCode)) {
+      showToast('Этот код совпадает с паролем одного из пользователей! Выберите другой.', 'err');
+      return;
+    }
+
+    btn.disabled = true;
+    showToast('Сохраняем код разблокировки...');
+    try {
+      const res = await apiCall({ action: 'managerSaveUnlockCode', pin: currentPin, code: newCode }, 3, 20000);
+      if (!res.ok) {
+        showToast(res.error || 'Ошибка сохранения кода', 'err');
+        return;
+      }
+      inp.value = '';
+      applyState(res, false);
+      showToast('Код разблокировки обновлён!', 'ok');
+    } catch (e) {
+      if (!e.isCancelled) showToast(e.message, 'err');
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
   function renderUsersAdmin() {
     const listEl = document.getElementById('adminUsersList');
     const isDev = state.user.role === 'developer';
@@ -2194,16 +2283,22 @@
       const pinText = u.pin ? ` • Пароль: <b>${esc(u.pin)}</b>` : ' • Пароль: ••••••';
       const roleRu = ROLE_LABELS[u.role] || u.role;
       const canToggleAdmin = u.role === 'user' || u.role === 'admin';
+      const canBlock = isDev
+        ? (u.name !== state.user.name)
+        : (u.name !== state.user.name && u.role !== 'superadmin' && u.role !== 'developer');
 
       html += `<div class="admin-row">
-        <div>
-          <div style="font-weight:700;">
-            ${esc(u.name)}
-            ${u.blocked ? '<span style="color:var(--danger);font-size:12px;">[Заблокирован]</span>' : ''}
+        <div class="admin-user-left">
+          ${canBlock ? `<button class="btn btn-xs ${u.blocked ? 'btn-success' : 'btn-danger'}" style="flex-shrink:0;" onclick="toggleBlockUser('${esc(u.name)}', ${u.blocked ? 'true' : 'false'})">${u.blocked ? 'Разблок' : 'Заблок'}</button>` : ''}
+          <div style="min-width:0;">
+            <div style="font-weight:700;">
+              ${esc(u.name)}
+              ${u.blocked ? '<span style="color:var(--danger);font-size:12px;">[Заблокирован]</span>' : ''}
+            </div>
+            <div style="font-size:12px;color:var(--muted);">${esc(roleRu)}${pinText}</div>
           </div>
-          <div style="font-size:12px;color:var(--muted);">${esc(roleRu)}${pinText}</div>
         </div>
-        <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;">
+        <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;flex-shrink:0;">
           ${canToggleAdmin ? `<button class="btn btn-xs ${u.role === 'admin' ? 'btn-prio' : 'btn-outline'}" onclick="toggleAdminRole('${esc(u.name)}')">
             ${u.role === 'admin' ? '★ Админ' : '☆ В Админы'}
           </button>` : ''}
@@ -2215,10 +2310,30 @@
     listEl.innerHTML = html;
   }
 
+  async function toggleBlockUser(targetName, currentlyBlocked) {
+    const msg = currentlyBlocked
+      ? `Разблокировать водителя «${targetName}» и вернуть ему возможность записи?`
+      : `Заблокировать водителя «${targetName}»?\nОн не сможет записываться на новые смены, но уже взятые дежурства сохранятся.`;
+    if (!confirm(msg)) return;
+
+    showToast(currentlyBlocked ? 'Разблокируем...' : 'Блокируем...');
+    try {
+      const res = await apiCall({ action: 'managerToggleBlock', pin: currentPin, targetName }, 3, 20000);
+      if (!res.ok) {
+        showToast(res.error || 'Ошибка', 'err');
+        return;
+      }
+      applyState(res, false);
+      showToast(currentlyBlocked ? `${targetName} разблокирован` : `${targetName} заблокирован`, 'ok');
+    } catch (e) {
+      if (!e.isCancelled) showToast(e.message, 'err');
+    }
+  }
+
   async function toggleAdminRole(targetName) {
     showToast('Обновляем роль...');
     try {
-      const res = await apiCall({ action: 'managerToggleAdmin', pin: currentPin, targetName }, 3, 15000);
+      const res = await apiCall({ action: 'managerToggleAdmin', pin: currentPin, targetName }, 3, 20000);
       if (!res.ok) {
         showToast(res.error || 'Ошибка', 'err');
         return;
@@ -2262,7 +2377,7 @@
     }
     showToast('Сохраняем...');
     try {
-      const res = await apiCall({ action: 'devSaveUser', pin: currentPin, oldPin, newPin, name, role, blocked }, 3, 15000);
+      const res = await apiCall({ action: 'devSaveUser', pin: currentPin, oldPin, newPin, name, role, blocked }, 3, 20000);
       if (!res.ok) {
         showToast(res.error || 'Ошибка', 'err');
         return;
@@ -2278,7 +2393,7 @@
   async function deleteUser(oldPin, name) {
     if (!confirm(`Удалить пользователя ${name}?`)) return;
     try {
-      const res = await apiCall({ action: 'devDeleteUser', pin: currentPin, oldPin }, 3, 15000);
+      const res = await apiCall({ action: 'devDeleteUser', pin: currentPin, oldPin }, 3, 20000);
       if (res.ok) {
         await refreshState(false);
         showToast('Удалено', 'ok');
@@ -2344,7 +2459,7 @@
     }
     showToast('Сохраняем смену...');
     try {
-      const res = await apiCall({ action: 'adminSaveLimit', pin: currentPin, id, dayOfWeek, category, name, time, capacity }, 3, 15000);
+      const res = await apiCall({ action: 'adminSaveLimit', pin: currentPin, id, dayOfWeek, category, name, time, capacity }, 3, 20000);
       if (res.ok) {
         document.getElementById('filterLimitDay').value = String(dayOfWeek);
         resetLimitForm();
@@ -2359,7 +2474,7 @@
   async function deleteLimit(limitId) {
     if (!confirm('Удалить эту смену из шаблона недели?')) return;
     try {
-      const res = await apiCall({ action: 'adminDeleteLimit', pin: currentPin, limitId }, 3, 15000);
+      const res = await apiCall({ action: 'adminDeleteLimit', pin: currentPin, limitId }, 3, 20000);
       if (res.ok) {
         await refreshState(false);
         showToast('Смена удалена', 'ok');
@@ -2381,7 +2496,7 @@
   }
 
   async function saveSettings() {
-    const unlockCode = document.getElementById('cfgUnlockCode').value.trim() || '842619';
+    const unlockCode = document.getElementById('cfgUnlockCode').value.replace(/\D/g, '').trim() || '842619';
     const settings = {
       override_mode: document.getElementById('cfgOverride').value,
       fri_hour: Number(document.getElementById('cfgFri').value),
@@ -2392,11 +2507,13 @@
     };
     showToast('Сохраняем настройки...');
     try {
-      const res = await apiCall({ action: 'devSaveSettings', pin: currentPin, settings }, 3, 15000);
-      if (res.ok) {
-        await refreshState(false);
-        showToast('Настройки применены!', 'ok');
+      const res = await apiCall({ action: 'devSaveSettings', pin: currentPin, settings }, 3, 20000);
+      if (!res.ok) {
+        showToast(res.error || 'Ошибка сохранения настроек', 'err');
+        return;
       }
+      await refreshState(false);
+      showToast('Настройки применены!', 'ok');
     } catch (e) {
       if (!e.isCancelled) showToast(e.message, 'err');
     }
