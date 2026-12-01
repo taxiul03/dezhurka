@@ -51,22 +51,47 @@
       text-align: center;
     }
     .login-title { font-size: 26px; font-weight: 800; margin: 0 0 6px; color: var(--dark); }
-    .login-sub { color: var(--muted); font-size: 14px; margin: 0 0 20px; }
+    .login-sub { color: var(--muted); font-size: 14px; margin: 0 0 18px; }
+
+    .pin-wrap {
+      position: relative;
+      margin-bottom: 14px;
+    }
     .pin-input {
       width: 100%;
-      padding: 14px;
-      font-size: 28px;
+      padding: 14px 44px 14px 14px;
+      font-size: 22px;
       text-align: center;
-      letter-spacing: 8px;
+      letter-spacing: 3px;
       border: 2px solid var(--border);
       border-radius: 10px;
       outline: none;
-      margin-bottom: 14px;
       font-weight: 700;
-      -webkit-text-security: disc;
-      text-security: disc;
     }
     .pin-input:focus { border-color: var(--primary); }
+    .eye-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      font-size: 18px;
+      cursor: pointer;
+      padding: 6px;
+      color: var(--muted);
+    }
+
+    .lock-box {
+      background: var(--danger-bg);
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
 
     /* Кнопки */
     .btn {
@@ -90,6 +115,7 @@
     .btn-danger { background: var(--danger); color: #fff; }
     .btn-prio { background: var(--prio); color: #fff; }
     .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-top { background: #1e293b; color: #f8fafc; border: 1px solid #334155; }
     .btn-sm { padding: 6px 10px; font-size: 13px; border-radius: 7px; }
     .btn-xs { padding: 3px 8px; font-size: 12px; border-radius: 6px; }
 
@@ -108,6 +134,7 @@
     }
     .user-info { display: flex; flex-direction: column; }
     .user-name { font-weight: 700; font-size: 17px; display: flex; align-items: center; gap: 6px; }
+    .top-actions { display: flex; gap: 6px; flex-wrap: wrap; }
     .badge {
       font-size: 11px;
       padding: 2px 7px;
@@ -207,9 +234,7 @@
       margin-bottom: 14px;
       overflow: hidden;
     }
-    .day-card.day-archived {
-      border-color: #cbd5e1;
-    }
+    .day-card.day-archived { border-color: #cbd5e1; }
     .day-header {
       background: #f8fafc;
       border-bottom: 1px solid var(--border);
@@ -220,9 +245,7 @@
       gap: 8px;
       flex-wrap: wrap;
     }
-    .day-card.day-archived .day-header {
-      background: #e2e8f0;
-    }
+    .day-card.day-archived .day-header { background: #e2e8f0; }
     .day-title { font-weight: 800; font-size: 16px; color: var(--dark); }
     .archive-badge {
       display: inline-block;
@@ -335,6 +358,15 @@
       border-top: 1px dashed #cbd5e1;
     }
 
+    .schedule-bottom-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
     /* Поле выпадающего списка с поиском */
     .picker-trigger {
       flex: 1;
@@ -357,7 +389,7 @@
     .picker-placeholder { color: var(--muted); }
     .picker-arrow { color: var(--muted); font-size: 12px; flex-shrink: 0; }
 
-    select, input[type="text"], input[type="number"] {
+    select, input[type="text"], input[type="number"], input[type="date"] {
       padding: 8px 10px;
       border: 1px solid var(--border);
       border-radius: 7px;
@@ -375,22 +407,61 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
       z-index: 100;
     }
     .modal {
       background: #fff;
       border-radius: 14px;
-      padding: 20px;
+      padding: 18px;
       width: 100%;
-      max-width: 420px;
+      max-width: 460px;
       max-height: 90vh;
       overflow-y: auto;
     }
-    .modal h3 { margin: 0 0 12px; font-size: 18px; }
+    .modal h3 { margin: 0 0 12px; font-size: 18px; color: var(--dark); }
     .form-group { margin-bottom: 12px; }
     .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: #334155; }
-    .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; }
+    .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; flex-wrap: wrap; }
+
+    /* Правила */
+    .rules-body p { margin: 0 0 10px; font-size: 14px; color: #1e293b; }
+    .rules-block {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 9px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    .rules-block-title { font-weight: 800; font-size: 13px; color: var(--primary); margin-bottom: 6px; text-transform: uppercase; }
+    .rules-list { margin: 0; padding-left: 18px; font-size: 14px; }
+    .rules-list li { margin-bottom: 4px; }
+    .rules-list li:last-child { margin-bottom: 0; }
+
+    /* Архив */
+    .archive-presets {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .archive-results {
+      margin-top: 12px;
+      max-height: 44vh;
+      overflow-y: auto;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 10px;
+    }
+    .archive-day-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .archive-day-title { font-weight: 800; font-size: 14px; margin-bottom: 6px; color: var(--dark); }
+    .archive-shift-title { font-weight: 700; font-size: 13px; color: var(--primary); margin: 6px 0 3px; }
+    .archive-drivers { font-size: 13px; color: #334155; padding-left: 10px; }
 
     /* Выпадающий список-пикер с лупой сверху */
     .picker-backdrop {
@@ -485,6 +556,16 @@
       padding: 5px 2px !important;
     }
 
+    .unlock-info-box {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 9px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      color: #0c4a6e;
+    }
+
     /* Уведомление Toast */
     .toast {
       position: fixed;
@@ -497,7 +578,7 @@
       border-radius: 10px;
       font-size: 14px;
       font-weight: 600;
-      z-index: 200;
+      z-index: 250;
       box-shadow: 0 6px 20px rgba(0,0,0,0.2);
       max-width: 92%;
       text-align: center;
@@ -536,12 +617,35 @@
 <div id="loginScreen" class="login-wrap">
   <div class="login-card">
     <h1 class="login-title">Дежурка</h1>
-    <p class="login-sub">Введите ваш 4-значный цифровой пароль</p>
-    <input type="tel" id="pinInput" class="pin-input" placeholder="••••" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" oninput="this.value=this.value.replace(/\D/g,'').slice(0,4)">
-    <button id="loginBtn" class="btn btn-primary btn-block" onclick="doLogin()">Войти</button>
-    <p id="loginError" style="color:var(--danger);font-size:13px;margin:12px 0 0;font-weight:600;"></p>
+
+    <!-- Обычная форма входа -->
+    <div id="loginFormBox">
+      <p class="login-sub">Введите ваш личный пароль (буквы и/или цифры)</p>
+      <div class="pin-wrap">
+        <input type="password" id="pinInput" class="pin-input" placeholder="Пароль" maxlength="12" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" oninput="this.value=this.value.replace(/\s/g,'').slice(0,12)">
+        <button type="button" class="eye-btn" id="eyeToggleBtn" onclick="togglePinVisibility()" title="Показать/скрыть пароль">👁</button>
+      </div>
+      <button id="loginBtn" class="btn btn-primary btn-block" onclick="doLogin()">Войти</button>
+      <p id="loginError" style="color:var(--danger);font-size:13px;margin:12px 0 0;font-weight:700;"></p>
+    </div>
+
+    <!-- Блокировка устройства после 5 неверных попыток -->
+    <div id="deviceLockedBox" class="hidden">
+      <div class="lock-box">
+        Вход с вашего устройства заблокирован!<br><br>
+        Для восстановления доступа обратитесь к Суперадмину!
+      </div>
+      <button type="button" class="btn btn-outline btn-sm btn-block" id="showUnlockBtn" onclick="document.getElementById('unlockForm').classList.remove('hidden');this.classList.add('hidden');">
+        Ввести код разблокировки
+      </button>
+      <div id="unlockForm" class="hidden" style="margin-top:10px;">
+        <input type="text" id="unlockCodeInput" placeholder="Код от Суперадмина" autocapitalize="none" autocomplete="off" style="text-align:center;margin-bottom:8px;font-weight:700;">
+        <button type="button" id="unlockBtn" class="btn btn-primary btn-sm btn-block" onclick="submitUnlockDevice()">Разблокировать</button>
+        <p id="unlockError" style="color:var(--danger);font-size:12px;margin:8px 0 0;font-weight:600;"></p>
+      </div>
+    </div>
   </div>
-  <div class="footer">Created by Sheriff ✡ Ver.005, december 2026</div>
+  <div class="footer">Created by Sheriff ✡ Ver.006, december 2026</div>
 </div>
 
 <!-- ОСНОВНОЕ ПРИЛОЖЕНИЕ -->
@@ -554,7 +658,8 @@
       </div>
       <span id="uiSyncTime" style="font-size:11px;color:#94a3b8;">Синхронизация...</span>
     </div>
-    <div style="display:flex;gap:6px;">
+    <div class="top-actions">
+      <button class="btn btn-top btn-sm" onclick="openRulesModal()">Правила</button>
       <button id="refreshBtn" class="btn btn-outline btn-sm" onclick="refreshState(true)">↻ Обновить</button>
       <button class="btn btn-outline btn-sm" onclick="logout()">Выйти</button>
     </div>
@@ -570,8 +675,9 @@
   <div id="scheduleView">
     <div id="daySubTabs" class="day-tabs"></div>
     <div id="daysContainer"></div>
-    <div style="display:flex;justify-content:flex-end;margin-top:8px;">
-      <button class="btn btn-outline btn-sm" onclick="copyWeekText()">📋 Скопировать график недели</button>
+    <div class="schedule-bottom-bar">
+      <button id="archiveOpenBtn" class="btn btn-outline btn-sm hidden" onclick="openArchiveModal()">📁 Архив</button>
+      <button class="btn btn-outline btn-sm" style="margin-left:auto;" onclick="copyWeekText()">📋 Скопировать график недели</button>
     </div>
   </div>
 
@@ -585,6 +691,10 @@
 
     <!-- Подвкладка: Водители и Админы -->
     <div id="adminDriversPanel">
+      <div class="unlock-info-box">
+        🔑 Код разблокировки устройств (после 5 ошибок пароля): <b id="uiUnlockCodeView">—</b>
+      </div>
+
       <div id="devAddUserBox" class="admin-card hidden">
         <h4 style="margin:0 0 10px;">Добавить / изменить пользователя</h4>
         <input type="hidden" id="editOldPin">
@@ -593,8 +703,8 @@
           <input type="text" id="editUserName" placeholder="Например: Мунко 019">
         </div>
         <div class="form-group">
-          <label>Пароль (ровно 4 цифры, уникальный)</label>
-          <input type="text" id="editUserPin" inputmode="numeric" maxlength="4" placeholder="Например: 0512" oninput="this.value=this.value.replace(/\D/g,'').slice(0,4)">
+          <label>Пароль (4–12 символов: буквы и/или цифры, без пробелов)</label>
+          <input type="text" id="editUserPin" maxlength="12" autocapitalize="none" placeholder="Например: 05k9 или 4582" oninput="this.value=this.value.replace(/[^a-zA-Zа-яА-ЯёЁ0-9]/g,'').slice(0,12)">
         </div>
         <div style="display:flex;gap:8px;margin-bottom:10px;">
           <div style="flex:1;">
@@ -731,12 +841,78 @@
             <input type="number" id="cfgFree" min="0" max="23">
           </div>
         </div>
+        <div class="form-group">
+          <label>Код разблокировки устройств (после 5 ошибок)</label>
+          <input type="text" id="cfgUnlockCode" maxlength="12" placeholder="842619">
+        </div>
         <button class="btn btn-primary btn-block" onclick="saveSettings()">Сохранить настройки</button>
       </div>
     </div>
   </div>
 
-  <div class="footer">Created by Sheriff ✡ Ver.005, december 2026</div>
+  <div class="footer">Created by Sheriff ✡ Ver.006, december 2026</div>
+</div>
+
+<!-- МОДАЛКА: ПОРЯДОК ЗАПОЛНЕНИЯ ДЕЖУРКИ -->
+<div id="rulesModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('rulesModal')">
+  <div class="modal rules-body">
+    <h3>Порядок заполнения дежурки</h3>
+    <p><b>Уважаемые коллеги!</b></p>
+    <p>Этот сервис создан для автоматизации записи на дежурства и облегчения работы Вадима Михайловича — он продолжает вести график в статусе <b>Суперадмина</b>.</p>
+    <p>Каждому из вас выдан личный пароль для входа. Пожалуйста, сохраните его, чтобы не потерять доступ.</p>
+
+    <div class="rules-block">
+      <div class="rules-block-title">Этапы записи (открытие с 16:00)</div>
+      <ul class="rules-list">
+        <li><b>Пятница с 16:00</b> — 1 основное дежурство + 1 подхват</li>
+        <li><b>Суббота с 16:00</b> — 2-е основное дежурство + 2-й подхват</li>
+        <li><b>Воскресенье с 16:00</b> — 3-е основное дежурство + 3-й подхват</li>
+        <li><b>Воскресенье после 18:00</b> — свободная касса (занимаем оставшиеся места, включая подхваты)</li>
+      </ul>
+    </div>
+
+    <div class="rules-block">
+      <div class="rules-block-title">Время дежурств</div>
+      <ul class="rules-list">
+        <li><b>День:</b> 06:00 – 18:00</li>
+        <li><b>Ночь (будни):</b> 18:00 – 02:00</li>
+        <li><b>Ночь (выходные):</b> 18:00 – 06:00</li>
+      </ul>
+    </div>
+
+    <p style="margin-bottom:0;">По всем вопросам графика (замена, подмена, снятие с дежурства и т.д.) пишите <b>Суперадмину (Вадиму)</b> в группу «Дежурка».</p>
+    <div class="modal-actions">
+      <button class="btn btn-primary btn-sm" onclick="closeModal('rulesModal')">Понятно</button>
+    </div>
+  </div>
+</div>
+
+<!-- МОДАЛКА: АРХИВ ЗАПИСЕЙ (ДЛЯ РАЗРАБОТЧИКА И СУПЕРАДМИНА) -->
+<div id="archiveModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('archiveModal')">
+  <div class="modal">
+    <h3>📁 Архив записей</h3>
+    <div class="archive-presets">
+      <button type="button" class="btn btn-outline btn-xs" onclick="setArchivePreset('lastWeek')">Прошлая неделя</button>
+      <button type="button" class="btn btn-outline btn-xs" onclick="setArchivePreset('thisMonth')">Этот месяц</button>
+      <button type="button" class="btn btn-outline btn-xs" onclick="setArchivePreset('lastMonth')">Прошлый месяц</button>
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:10px;">
+      <div style="flex:1;">
+        <label style="font-size:12px;font-weight:600;">С даты</label>
+        <input type="date" id="archFrom">
+      </div>
+      <div style="flex:1;">
+        <label style="font-size:12px;font-weight:600;">По дату</label>
+        <input type="date" id="archTo">
+      </div>
+    </div>
+    <button type="button" id="archLoadBtn" class="btn btn-primary btn-sm btn-block" onclick="loadArchive()">Показать записи</button>
+    <div id="archiveResults" class="archive-results hidden"></div>
+    <div class="modal-actions">
+      <button type="button" id="archCopyBtn" class="btn btn-outline btn-sm hidden" onclick="copyArchiveText()">📋 Скопировать архив</button>
+      <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('archiveModal')">Закрыть</button>
+    </div>
+  </div>
 </div>
 
 <!-- МОДАЛКА ПОДТВЕРЖДЕНИЯ ЗАПИСИ -->
@@ -782,6 +958,7 @@
     admin: 'Админ (приоритет)',
     user: 'Водитель'
   };
+  const MAX_LOGIN_ATTEMPTS = 5;
 
   let currentPin = localStorage.getItem('dezhurka_pin') || '';
   let state = null;
@@ -790,9 +967,40 @@
   let selectedDayNext = 1;
   let sessionCounter = 0;
   let activeControllers = new Set();
+  let lastArchiveBookings = [];
 
   let pickerTargetValueId = null;
   let pickerTargetTriggerId = null;
+
+  function getAttemptsLeft() {
+    const raw = localStorage.getItem('dezhurka_attempts_left');
+    if (raw === null) return MAX_LOGIN_ATTEMPTS;
+    const n = Number(raw);
+    return isNaN(n) ? MAX_LOGIN_ATTEMPTS : Math.max(0, Math.min(MAX_LOGIN_ATTEMPTS, n));
+  }
+
+  function setAttemptsLeft(n) {
+    localStorage.setItem('dezhurka_attempts_left', String(Math.max(0, n)));
+    updateLockUI();
+  }
+
+  function attemptsWord(n) {
+    if (n === 1) return '1 попытка';
+    if (n >= 2 && n <= 4) return `${n} попытки`;
+    return `${n} попыток`;
+  }
+
+  function updateLockUI() {
+    const left = getAttemptsLeft();
+    const isLocked = left <= 0;
+    document.getElementById('loginFormBox').classList.toggle('hidden', isLocked);
+    document.getElementById('deviceLockedBox').classList.toggle('hidden', !isLocked);
+  }
+
+  function togglePinVisibility() {
+    const inp = document.getElementById('pinInput');
+    inp.type = inp.type === 'password' ? 'text' : 'password';
+  }
 
   function abortAllRequests() {
     activeControllers.forEach(c => {
@@ -867,6 +1075,19 @@
     return p.length === 3 ? `${p[2]}.${p[1]}` : ymd;
   }
 
+  function formatFullDate(ymd) {
+    const p = ymd.split('-');
+    return p.length === 3 ? `${p[2]}.${p[1]}.${p[0]}` : ymd;
+  }
+
+  function getDayNameFromYMD(ymd) {
+    const p = ymd.split('-');
+    if (p.length !== 3) return '';
+    const d = new Date(Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2])));
+    const jsDay = d.getUTCDay();
+    return DAY_NAMES[jsDay === 0 ? 7 : jsDay] || '';
+  }
+
   function sortByNameRu(list) {
     return [...list].sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'ru', { sensitivity: 'base' }));
   }
@@ -899,6 +1120,7 @@
     return 'day_main';
   }
 
+  // Разрешено: оба подхвата (утренний + вечерний) в один день, если нет несовместимого основного дежурства
   function checkSameDayConflict(dayUserBookings, newLimit) {
     const newSub = getShiftSubtype(newLimit.category, newLimit.name, newLimit.time);
     for (const b of dayUserBookings) {
@@ -906,8 +1128,11 @@
       if (newLimit.category === 'main' && b.category === 'main') {
         return 'Вы уже взяли основное дежурство в этот день';
       }
-      if (newLimit.category === 'podhvat' && b.category === 'podhvat') {
-        return 'Вы уже взяли подхват в этот день';
+      if (newSub === 'morning_podhvat' && exSub === 'morning_podhvat') {
+        return 'Вы уже взяли утренний подхват в этот день';
+      }
+      if (newSub === 'evening_podhvat' && exSub === 'evening_podhvat') {
+        return 'Вы уже взяли вечерний подхват в этот день';
       }
       if ((newSub === 'day_main' && exSub === 'morning_podhvat') ||
           (newSub === 'morning_podhvat' && exSub === 'day_main')) {
@@ -947,11 +1172,14 @@
   }
 
   window.addEventListener('DOMContentLoaded', () => {
+    updateLockUI();
     document.getElementById('pinInput').addEventListener('keydown', e => {
       if (e.key === 'Enter') doLogin();
     });
+    if (getAttemptsLeft() <= 0) return;
+
     if (currentPin) {
-      document.getElementById('pinInput').value = currentPin.slice(0, 4);
+      document.getElementById('pinInput').value = currentPin;
       const cachedRaw = localStorage.getItem('dezhurka_cache_' + currentPin);
       if (cachedRaw) {
         try {
@@ -971,11 +1199,16 @@
   });
 
   async function doLogin(silent = false) {
-    const pin = document.getElementById('pinInput').value.replace(/\D/g, '').slice(0, 4);
+    if (getAttemptsLeft() <= 0) {
+      updateLockUI();
+      return;
+    }
+
+    const pin = document.getElementById('pinInput').value.replace(/\s/g, '').trim();
     const errEl = document.getElementById('loginError');
     const btn = document.getElementById('loginBtn');
     if (pin.length < 4) {
-      errEl.textContent = 'Введите 4-значный пароль';
+      errEl.textContent = 'Пароль должен содержать минимум 4 символа';
       return;
     }
 
@@ -989,10 +1222,20 @@
     try {
       const res = await apiCall({ action: 'login', pin }, 2, 12000);
       if (!res.ok) {
-        errEl.textContent = res.error || 'Ошибка входа';
+        if (res.wrongPin && !silent) {
+          const left = getAttemptsLeft() - 1;
+          setAttemptsLeft(left);
+          if (left > 0) {
+            errEl.textContent = `Пароль неверный! Осталось ${attemptsWord(left)}!`;
+          }
+        } else {
+          errEl.textContent = res.error || 'Ошибка входа';
+        }
         if (silent) localStorage.removeItem('dezhurka_pin');
         return;
       }
+
+      setAttemptsLeft(MAX_LOGIN_ATTEMPTS);
       currentPin = pin;
       localStorage.setItem('dezhurka_pin', pin);
       localStorage.setItem('dezhurka_cache_' + pin, JSON.stringify(res));
@@ -1004,6 +1247,37 @@
     } finally {
       btn.disabled = false;
       btn.textContent = 'Войти';
+    }
+  }
+
+  async function submitUnlockDevice() {
+    const code = document.getElementById('unlockCodeInput').value.trim();
+    const errEl = document.getElementById('unlockError');
+    const btn = document.getElementById('unlockBtn');
+    if (!code) {
+      errEl.textContent = 'Введите код разблокировки';
+      return;
+    }
+    errEl.textContent = '';
+    btn.disabled = true;
+    btn.textContent = 'Проверка...';
+    try {
+      const res = await apiCall({ action: 'unlockDevice', code }, 2, 12000);
+      if (!res.ok) {
+        errEl.textContent = res.error || 'Неверный код';
+        return;
+      }
+      setAttemptsLeft(MAX_LOGIN_ATTEMPTS);
+      document.getElementById('unlockCodeInput').value = '';
+      document.getElementById('unlockForm').classList.add('hidden');
+      document.getElementById('showUnlockBtn').classList.remove('hidden');
+      document.getElementById('loginError').textContent = '';
+      showToast('Доступ восстановлен! Введите ваш пароль.', 'ok');
+    } catch (e) {
+      errEl.textContent = e.message;
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Разблокировать';
     }
   }
 
@@ -1024,6 +1298,7 @@
     document.getElementById('pinInput').value = '';
     document.getElementById('appScreen').classList.add('hidden');
     document.getElementById('loginScreen').classList.remove('hidden');
+    updateLockUI();
   }
 
   async function refreshState(notify = false) {
@@ -1034,7 +1309,7 @@
       const res = await apiCall({ action: 'getState', pin: currentPin }, 2, 12000);
       if (!res.ok) {
         showToast(res.error || 'Ошибка обновления', 'err');
-        if (String(res.error || '').includes('пароль') || String(res.error || '').includes('заблокирован')) {
+        if (res.wrongPin || String(res.error || '').includes('заблокирован')) {
           logout();
         }
         return;
@@ -1081,8 +1356,13 @@
     const isDev = u.role === 'developer';
     const isManager = u.role === 'superadmin' || isDev;
     document.getElementById('tabAdmin').classList.toggle('hidden', !isManager);
+    document.getElementById('archiveOpenBtn').classList.toggle('hidden', !isManager);
     document.getElementById('devAddUserBox').classList.toggle('hidden', !isDev);
     document.getElementById('subSettings').classList.toggle('hidden', !isDev);
+
+    if (isManager && state.settings && state.settings.unlock_code) {
+      document.getElementById('uiUnlockCodeView').textContent = state.settings.unlock_code;
+    }
 
     if (selectedDayCur === null) {
       selectedDayCur = getTodayIsoDay(state);
@@ -1098,6 +1378,10 @@
     } else {
       renderCurrentTab();
     }
+  }
+
+  function openRulesModal() {
+    document.getElementById('rulesModal').classList.remove('hidden');
   }
 
   function switchTab(tab) {
@@ -1234,7 +1518,6 @@
       html += `</div>`;
     }
 
-    // Отображаем старые доп. записи, только если они остались в таблице с прошлых версий
     if (legacyCustomBookings.length > 0) {
       html += `<div class="shift-box shift-prio">
         <div class="shift-head">
@@ -1250,7 +1533,6 @@
       html += `</ul></div>`;
     }
 
-    // Кнопка полной очистки дня (для Разработчика и Суперадмина)
     if (isManager && dayBookings.length > 0) {
       html += `<div class="clear-day-wrap">
         <button class="btn btn-danger btn-sm btn-block" onclick="adminClearDay('${d.date}', '${DAY_NAMES[d.dayOfWeek]} ${formatShortDate(d.date)}')">
@@ -1261,6 +1543,141 @@
 
     html += `</div></div>`;
     container.innerHTML = html;
+  }
+
+  // --- АРХИВ ЗАПИСЕЙ ---
+  function openArchiveModal() {
+    setArchivePreset('lastWeek');
+    document.getElementById('archiveResults').classList.add('hidden');
+    document.getElementById('archCopyBtn').classList.add('hidden');
+    document.getElementById('archiveModal').classList.remove('hidden');
+  }
+
+  function toYMD(dateObj) {
+    const y = dateObj.getUTCFullYear();
+    const m = String(dateObj.getUTCMonth() + 1).padStart(2, '0');
+    const d = String(dateObj.getUTCDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
+
+  function setArchivePreset(kind) {
+    const todayStr = getTodayYMD(state);
+    const p = todayStr.split('-');
+    const base = new Date(Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2])));
+    let fromD, toD;
+
+    if (kind === 'lastWeek') {
+      const jsDay = base.getUTCDay();
+      const isoDay = jsDay === 0 ? 7 : jsDay;
+      fromD = new Date(base.getTime() - (isoDay - 1 + 7) * 86400000);
+      toD = new Date(fromD.getTime() + 6 * 86400000);
+    } else if (kind === 'thisMonth') {
+      fromD = new Date(Date.UTC(base.getUTCFullYear(), base.getUTCMonth(), 1));
+      toD = base;
+    } else {
+      fromD = new Date(Date.UTC(base.getUTCFullYear(), base.getUTCMonth() - 1, 1));
+      toD = new Date(Date.UTC(base.getUTCFullYear(), base.getUTCMonth(), 0));
+    }
+
+    document.getElementById('archFrom').value = toYMD(fromD);
+    document.getElementById('archTo').value = toYMD(toD);
+  }
+
+  async function loadArchive() {
+    const dateFrom = document.getElementById('archFrom').value;
+    const dateTo = document.getElementById('archTo').value;
+    const btn = document.getElementById('archLoadBtn');
+    const resBox = document.getElementById('archiveResults');
+    const copyBtn = document.getElementById('archCopyBtn');
+
+    if (!dateFrom || !dateTo) {
+      showToast('Выберите даты начала и окончания', 'err');
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = 'Загрузка архива...';
+    resBox.classList.add('hidden');
+    copyBtn.classList.add('hidden');
+
+    try {
+      const res = await apiCall({ action: 'getArchive', pin: currentPin, dateFrom, dateTo }, 2, 15000);
+      if (!res.ok) {
+        showToast(res.error || 'Ошибка загрузки архива', 'err');
+        return;
+      }
+      lastArchiveBookings = res.bookings || [];
+      renderArchiveResults(lastArchiveBookings);
+    } catch (e) {
+      if (!e.isCancelled) showToast(e.message, 'err');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Показать записи';
+    }
+  }
+
+  function renderArchiveResults(list) {
+    const resBox = document.getElementById('archiveResults');
+    const copyBtn = document.getElementById('archCopyBtn');
+    resBox.classList.remove('hidden');
+
+    if (!list || list.length === 0) {
+      resBox.innerHTML = '<div style="text-align:center;color:var(--muted);padding:14px;font-size:14px;">За выбранный период записей нет.</div>';
+      copyBtn.classList.add('hidden');
+      return;
+    }
+
+    const byDate = {};
+    list.forEach(b => {
+      if (!byDate[b.date]) byDate[b.date] = {};
+      const shiftKey = `${b.name} (${b.time})`;
+      if (!byDate[b.date][shiftKey]) byDate[b.date][shiftKey] = [];
+      byDate[b.date][shiftKey].push(b.driverName);
+    });
+
+    let html = '';
+    Object.keys(byDate).sort().forEach(date => {
+      html += `<div class="archive-day-box">
+        <div class="archive-day-title">${getDayNameFromYMD(date)} (${formatFullDate(date)})</div>`;
+      Object.keys(byDate[date]).forEach(shiftTitle => {
+        const drivers = byDate[date][shiftTitle];
+        html += `<div class="archive-shift-title">${esc(shiftTitle)} — ${drivers.length} чел.</div>`;
+        html += `<div class="archive-drivers">${drivers.map((name, i) => `${i + 1}. ${esc(name)}`).join('<br>')}</div>`;
+      });
+      html += `</div>`;
+    });
+
+    resBox.innerHTML = html;
+    copyBtn.classList.remove('hidden');
+  }
+
+  function copyArchiveText() {
+    if (!lastArchiveBookings || lastArchiveBookings.length === 0) return;
+    const from = document.getElementById('archFrom').value;
+    const to = document.getElementById('archTo').value;
+    const byDate = {};
+    lastArchiveBookings.forEach(b => {
+      if (!byDate[b.date]) byDate[b.date] = {};
+      const shiftKey = `${b.name} (${b.time})`;
+      if (!byDate[b.date][shiftKey]) byDate[b.date][shiftKey] = [];
+      byDate[b.date][shiftKey].push(b.driverName);
+    });
+
+    let lines = [`📁 АРХИВ ДЕЖУРСТВ (${formatFullDate(from)} – ${formatFullDate(to)}):\n`];
+    Object.keys(byDate).sort().forEach(date => {
+      lines.push(`${getDayNameFromYMD(date)} (${formatFullDate(date)})`);
+      Object.keys(byDate[date]).forEach(shiftTitle => {
+        lines.push(`${shiftTitle}:`);
+        byDate[date][shiftTitle].forEach((drv, idx) => lines.push(`${idx + 1}. ${drv}`));
+      });
+      lines.push('');
+    });
+
+    const text = lines.join('\n');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast('Архив скопирован!', 'ok')).catch(() => fallbackCopy(text));
+    } else {
+      fallbackCopy(text);
+    }
   }
 
   // --- ВЫПАДАЮЩИЙ СПИСОК ВОДИТЕЛЕЙ С ПОИСКОМ И АЛФАВИТОМ ---
@@ -1370,6 +1787,19 @@
       showToast('Сначала выберите водителя из списка', 'err');
       return;
     }
+
+    // Предупреждение при повторном внесении того же водителя в этот список
+    const alreadyInThisSlot = state.bookings.some(b =>
+      b.date === date && b.limitId === limitId && !b.isPriority && b.driverName === driverName
+    );
+    if (alreadyInThisSlot) {
+      const lim = state.limits.find(l => l.id === limitId);
+      const shiftName = lim ? lim.name : 'эту смену';
+      if (!confirm(`⚠️ Водитель «${driverName}» уже есть в списке «${shiftName}».\n\nВы уверены, что хотите внести его повторно?`)) {
+        return;
+      }
+    }
+
     showToast('Записываем водителя...');
     try {
       const res = await apiCall({ action: 'adminAssign', pin: currentPin, date, limitId, driverName }, 3, 15000);
@@ -1518,7 +1948,7 @@
             ${u.role === 'admin' ? '★ Админ' : '☆ В Админы'}
           </button>` : ''}
           ${isDev ? `<button class="btn btn-outline btn-xs" onclick="fillUserForm('${esc(u.pin)}')">Изм.</button>` : ''}
-          ${isDev && u.pin !== currentPin ? `<button class="btn btn-danger btn-xs" onclick="deleteUser('${esc(u.pin)}', '${esc(u.name)}')">✕</button>` : ''}
+          ${isDev && u.pin.toLowerCase() !== currentPin.toLowerCase() ? `<button class="btn btn-danger btn-xs" onclick="deleteUser('${esc(u.pin)}', '${esc(u.name)}')">✕</button>` : ''}
         </div>
       </div>`;
     }
@@ -1562,12 +1992,12 @@
   async function saveUser() {
     const oldPin = document.getElementById('editOldPin').value;
     const name = document.getElementById('editUserName').value.trim();
-    const newPin = document.getElementById('editUserPin').value.replace(/\D/g, '').slice(0, 4);
+    const newPin = document.getElementById('editUserPin').value.replace(/[^a-zA-Zа-яА-ЯёЁ0-9]/g, '').slice(0, 12);
     const role = document.getElementById('editUserRole').value;
     const blocked = document.getElementById('editUserBlocked').value === '1';
 
     if (!name || newPin.length < 4) {
-      showToast('Укажите имя и 4-значный цифровой пароль', 'err');
+      showToast('Укажите имя и пароль от 4 до 12 символов (буквы/цифры)', 'err');
       return;
     }
     showToast('Сохраняем...');
@@ -1687,15 +2117,18 @@
     document.getElementById('cfgSat').value = s.sat_hour;
     document.getElementById('cfgSun').value = s.sun_hour;
     document.getElementById('cfgFree').value = s.free_hour;
+    document.getElementById('cfgUnlockCode').value = s.unlock_code || '842619';
   }
 
   async function saveSettings() {
+    const unlockCode = document.getElementById('cfgUnlockCode').value.trim() || '842619';
     const settings = {
       override_mode: document.getElementById('cfgOverride').value,
       fri_hour: Number(document.getElementById('cfgFri').value),
       sat_hour: Number(document.getElementById('cfgSat').value),
       sun_hour: Number(document.getElementById('cfgSun').value),
-      free_hour: Number(document.getElementById('cfgFree').value)
+      free_hour: Number(document.getElementById('cfgFree').value),
+      unlock_code: unlockCode
     };
     showToast('Сохраняем настройки...');
     try {
