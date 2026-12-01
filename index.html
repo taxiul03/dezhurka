@@ -164,6 +164,7 @@
     .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
     .btn-sm { padding: 6px 10px; font-size: 13px; border-radius: 7px; }
     .btn-xs { padding: 3px 8px; font-size: 12px; border-radius: 6px; }
+    .btn-star { min-width: 28px; padding: 3px 6px; font-size: 14px; line-height: 1.1; }
 
     /* Шапка */
     .topbar {
@@ -765,7 +766,7 @@
       </div>
     </div>
   </div>
-  <div class="footer">Created by Sheriff ✡ Ver.009, december 2026</div>
+  <div class="footer">Created by Sheriff ✡ Ver.010, december 2026</div>
 </div>
 
 <!-- ОСНОВНОЕ ПРИЛОЖЕНИЕ -->
@@ -849,7 +850,7 @@
             <label style="font-size:12px;font-weight:600;">Роль</label>
             <select id="editUserRole">
               <option value="user">Водитель</option>
-              <option value="admin">Админ (приоритет)</option>
+              <option value="admin">Админ</option>
               <option value="superadmin">Суперадмин</option>
               <option value="developer">Разработчик</option>
             </select>
@@ -874,7 +875,7 @@
           <span id="adminCounterBadge" class="badge badge-admin">Админов: 0 / 4</span>
         </div>
         <p style="font-size:12px;color:var(--muted);margin:0 0 10px;">
-          Кнопка «Заблок» запрещает водителю записываться на новые смены (уже взятые смены сохраняются). Роль «Админ» (не более 4 чел.) позволяет вставать в смену сверх лимита мест.
+          «Заблок» запрещает водителю записываться на новые смены (взятые смены сохраняются). Звёздочка ★ назначает статус «Админ» (до 4 чел., права как у водителя).
         </p>
         <div class="inline-search-wrap">
           <span>🔍</span>
@@ -988,7 +989,7 @@
     </div>
   </div>
 
-  <div class="footer">Created by Sheriff ✡ Ver.009, december 2026</div>
+  <div class="footer">Created by Sheriff ✡ Ver.010, december 2026</div>
 </div>
 
 <!-- МОДАЛКА: ПОРЯДОК ЗАПОЛНЕНИЯ ДЕЖУРКИ -->
@@ -1123,7 +1124,7 @@
   const ROLE_LABELS = {
     developer: 'Разработчик',
     superadmin: 'Суперадмин',
-    admin: 'Админ (приоритет)',
+    admin: 'Админ',
     user: 'Водитель'
   };
   const MAX_LOGIN_ATTEMPTS = 5;
@@ -1203,7 +1204,6 @@
     activeControllers.clear();
   }
 
-  // Повышенная стабильность запросов: 3 попытки, таймаут 20 сек и защита от кэша
   async function apiCall(payload, retries = 3, timeoutMs = 20000) {
     const mySession = sessionCounter;
     for (let attempt = 1; attempt <= retries; attempt++) {
@@ -1629,7 +1629,6 @@
     const todayYMD = getTodayYMD(state);
 
     const isManager = !isBlocked && (state.user.role === 'superadmin' || state.user.role === 'developer');
-    const isPriorityAdmin = !isBlocked && state.user.role === 'admin';
 
     const subTabsEl = document.getElementById('daySubTabs');
     subTabsEl.innerHTML = weekDates.map(d => {
@@ -1688,23 +1687,13 @@
       });
       html += `</ul>`;
 
-      if (!isPastDay && canBookRegular && !alreadyInSlot) {
-        if (freeCount > 0) {
-          if (dayConflict) {
-            html += `<div class="conflict-note">${esc(dayConflict)}</div>`;
-          } else {
-            html += `<button class="btn btn-success btn-sm btn-block" style="margin-top:8px;" onclick="askBook('${d.date}', '${DAY_NAMES[d.dayOfWeek]}', '${lim.id}', '${esc(lim.name)}', '${esc(lim.time)}', '${lim.category}')">
-              + Записаться (свободно: ${freeCount})
-            </button>`;
-          }
-        } else if (isPriorityAdmin) {
-          if (dayConflict) {
-            html += `<div class="conflict-note">${esc(dayConflict)}</div>`;
-          } else {
-            html += `<button class="btn btn-prio btn-sm btn-block" style="margin-top:8px;" onclick="askBook('${d.date}', '${DAY_NAMES[d.dayOfWeek]}', '${lim.id}', '${esc(lim.name)}', '${esc(lim.time)}', '${lim.category}')">
-              + Записаться сверх лимита (место #${slotBookings.length + 1})
-            </button>`;
-          }
+      if (!isPastDay && canBookRegular && freeCount > 0 && !alreadyInSlot) {
+        if (dayConflict) {
+          html += `<div class="conflict-note">${esc(dayConflict)}</div>`;
+        } else {
+          html += `<button class="btn btn-success btn-sm btn-block" style="margin-top:8px;" onclick="askBook('${d.date}', '${DAY_NAMES[d.dayOfWeek]}', '${lim.id}', '${esc(lim.name)}', '${esc(lim.time)}', '${lim.category}')">
+            + Записаться (свободно: ${freeCount})
+          </button>`;
         }
       }
 
@@ -2076,7 +2065,7 @@
       closeModal('confirmModal');
       showToast('Записываем...');
       try {
-        const res = await apiCall({ action: 'book', pin: currentPin, date, limitId }, 3, 20000);
+        const res = await apiCall({ action: 'book', pin: currentPin, date, limitId }, 3, 25000);
         if (!res.ok) {
           showToast(res.error || 'Не удалось записаться', 'err');
           refreshState(false);
@@ -2116,7 +2105,7 @@
 
     showToast('Записываем водителя...');
     try {
-      const res = await apiCall({ action: 'adminAssign', pin: currentPin, date, limitId, driverName }, 3, 20000);
+      const res = await apiCall({ action: 'adminAssign', pin: currentPin, date, limitId, driverName }, 3, 25000);
       if (!res.ok) {
         showToast(res.error || 'Ошибка', 'err');
         return;
@@ -2150,7 +2139,7 @@
 
     showToast('Удаляем все записи за день...');
     try {
-      const res = await apiCall({ action: 'adminClearDay', pin: currentPin, date }, 3, 22000);
+      const res = await apiCall({ action: 'adminClearDay', pin: currentPin, date }, 3, 25000);
       if (!res.ok) {
         showToast(res.error || 'Ошибка очистки дня', 'err');
         return;
@@ -2225,7 +2214,6 @@
     document.getElementById('adminSettingsPanel').classList.toggle('hidden', sub !== 'settings');
   }
 
-  // Смена кода разблокировки прямо в панели управления (Разработчик и Суперадмин)
   async function saveQuickUnlockCode() {
     const inp = document.getElementById('quickUnlockCodeInput');
     const btn = document.getElementById('quickUnlockSaveBtn');
@@ -2236,7 +2224,6 @@
       return;
     }
 
-    // Мгновенная локальная проверка на совпадение с видимыми паролями + основная проверка на сервере
     if (state.users && state.users.some(u => u.pin && String(u.pin).trim() === newCode)) {
       showToast('Этот код совпадает с паролем одного из пользователей! Выберите другой.', 'err');
       return;
@@ -2299,9 +2286,7 @@
           </div>
         </div>
         <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;flex-shrink:0;">
-          ${canToggleAdmin ? `<button class="btn btn-xs ${u.role === 'admin' ? 'btn-prio' : 'btn-outline'}" onclick="toggleAdminRole('${esc(u.name)}')">
-            ${u.role === 'admin' ? '★ Админ' : '☆ В Админы'}
-          </button>` : ''}
+          ${canToggleAdmin ? `<button class="btn btn-xs btn-star ${u.role === 'admin' ? 'btn-prio' : 'btn-outline'}" title="${u.role === 'admin' ? 'Снять статус Админа' : 'Назначить Админом'}" onclick="toggleAdminRole('${esc(u.name)}')">${u.role === 'admin' ? '★' : '☆'}</button>` : ''}
           ${isDev ? `<button class="btn btn-outline btn-xs" onclick="fillUserForm('${esc(u.pin)}')">Изм.</button>` : ''}
           ${isDev && u.pin !== currentPin ? `<button class="btn btn-danger btn-xs" onclick="deleteUser('${esc(u.pin)}', '${esc(u.name)}')">✕</button>` : ''}
         </div>
