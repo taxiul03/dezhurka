@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Дежурка — График смен</title>
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Дежурка">
   <style>
     :root {
       --bg: #f1f5f9;
@@ -210,7 +216,7 @@
     }
     .tab.active { background: #fff; color: var(--primary); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
 
-    /* Подвкладки дней недели (зелёный = свободно, красный = занято, серый = архив, синий = выбран) */
+    /* Подвкладки дней недели */
     .day-tabs {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
@@ -622,19 +628,11 @@
     }
     .inline-note-item:first-child { padding-top: 0; }
     .inline-note-item:last-child { padding-bottom: 0; border-bottom: none; }
-    .inline-note-meta {
-      font-size: 11px;
-      color: #92400e;
-      margin-bottom: 1px;
-    }
-    .inline-note-body {
-      color: #1e293b;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
+    .inline-note-meta { font-size: 11px; color: #92400e; margin-bottom: 1px; }
+    .inline-note-body { color: #1e293b; white-space: pre-wrap; word-break: break-word; }
 
     /* Выпадающий список-пикер с лупой сверху */
-    .picker-backdrop { z-index: 160; align-items: flex-start; padding-top: 8vh; }
+    .picker-backdrop { z-index: 160; align-items: flex-start; padding-top: 6vh; }
     .picker-modal { padding: 14px; max-height: 78vh; display: flex; flex-direction: column; }
     .picker-search-wrap {
       display: flex;
@@ -664,6 +662,9 @@
       font-size: 12px;
       cursor: pointer;
       flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
     .picker-list { overflow-y: auto; max-height: 52vh; border: 1px solid #e2e8f0; border-radius: 9px; }
     .picker-item {
@@ -701,7 +702,7 @@
       gap: 6px;
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 3px 8px;
+      padding: 4px 8px;
       background: #f8fafc;
       margin-bottom: 10px;
     }
@@ -709,7 +710,7 @@
       border: none !important;
       background: transparent !important;
       outline: none !important;
-      padding: 5px 2px !important;
+      padding: 4px 2px !important;
     }
 
     .unlock-info-box {
@@ -762,7 +763,6 @@
     }
     .admin-row:last-child { border-bottom: none; }
 
-    /* Строка пользователя с 2-этажными кнопками и встроенными комментариями */
     .admin-user-entry {
       padding: 10px 0;
       border-bottom: 1px solid #f1f5f9;
@@ -782,6 +782,11 @@
       flex: 1;
     }
     .admin-user-meta { min-width: 0; flex: 1; }
+    .user-num {
+      color: var(--muted);
+      font-weight: 700;
+      margin-right: 4px;
+    }
     .admin-actions-stack {
       display: flex;
       flex-direction: column;
@@ -829,7 +834,7 @@
       </div>
     </div>
   </div>
-  <div class="footer">Created by Sheriff ✡ Ver.012, december 2026</div>
+  <div class="footer">Created by Sheriff ✡ Ver.013, december 2026</div>
 </div>
 
 <!-- ОСНОВНОЕ ПРИЛОЖЕНИЕ -->
@@ -934,14 +939,15 @@
       </div>
 
       <div class="admin-card">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-          <h4 style="margin:0;">Список пользователей</h4>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:6px;">
+          <h4 style="margin:0;">Список пользователей <span id="totalUsersCount" style="color:var(--muted);font-weight:600;font-size:13px;"></span></h4>
           <span id="adminCounterBadge" class="badge badge-admin">Админов: 0 / 4</span>
         </div>
         <p id="usersPanelHint" style="font-size:12px;color:var(--muted);margin:0 0 10px;"></p>
         <div class="inline-search-wrap">
           <span>🔍</span>
           <input type="text" id="adminUsersSearch" placeholder="Поиск водителя..." oninput="renderUsersAdmin()" autocomplete="off">
+          <button type="button" class="picker-clear-btn" onclick="clearAdminUsersSearch()" title="Очистить поиск">✕</button>
         </div>
         <div id="adminUsersList"></div>
       </div>
@@ -1051,7 +1057,7 @@
     </div>
   </div>
 
-  <div class="footer">Created by Sheriff ✡ Ver.012, december 2026</div>
+  <div class="footer">Created by Sheriff ✡ Ver.013, december 2026</div>
 </div>
 
 <!-- МОДАЛКА: КОММЕНТАРИИ ПО ВОДИТЕЛЮ (✎) -->
@@ -1177,7 +1183,7 @@
   </div>
 </div>
 
-<!-- ВЫПАДАЮЩИЙ СПИСОК ВОДИТЕЛЕЙ С ПОИСКОМ (ЛУПА + АЛФАВИТ) -->
+<!-- ВЫПАДАЮЩИЙ СПИСОК ВОДИТЕЛЕЙ С ПОИСКОМ (ЛУПА + АЛФАВИТ + АВТОКЛАВИАТУРА) -->
 <div id="driverPickerModal" class="modal-backdrop picker-backdrop hidden" onclick="if(event.target===this) closeModal('driverPickerModal')">
   <div class="modal picker-modal">
     <div class="picker-search-wrap">
@@ -1260,7 +1266,6 @@
     el.style.color = color;
   }
 
-  // Генерация свободного 6-значного пароля (не совпадает с пользователями и кодом разблокировки)
   function getUsedPinsSet() {
     const used = new Set();
     if (state && state.users) {
@@ -1833,7 +1838,6 @@
 
     const isManager = !isBlocked && (state.user.role === 'superadmin' || state.user.role === 'developer');
 
-    // Подвкладки дней недели: зелёный (есть свободные места), красный (всё занято/закрыто), серый (прошёл), синий (выбран)
     const subTabsEl = document.getElementById('daySubTabs');
     subTabsEl.innerHTML = weekDates.map(d => {
       const isAct = d.dayOfWeek === selectedDay;
@@ -2289,13 +2293,16 @@
     }
   }
 
-  // --- ВЫПАДАЮЩИЙ СПИСОК ВОДИТЕЛЕЙ С ПОИСКОМ И АЛФАВИТОМ ---
+  // --- ВЫПАДАЮЩИЙ СПИСОК ВОДИТЕЛЕЙ (ПОИСК + АЛФАВИТ + АВТООТКРЫТИЕ КЛАВИАТУРЫ) ---
   function openDriverPicker(valueInputId, triggerBtnId) {
     pickerTargetValueId = valueInputId;
     pickerTargetTriggerId = triggerBtnId;
-    document.getElementById('driverSearchInput').value = '';
+    const inp = document.getElementById('driverSearchInput');
+    inp.value = '';
     renderDriverPickerList();
     document.getElementById('driverPickerModal').classList.remove('hidden');
+    // Синхронный focus() внутри клика сразу открывает клавиатуру на телефоне
+    inp.focus();
   }
 
   function clearDriverSearch() {
@@ -2523,6 +2530,13 @@
     document.getElementById('adminSettingsPanel').classList.toggle('hidden', sub !== 'settings');
   }
 
+  function clearAdminUsersSearch() {
+    const inp = document.getElementById('adminUsersSearch');
+    inp.value = '';
+    renderUsersAdmin();
+    inp.focus();
+  }
+
   async function saveQuickUnlockCode() {
     const inp = document.getElementById('quickUnlockCodeInput');
     const btn = document.getElementById('quickUnlockSaveBtn');
@@ -2560,12 +2574,14 @@
     const listEl = document.getElementById('adminUsersList');
     const isDev = state.user.role === 'developer';
     const isManager = isDev || state.user.role === 'superadmin';
-    const adminCount = (state.users || []).filter(u => u.role === 'admin').length;
+    const allUsers = state.users || [];
+    const adminCount = allUsers.filter(u => u.role === 'admin').length;
+
     document.getElementById('adminCounterBadge').textContent = `Админов: ${adminCount} / 4`;
+    document.getElementById('totalUsersCount').textContent = `(${allUsers.length})`;
 
     if (isDev) refreshPinSuggestion(false);
 
-    // Группируем комментарии по водителю (новые сверху)
     const notesByDriver = {};
     (state.notes || []).forEach(n => {
       if (!notesByDriver[n.driverName]) notesByDriver[n.driverName] = [];
@@ -2577,10 +2593,10 @@
 
     const searchInp = document.getElementById('adminUsersSearch');
     const query = searchInp ? searchInp.value.trim().toLowerCase() : '';
-    const sorted = sortByNameRu(state.users || []);
+    const sortedWithNum = sortByNameRu(allUsers).map((u, idx) => ({ ...u, _num: idx + 1 }));
     const filtered = query
-      ? sorted.filter(u => String(u.name || '').toLowerCase().includes(query))
-      : sorted;
+      ? sortedWithNum.filter(u => String(u.name || '').toLowerCase().includes(query))
+      : sortedWithNum;
 
     if (filtered.length === 0) {
       listEl.innerHTML = '<div style="padding:10px;text-align:center;color:var(--muted);font-size:13px;">Никого не найдено</div>';
@@ -2603,13 +2619,11 @@
       const noteLabel = nCnt > 0 ? `✎ ${nCnt}` : '✎';
       const noteCls = nCnt > 0 ? 'btn-note-has' : 'btn-outline';
 
-      // Верхний ряд кнопок: Карандаш + Звёздочка
       const topButtons = `
         <button type="button" class="btn btn-xs ${noteCls}" data-name="${esc(u.name)}" title="Комментарии по водителю" onclick="openNotesModal(this)">${noteLabel}</button>
         ${canToggleAdmin ? `<button class="btn btn-xs btn-star ${u.role === 'admin' ? 'btn-prio' : 'btn-outline'}" title="${u.role === 'admin' ? 'Снять статус Админа' : 'Назначить Админом'}" onclick="toggleAdminRole('${esc(u.name)}')">${u.role === 'admin' ? '★' : '☆'}</button>` : ''}
       `;
 
-      // Нижний ряд кнопок (только для Разработчика): Изм. + Крестик
       const bottomButtons = isDev ? `
         <div class="admin-actions-line">
           <button class="btn btn-outline btn-xs" onclick="fillUserForm('${esc(u.pin)}')">Изм.</button>
@@ -2617,7 +2631,6 @@
         </div>
       ` : '';
 
-      // Встроенные комментарии прямо в общей ленте
       let inlineNotesHtml = '';
       if (nCnt > 0) {
         inlineNotesHtml = `<div class="inline-notes" data-name="${esc(u.name)}" onclick="openNotesModal(this)">` +
@@ -2637,7 +2650,7 @@
             ${canBlock ? `<button class="btn btn-xs ${u.blocked ? 'btn-success' : 'btn-danger'}" style="flex-shrink:0;" onclick="toggleBlockUser('${esc(u.name)}', ${u.blocked ? 'true' : 'false'})">${u.blocked ? 'Разблок' : 'Заблок'}</button>` : ''}
             <div class="admin-user-meta">
               <div style="font-weight:700;">
-                ${esc(u.name)}
+                <span class="user-num">${u._num}.</span>${esc(u.name)}
                 ${u.blocked ? '<span style="color:var(--danger);font-size:12px;">[Заблокирован]</span>' : ''}
               </div>
               <div style="font-size:12px;color:var(--muted);">${esc(roleRu)}${pinText}</div>
