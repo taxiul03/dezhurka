@@ -137,7 +137,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
       border: none;
       border-radius: 9px;
       padding: 11px 16px;
@@ -156,8 +156,8 @@
     .btn-prio { background: var(--prio); color: #fff; }
     .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
     .btn-sm { padding: 6px 10px; font-size: 13px; border-radius: 7px; }
-    .btn-xs { padding: 3px 8px; font-size: 12px; border-radius: 6px; }
-    .btn-star { min-width: 28px; padding: 3px 6px; font-size: 14px; line-height: 1.1; }
+    .btn-xs { padding: 4px 8px; font-size: 12px; border-radius: 6px; }
+    .btn-star { min-width: 30px; padding: 4px 6px; font-size: 14px; line-height: 1.1; }
     .btn-note-has { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
 
     /* Шапка */
@@ -210,22 +210,24 @@
     }
     .tab.active { background: #fff; color: var(--primary); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
 
-    /* Подвкладки дней недели */
+    /* Подвкладки дней недели (зелёный = свободно, красный = занято, серый = архив, синий = выбран) */
     .day-tabs {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      gap: 4px;
+      gap: 5px;
+      margin-top: 6px;
       margin-bottom: 12px;
     }
     .day-tab {
       position: relative;
+      overflow: visible;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: 7px 2px;
       border-radius: 9px;
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       background: #fff;
       color: #334155;
       cursor: pointer;
@@ -233,35 +235,69 @@
     }
     .day-tab .dt-short { font-size: 13px; font-weight: 800; line-height: 1.1; }
     .day-tab .dt-date { font-size: 10px; color: var(--muted); margin-top: 2px; font-weight: 600; }
-    .day-tab.past { background: #e2e8f0; border-color: #cbd5e1; color: #94a3b8; }
-    .day-tab.past .dt-date { color: #94a3b8; }
-    .day-tab.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.25);
+
+    .day-tab.day-free {
+      background: #dcfce7;
+      border-color: #86efac;
+      color: #166534;
     }
-    .day-tab.active .dt-date { color: #dbeafe; }
+    .day-tab.day-free .dt-date { color: #15803d; }
+
+    .day-tab.day-full {
+      background: #fee2e2;
+      border-color: #fca5a5;
+      color: #991b1b;
+    }
+    .day-tab.day-full .dt-date { color: #b91c1c; }
+
+    .day-tab.past {
+      background: #e2e8f0;
+      border-color: #cbd5e1;
+      color: #94a3b8;
+    }
+    .day-tab.past .dt-date { color: #94a3b8; }
+
+    .day-tab.active {
+      background: var(--primary) !important;
+      border-color: var(--primary) !important;
+      color: #fff !important;
+      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.28);
+    }
+    .day-tab.active .dt-date { color: #dbeafe !important; }
+
     .day-tab.past.active {
-      background: #64748b;
-      border-color: #475569;
-      color: #fff;
+      background: #475569 !important;
+      border-color: #334155 !important;
+      color: #fff !important;
       box-shadow: none;
     }
-    .day-tab.past.active .dt-date { color: #e2e8f0; }
+    .day-tab.past.active .dt-date { color: #e2e8f0 !important; }
+
+    /* Жёлтая отметка с галочкой — водитель записан в этот день */
     .day-tab.has-my::after {
-      content: '';
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--success);
+      content: '✓';
       position: absolute;
-      top: 4px;
-      right: 4px;
+      top: -6px;
+      right: -3px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #facc15;
+      color: #713f12;
+      border: 1.5px solid #ffffff;
+      font-size: 10px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.22);
+      z-index: 2;
     }
-    .day-tab.past.has-my::after { background: #94a3b8; }
-    .day-tab.active.has-my::after { background: #6ee7b7; }
-    .day-tab.past.active.has-my::after { background: #e2e8f0; }
+    .day-tab.past.has-my::after {
+      background: #fde047;
+      opacity: 0.9;
+    }
 
     /* Карточка дня */
     .day-card {
@@ -297,7 +333,7 @@
     }
     .day-body { padding: 10px 12px; }
 
-    /* Цветовое разделение смен Ver.011 */
+    /* Цветовое разделение смен */
     .shift-box {
       border: 1px solid #e2e8f0;
       border-radius: 10px;
@@ -306,25 +342,21 @@
       background: #fff;
     }
     .shift-box:last-child { margin-bottom: 0; }
-    /* Дневное дежурство — мягкий зелёный */
     .shift-day {
       background: #ecfdf5;
       border-color: #a7f3d0;
       border-left: 4px solid #059669;
     }
-    /* Утренний подхват — спокойный оранжевый */
     .shift-morning-podhvat {
       background: #fff7ed;
       border-color: #fed7aa;
       border-left: 4px solid #ea580c;
     }
-    /* Ночные дежурства — мягкий фиолетовый */
     .shift-night {
       background: #f5f3ff;
       border-color: #ddd6fe;
       border-left: 4px solid #7c3aed;
     }
-    /* Вечерний подхват — сумеречно-синий */
     .shift-evening-podhvat {
       background: #eff6ff;
       border-color: #bfdbfe;
@@ -441,6 +473,12 @@
       font-family: inherit;
     }
 
+    .pin-suggest-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
     /* Модальные окна */
     .modal-backdrop {
       position: fixed;
@@ -544,12 +582,8 @@
     .stats-orange .stats-score { color: #c2410c; }
     .stats-red .stats-score { color: #dc2626; }
 
-    /* Лента комментариев по водителю */
-    .notes-list {
-      max-height: 40vh;
-      overflow-y: auto;
-      margin-bottom: 12px;
-    }
+    /* Лента комментариев в модалке */
+    .notes-list { max-height: 40vh; overflow-y: auto; margin-bottom: 12px; }
     .note-card {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
@@ -569,6 +603,35 @@
     }
     .note-author { font-weight: 700; color: var(--dark); }
     .note-text { font-size: 14px; color: #1e293b; white-space: pre-wrap; word-break: break-word; }
+
+    /* Комментарии прямо в общей ленте водителей */
+    .inline-notes {
+      margin-top: 7px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 3px solid #f59e0b;
+      border-radius: 7px;
+      padding: 6px 9px;
+      cursor: pointer;
+    }
+    .inline-note-item {
+      padding: 4px 0;
+      border-bottom: 1px dashed #fde68a;
+      font-size: 12px;
+      line-height: 1.35;
+    }
+    .inline-note-item:first-child { padding-top: 0; }
+    .inline-note-item:last-child { padding-bottom: 0; border-bottom: none; }
+    .inline-note-meta {
+      font-size: 11px;
+      color: #92400e;
+      margin-bottom: 1px;
+    }
+    .inline-note-body {
+      color: #1e293b;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
 
     /* Выпадающий список-пикер с лупой сверху */
     .picker-backdrop { z-index: 160; align-items: flex-start; padding-top: 8vh; }
@@ -693,12 +756,44 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 8px 0;
+      padding: 9px 0;
       border-bottom: 1px solid #f1f5f9;
       gap: 8px;
     }
     .admin-row:last-child { border-bottom: none; }
-    .admin-user-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+
+    /* Строка пользователя с 2-этажными кнопками и встроенными комментариями */
+    .admin-user-entry {
+      padding: 10px 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .admin-user-entry:last-child { border-bottom: none; }
+    .admin-user-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .admin-user-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+    .admin-user-meta { min-width: 0; flex: 1; }
+    .admin-actions-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .admin-actions-line {
+      display: flex;
+      gap: 5px;
+      justify-content: flex-end;
+    }
     .footer { text-align: center; color: var(--muted); font-size: 12px; padding: 20px 10px 30px; }
   </style>
 </head>
@@ -734,7 +829,7 @@
       </div>
     </div>
   </div>
-  <div class="footer">Created by Sheriff ✡ Ver.011, december 2026</div>
+  <div class="footer">Created by Sheriff ✡ Ver.012, december 2026</div>
 </div>
 
 <!-- ОСНОВНОЕ ПРИЛОЖЕНИЕ -->
@@ -782,7 +877,7 @@
     </div>
   </div>
 
-  <!-- ВКЛАДКА УПРАВЛЕНИЯ / ВОДИТЕЛЕЙ (РАЗРАБОТЧИК, СУПЕР, АДМИНЫ) -->
+  <!-- ВКЛАДКА УПРАВЛЕНИЯ / ВОДИТЕЛЕЙ -->
   <div id="adminView" class="hidden">
     <div id="adminSubTabs" class="tabs" style="background:#dbeafe;">
       <button class="tab active" id="subDrivers" onclick="switchAdminSub('drivers')">Водители и Админы</button>
@@ -805,11 +900,14 @@
         <input type="hidden" id="editOldPin">
         <div class="form-group">
           <label>Имя / Позывной</label>
-          <input type="text" id="editUserName" placeholder="Например: Мунко 019">
+          <input type="text" id="editUserName" placeholder="Например: Чайник 777">
         </div>
         <div class="form-group">
-          <label>Пароль (ровно 6 цифр, уникальный)</label>
-          <input type="tel" id="editUserPin" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="Например: 482915" oninput="this.value=this.value.replace(/\D/g,'').slice(0,6)">
+          <label>Пароль (ровно 6 цифр, свободный вариант в подсказке)</label>
+          <div class="pin-suggest-row">
+            <input type="tel" id="editUserPin" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="Например: 538192" oninput="this.value=this.value.replace(/\D/g,'').slice(0,6)">
+            <button type="button" class="btn btn-outline btn-sm" style="white-space:nowrap;flex-shrink:0;" title="Вставить свободный пароль" onclick="applySuggestedPin()">⚡ Вставить</button>
+          </div>
         </div>
         <div style="display:flex;gap:8px;margin-bottom:10px;">
           <div style="flex:1;">
@@ -849,7 +947,7 @@
       </div>
     </div>
 
-    <!-- Подвкладка: Смены и лимиты (Только Разработчик и Суперадмин) -->
+    <!-- Подвкладка: Смены и лимиты -->
     <div id="adminLimitsPanel" class="hidden">
       <div class="admin-card">
         <h4 style="margin:0 0 10px;">Добавить или изменить смену в шаблоне</h4>
@@ -953,7 +1051,7 @@
     </div>
   </div>
 
-  <div class="footer">Created by Sheriff ✡ Ver.011, december 2026</div>
+  <div class="footer">Created by Sheriff ✡ Ver.012, december 2026</div>
 </div>
 
 <!-- МОДАЛКА: КОММЕНТАРИИ ПО ВОДИТЕЛЮ (✎) -->
@@ -1121,6 +1219,7 @@
   let lastStatsData = null;
   let installBannerTimer = null;
   let currentNotesDriver = '';
+  let suggestedPin = '';
 
   let pickerTargetValueId = null;
   let pickerTargetTriggerId = null;
@@ -1159,6 +1258,52 @@
     if (!el) return;
     el.textContent = text;
     el.style.color = color;
+  }
+
+  // Генерация свободного 6-значного пароля (не совпадает с пользователями и кодом разблокировки)
+  function getUsedPinsSet() {
+    const used = new Set();
+    if (state && state.users) {
+      state.users.forEach(u => {
+        if (u.pin) used.add(String(u.pin).trim());
+      });
+    }
+    if (state && state.settings && state.settings.unlock_code) {
+      used.add(String(state.settings.unlock_code).trim());
+    }
+    return used;
+  }
+
+  function generateFreePin() {
+    const used = getUsedPinsSet();
+    for (let i = 0; i < 300; i++) {
+      const candidate = String(100000 + Math.floor(Math.random() * 900000));
+      if (!used.has(candidate) && !/^(\d)\1{5}$/.test(candidate)) {
+        return candidate;
+      }
+    }
+    return String(100000 + Math.floor(Math.random() * 900000));
+  }
+
+  function refreshPinSuggestion(forceNew = false) {
+    const inp = document.getElementById('editUserPin');
+    if (!inp) return;
+    const used = getUsedPinsSet();
+    if (forceNew || !suggestedPin || used.has(suggestedPin)) {
+      suggestedPin = generateFreePin();
+    }
+    inp.placeholder = `Например: ${suggestedPin}`;
+  }
+
+  function applySuggestedPin() {
+    const inp = document.getElementById('editUserPin');
+    if (!inp) return;
+    const used = getUsedPinsSet();
+    if (!suggestedPin || used.has(suggestedPin) || inp.value === suggestedPin) {
+      suggestedPin = generateFreePin();
+    }
+    inp.value = suggestedPin;
+    inp.placeholder = `Например: ${suggestedPin}`;
   }
 
   function showInstallBanner() {
@@ -1602,13 +1747,17 @@
 
     const hintEl = document.getElementById('usersPanelHint');
     if (isManager) {
-      hintEl.textContent = '«Заблок» запрещает запись на новые смены. ✎ — комментарии по водителю. ★ — статус «Админ» (до 4 чел.).';
+      hintEl.textContent = '«Заблок» запрещает запись на новые смены. ✎ — комментарии (видны сразу в списке). ★ — статус «Админ» (до 4 чел.).';
     } else {
-      hintEl.textContent = 'Нажмите ✎ рядом с водителем, чтобы посмотреть или оставить комментарий (видят только Админы и Суперадмин).';
+      hintEl.textContent = 'Комментарии видны прямо под именами водителей. Нажмите ✎, чтобы добавить или удалить заметку.';
     }
 
     if (isManager && state.settings && state.settings.unlock_code) {
       document.getElementById('uiUnlockCodeView').textContent = state.settings.unlock_code;
+    }
+
+    if (isDev) {
+      refreshPinSuggestion(false);
     }
 
     if (selectedDayCur === null) {
@@ -1626,7 +1775,6 @@
       renderCurrentTab();
     }
 
-    // Если открыто окно комментариев — обновляем его содержимое
     if (!document.getElementById('notesModal').classList.contains('hidden') && currentNotesDriver) {
       renderNotesModalList();
     }
@@ -1685,12 +1833,34 @@
 
     const isManager = !isBlocked && (state.user.role === 'superadmin' || state.user.role === 'developer');
 
+    // Подвкладки дней недели: зелёный (есть свободные места), красный (всё занято/закрыто), серый (прошёл), синий (выбран)
     const subTabsEl = document.getElementById('daySubTabs');
     subTabsEl.innerHTML = weekDates.map(d => {
       const isAct = d.dayOfWeek === selectedDay;
       const isPast = d.date < todayYMD;
       const hasMy = state.bookings.some(b => b.date === d.date && b.driverName === state.user.name);
-      return `<button class="day-tab ${isPast ? 'past' : ''} ${isAct ? 'active' : ''} ${hasMy ? 'has-my' : ''}" onclick="selectDay(${d.dayOfWeek})">
+
+      let availabilityClass = '';
+      if (!isPast) {
+        const dLimits = state.limits.filter(l => l.dayOfWeek === d.dayOfWeek);
+        const dBookings = state.bookings.filter(b => b.date === d.date);
+        const isTodayTab = d.date === todayYMD;
+        let hasFreeSlots = false;
+
+        for (const lim of dLimits) {
+          const startMin = parseShiftStartMinutes(lim.time);
+          const closedByTime = isTodayTab && startMin !== null && currentLocalMin >= startMin + 90;
+          if (closedByTime) continue;
+          const taken = dBookings.filter(b => b.limitId === lim.id && !b.isPriority).length;
+          if (taken < lim.capacity) {
+            hasFreeSlots = true;
+            break;
+          }
+        }
+        availabilityClass = hasFreeSlots ? 'day-free' : 'day-full';
+      }
+
+      return `<button class="day-tab ${isPast ? 'past' : availabilityClass} ${isAct ? 'active' : ''} ${hasMy ? 'has-my' : ''}" onclick="selectDay(${d.dayOfWeek})">
         <span class="dt-short">${DAY_SHORT[d.dayOfWeek]}</span>
         <span class="dt-date">${formatShortDate(d.date)}</span>
       </button>`;
@@ -1725,7 +1895,6 @@
       const icon = getShiftIcon(lim);
       const dayConflict = !alreadyInSlot ? checkSameDayConflict(dayUserBookings, lim) : null;
 
-      // Правило 1,5 часов (90 мин) от начала смены в текущем дне
       const startMin = parseShiftStartMinutes(lim.time);
       const isShiftClosedByTime = isToday && startMin !== null && currentLocalMin >= startMin + 90;
 
@@ -1760,7 +1929,6 @@
         }
       }
 
-      // Для Разработчика и Супера ручное внесение открыто всегда, включая архивные дни
       if (isManager && state.users && state.users.length > 0) {
         const valId = `sel_${d.date}_${lim.id}`;
         const trigId = `trig_${d.date}_${lim.id}`;
@@ -1805,8 +1973,8 @@
   }
 
   // --- КОММЕНТАРИИ ПО ВОДИТЕЛЯМ (✎) ---
-  function openNotesModal(btnEl) {
-    currentNotesDriver = btnEl.dataset.name;
+  function openNotesModal(el) {
+    currentNotesDriver = el.dataset.name;
     document.getElementById('notesModalTitle').textContent = `✎ ${currentNotesDriver}`;
     document.getElementById('newNoteInput').value = '';
     renderNotesModalList();
@@ -2395,10 +2563,16 @@
     const adminCount = (state.users || []).filter(u => u.role === 'admin').length;
     document.getElementById('adminCounterBadge').textContent = `Админов: ${adminCount} / 4`;
 
-    // Подсчёт комментариев по каждому водителю
-    const notesCountMap = {};
+    if (isDev) refreshPinSuggestion(false);
+
+    // Группируем комментарии по водителю (новые сверху)
+    const notesByDriver = {};
     (state.notes || []).forEach(n => {
-      notesCountMap[n.driverName] = (notesCountMap[n.driverName] || 0) + 1;
+      if (!notesByDriver[n.driverName]) notesByDriver[n.driverName] = [];
+      notesByDriver[n.driverName].push(n);
+    });
+    Object.keys(notesByDriver).forEach(k => {
+      notesByDriver[k].sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
     });
 
     const searchInp = document.getElementById('adminUsersSearch');
@@ -2424,27 +2598,57 @@
         ? (u.name !== state.user.name)
         : (u.name !== state.user.name && u.role !== 'superadmin' && u.role !== 'developer'));
 
-      const nCnt = notesCountMap[u.name] || 0;
+      const drvNotes = notesByDriver[u.name] || [];
+      const nCnt = drvNotes.length;
       const noteLabel = nCnt > 0 ? `✎ ${nCnt}` : '✎';
       const noteCls = nCnt > 0 ? 'btn-note-has' : 'btn-outline';
 
-      html += `<div class="admin-row">
-        <div class="admin-user-left">
-          ${canBlock ? `<button class="btn btn-xs ${u.blocked ? 'btn-success' : 'btn-danger'}" style="flex-shrink:0;" onclick="toggleBlockUser('${esc(u.name)}', ${u.blocked ? 'true' : 'false'})">${u.blocked ? 'Разблок' : 'Заблок'}</button>` : ''}
-          <div style="min-width:0;">
-            <div style="font-weight:700;">
-              ${esc(u.name)}
-              ${u.blocked ? '<span style="color:var(--danger);font-size:12px;">[Заблокирован]</span>' : ''}
+      // Верхний ряд кнопок: Карандаш + Звёздочка
+      const topButtons = `
+        <button type="button" class="btn btn-xs ${noteCls}" data-name="${esc(u.name)}" title="Комментарии по водителю" onclick="openNotesModal(this)">${noteLabel}</button>
+        ${canToggleAdmin ? `<button class="btn btn-xs btn-star ${u.role === 'admin' ? 'btn-prio' : 'btn-outline'}" title="${u.role === 'admin' ? 'Снять статус Админа' : 'Назначить Админом'}" onclick="toggleAdminRole('${esc(u.name)}')">${u.role === 'admin' ? '★' : '☆'}</button>` : ''}
+      `;
+
+      // Нижний ряд кнопок (только для Разработчика): Изм. + Крестик
+      const bottomButtons = isDev ? `
+        <div class="admin-actions-line">
+          <button class="btn btn-outline btn-xs" onclick="fillUserForm('${esc(u.pin)}')">Изм.</button>
+          ${u.pin !== currentPin ? `<button class="btn btn-danger btn-xs" onclick="deleteUser('${esc(u.pin)}', '${esc(u.name)}')">✕</button>` : ''}
+        </div>
+      ` : '';
+
+      // Встроенные комментарии прямо в общей ленте
+      let inlineNotesHtml = '';
+      if (nCnt > 0) {
+        inlineNotesHtml = `<div class="inline-notes" data-name="${esc(u.name)}" onclick="openNotesModal(this)">` +
+          drvNotes.map(n => {
+            const authorRole = ROLE_LABELS[n.authorRole] || n.authorRole || '';
+            return `<div class="inline-note-item">
+              <div class="inline-note-meta"><b>${esc(n.author)}</b> (${esc(authorRole)}) • ${formatNoteTime(n.createdAtMs)}</div>
+              <div class="inline-note-body">${esc(n.text)}</div>
+            </div>`;
+          }).join('') +
+          `</div>`;
+      }
+
+      html += `<div class="admin-user-entry">
+        <div class="admin-user-top">
+          <div class="admin-user-left">
+            ${canBlock ? `<button class="btn btn-xs ${u.blocked ? 'btn-success' : 'btn-danger'}" style="flex-shrink:0;" onclick="toggleBlockUser('${esc(u.name)}', ${u.blocked ? 'true' : 'false'})">${u.blocked ? 'Разблок' : 'Заблок'}</button>` : ''}
+            <div class="admin-user-meta">
+              <div style="font-weight:700;">
+                ${esc(u.name)}
+                ${u.blocked ? '<span style="color:var(--danger);font-size:12px;">[Заблокирован]</span>' : ''}
+              </div>
+              <div style="font-size:12px;color:var(--muted);">${esc(roleRu)}${pinText}</div>
             </div>
-            <div style="font-size:12px;color:var(--muted);">${esc(roleRu)}${pinText}</div>
+          </div>
+          <div class="admin-actions-stack">
+            <div class="admin-actions-line">${topButtons}</div>
+            ${bottomButtons}
           </div>
         </div>
-        <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;flex-shrink:0;">
-          <button type="button" class="btn btn-xs ${noteCls}" data-name="${esc(u.name)}" title="Комментарии по водителю" onclick="openNotesModal(this)">${noteLabel}</button>
-          ${canToggleAdmin ? `<button class="btn btn-xs btn-star ${u.role === 'admin' ? 'btn-prio' : 'btn-outline'}" title="${u.role === 'admin' ? 'Снять статус Админа' : 'Назначить Админом'}" onclick="toggleAdminRole('${esc(u.name)}')">${u.role === 'admin' ? '★' : '☆'}</button>` : ''}
-          ${isDev ? `<button class="btn btn-outline btn-xs" onclick="fillUserForm('${esc(u.pin)}')">Изм.</button>` : ''}
-          ${isDev && u.pin !== currentPin ? `<button class="btn btn-danger btn-xs" onclick="deleteUser('${esc(u.pin)}', '${esc(u.name)}')">✕</button>` : ''}
-        </div>
+        ${inlineNotesHtml}
       </div>`;
     }
     listEl.innerHTML = html;
@@ -2502,6 +2706,7 @@
     document.getElementById('editUserPin').value = '';
     document.getElementById('editUserRole').value = 'user';
     document.getElementById('editUserBlocked').value = '0';
+    refreshPinSuggestion(true);
   }
 
   async function saveUser() {
