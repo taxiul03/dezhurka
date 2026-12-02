@@ -55,10 +55,7 @@
     .login-title { font-size: 26px; font-weight: 800; margin: 0 0 6px; color: var(--dark); }
     .login-sub { color: var(--muted); font-size: 14px; margin: 0 0 18px; }
 
-    .pin-wrap {
-      position: relative;
-      margin-bottom: 14px;
-    }
+    .pin-wrap { position: relative; margin-bottom: 14px; }
     .pin-input {
       width: 100%;
       padding: 14px 44px 14px 14px !important;
@@ -70,10 +67,7 @@
       outline: none;
       font-weight: 700;
     }
-    .pin-input.pin-masked {
-      -webkit-text-security: disc;
-      text-security: disc;
-    }
+    .pin-input.pin-masked { -webkit-text-security: disc; text-security: disc; }
     .pin-input:focus { border-color: var(--primary) !important; }
     .eye-btn {
       position: absolute;
@@ -127,7 +121,6 @@
       flex-shrink: 0;
     }
 
-    /* Баннер для заблокированного пользователя */
     .blocked-banner {
       background: var(--danger-bg);
       border: 1px solid #fecaca;
@@ -165,6 +158,7 @@
     .btn-sm { padding: 6px 10px; font-size: 13px; border-radius: 7px; }
     .btn-xs { padding: 3px 8px; font-size: 12px; border-radius: 6px; }
     .btn-star { min-width: 28px; padding: 3px 6px; font-size: 14px; line-height: 1.1; }
+    .btn-note-has { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
 
     /* Шапка */
     .topbar {
@@ -239,11 +233,7 @@
     }
     .day-tab .dt-short { font-size: 13px; font-weight: 800; line-height: 1.1; }
     .day-tab .dt-date { font-size: 10px; color: var(--muted); margin-top: 2px; font-weight: 600; }
-    .day-tab.past {
-      background: #e2e8f0;
-      border-color: #cbd5e1;
-      color: #94a3b8;
-    }
+    .day-tab.past { background: #e2e8f0; border-color: #cbd5e1; color: #94a3b8; }
     .day-tab.past .dt-date { color: #94a3b8; }
     .day-tab.active {
       background: var(--primary);
@@ -306,9 +296,8 @@
       letter-spacing: 0.3px;
     }
     .day-body { padding: 10px 12px; }
-    .day-card.day-archived .day-body { opacity: 0.88; }
 
-    /* Цветовое разделение смен */
+    /* Цветовое разделение смен Ver.011 */
     .shift-box {
       border: 1px solid #e2e8f0;
       border-radius: 10px;
@@ -317,25 +306,29 @@
       background: #fff;
     }
     .shift-box:last-child { margin-bottom: 0; }
+    /* Дневное дежурство — мягкий зелёный */
     .shift-day {
-      background: #f0f9ff;
-      border-color: #bae6fd;
-      border-left: 4px solid #0284c7;
-    }
-    .shift-morning-podhvat {
       background: #ecfdf5;
       border-color: #a7f3d0;
       border-left: 4px solid #059669;
     }
-    .shift-night {
-      background: #eef2ff;
-      border-color: #c7d2fe;
-      border-left: 4px solid #4f46e5;
+    /* Утренний подхват — спокойный оранжевый */
+    .shift-morning-podhvat {
+      background: #fff7ed;
+      border-color: #fed7aa;
+      border-left: 4px solid #ea580c;
     }
-    .shift-evening-podhvat {
+    /* Ночные дежурства — мягкий фиолетовый */
+    .shift-night {
       background: #f5f3ff;
       border-color: #ddd6fe;
       border-left: 4px solid #7c3aed;
+    }
+    /* Вечерний подхват — сумеречно-синий */
+    .shift-evening-podhvat {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      border-left: 4px solid #2563eb;
     }
     .shift-prio {
       background: #fdf2f8;
@@ -373,7 +366,7 @@
       padding: 6px 8px;
       border-radius: 6px;
       font-size: 14px;
-      background: rgba(255,255,255,0.65);
+      background: rgba(255,255,255,0.72);
       margin-bottom: 4px;
     }
     .driver-item:last-child { margin-bottom: 0; }
@@ -386,7 +379,7 @@
       color: var(--muted);
       text-align: center;
       padding: 5px 8px;
-      background: rgba(255,255,255,0.6);
+      background: rgba(255,255,255,0.75);
       border-radius: 7px;
     }
 
@@ -413,11 +406,7 @@
       flex-wrap: wrap;
       margin-top: 8px;
     }
-    .schedule-bottom-left {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .schedule-bottom-left { display: flex; gap: 6px; flex-wrap: wrap; }
 
     /* Поле выпадающего списка с поиском */
     .picker-trigger {
@@ -441,7 +430,7 @@
     .picker-placeholder { color: var(--muted); }
     .picker-arrow { color: var(--muted); font-size: 12px; flex-shrink: 0; }
 
-    select, input[type="text"], input[type="number"], input[type="date"], input[type="tel"] {
+    select, input[type="text"], input[type="number"], input[type="date"], input[type="tel"], textarea {
       padding: 8px 10px;
       border: 1px solid var(--border);
       border-radius: 7px;
@@ -449,6 +438,7 @@
       background: #fff;
       color: var(--text);
       width: 100%;
+      font-family: inherit;
     }
 
     /* Модальные окна */
@@ -500,18 +490,9 @@
       margin-bottom: 10px;
     }
 
-    /* Архив и Статистика */
-    .archive-presets {
-      display: flex;
-      gap: 5px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-    .period-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
+    /* Архив, Статистика и Комментарии */
+    .archive-presets { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 10px; }
+    .period-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
     .archive-results {
       margin-top: 12px;
       max-height: 46vh;
@@ -558,28 +539,40 @@
     .stats-orange .stats-name { color: #c2410c; }
     .stats-red .stats-name { color: #dc2626; }
     .stats-detail { font-size: 11px; color: #475569; margin-top: 2px; }
-    .stats-score {
-      font-weight: 800;
-      font-size: 13px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
+    .stats-score { font-weight: 800; font-size: 13px; white-space: nowrap; flex-shrink: 0; }
     .stats-green .stats-score { color: #047857; }
     .stats-orange .stats-score { color: #c2410c; }
     .stats-red .stats-score { color: #dc2626; }
 
-    /* Выпадающий список-пикер с лупой сверху */
-    .picker-backdrop {
-      z-index: 160;
-      align-items: flex-start;
-      padding-top: 8vh;
+    /* Лента комментариев по водителю */
+    .notes-list {
+      max-height: 40vh;
+      overflow-y: auto;
+      margin-bottom: 12px;
     }
-    .picker-modal {
-      padding: 14px;
-      max-height: 78vh;
+    .note-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 9px;
+      padding: 9px 11px;
+      margin-bottom: 8px;
+    }
+    .note-card:last-child { margin-bottom: 0; }
+    .note-head {
       display: flex;
-      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 5px;
+      font-size: 12px;
+      color: var(--muted);
     }
+    .note-author { font-weight: 700; color: var(--dark); }
+    .note-text { font-size: 14px; color: #1e293b; white-space: pre-wrap; word-break: break-word; }
+
+    /* Выпадающий список-пикер с лупой сверху */
+    .picker-backdrop { z-index: 160; align-items: flex-start; padding-top: 8vh; }
+    .picker-modal { padding: 14px; max-height: 78vh; display: flex; flex-direction: column; }
     .picker-search-wrap {
       display: flex;
       align-items: center;
@@ -609,12 +602,7 @@
       cursor: pointer;
       flex-shrink: 0;
     }
-    .picker-list {
-      overflow-y: auto;
-      max-height: 52vh;
-      border: 1px solid #e2e8f0;
-      border-radius: 9px;
-    }
+    .picker-list { overflow-y: auto; max-height: 52vh; border: 1px solid #e2e8f0; border-radius: 9px; }
     .picker-item {
       width: 100%;
       display: flex;
@@ -670,16 +658,8 @@
       font-size: 13px;
       color: #0c4a6e;
     }
-    .unlock-edit-row {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-      margin-top: 8px;
-    }
-    .unlock-edit-row input {
-      padding: 6px 8px;
-      font-size: 13px;
-    }
+    .unlock-edit-row { display: flex; gap: 6px; align-items: center; margin-top: 8px; }
+    .unlock-edit-row input { padding: 6px 8px; font-size: 13px; }
 
     /* Уведомление Toast */
     .toast {
@@ -718,18 +698,8 @@
       gap: 8px;
     }
     .admin-row:last-child { border-bottom: none; }
-    .admin-user-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-    .footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 12px;
-      padding: 20px 10px 30px;
-    }
+    .admin-user-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .footer { text-align: center; color: var(--muted); font-size: 12px; padding: 20px 10px 30px; }
   </style>
 </head>
 <body>
@@ -739,7 +709,6 @@
   <div class="login-card">
     <h1 class="login-title">Дежурка</h1>
 
-    <!-- Обычная форма входа (6 цифр) -->
     <div id="loginFormBox">
       <p class="login-sub">Введите ваш 6-значный цифровой пароль</p>
       <div class="pin-wrap">
@@ -750,7 +719,6 @@
       <p id="loginError" style="color:var(--danger);font-size:13px;margin:12px 0 0;font-weight:700;"></p>
     </div>
 
-    <!-- Блокировка устройства после 5 неверных попыток -->
     <div id="deviceLockedBox" class="hidden">
       <div class="lock-box">
         Вход с вашего устройства заблокирован!<br><br>
@@ -766,12 +734,11 @@
       </div>
     </div>
   </div>
-  <div class="footer">Created by Sheriff ✡ Ver.010, december 2026</div>
+  <div class="footer">Created by Sheriff ✡ Ver.011, december 2026</div>
 </div>
 
 <!-- ОСНОВНОЕ ПРИЛОЖЕНИЕ -->
 <div id="appScreen" class="container hidden">
-  <!-- Временное предложение добавить на рабочий стол (8 сек) -->
   <div id="installHintBanner" class="install-banner hidden">
     <div id="installHintText"></div>
     <button type="button" class="install-banner-close" onclick="hideInstallBanner()">✕</button>
@@ -792,7 +759,6 @@
     </div>
   </div>
 
-  <!-- Предупреждение для заблокированного водителя -->
   <div id="blockedUserBanner" class="blocked-banner hidden">
     ⛔ Запись на дежурства для вас заблокирована Суперадмином. Ваши уже взятые дежурства сохранены.
   </div>
@@ -816,17 +782,17 @@
     </div>
   </div>
 
-  <!-- ВКЛАДКА УПРАВЛЕНИЯ (СУПЕРАДМИН И РАЗРАБОТЧИК) -->
+  <!-- ВКЛАДКА УПРАВЛЕНИЯ / ВОДИТЕЛЕЙ (РАЗРАБОТЧИК, СУПЕР, АДМИНЫ) -->
   <div id="adminView" class="hidden">
-    <div class="tabs" style="background:#dbeafe;">
+    <div id="adminSubTabs" class="tabs" style="background:#dbeafe;">
       <button class="tab active" id="subDrivers" onclick="switchAdminSub('drivers')">Водители и Админы</button>
       <button class="tab" id="subLimits" onclick="switchAdminSub('limits')">Смены и места</button>
       <button class="tab hidden" id="subSettings" onclick="switchAdminSub('settings')">Настройки</button>
     </div>
 
-    <!-- Подвкладка: Водители и Админы -->
+    <!-- Подвкладка: Водители, комментарии и Админы -->
     <div id="adminDriversPanel">
-      <div class="unlock-info-box">
+      <div id="unlockInfoBox" class="unlock-info-box hidden">
         <div>🔑 Код разблокировки устройств (после 5 ошибок пароля): <b id="uiUnlockCodeView">—</b></div>
         <div class="unlock-edit-row">
           <input type="tel" id="quickUnlockCodeInput" inputmode="numeric" pattern="[0-9]*" maxlength="12" placeholder="Новый код (4–12 цифр)" oninput="this.value=this.value.replace(/\D/g,'').slice(0,12)">
@@ -874,9 +840,7 @@
           <h4 style="margin:0;">Список пользователей</h4>
           <span id="adminCounterBadge" class="badge badge-admin">Админов: 0 / 4</span>
         </div>
-        <p style="font-size:12px;color:var(--muted);margin:0 0 10px;">
-          «Заблок» запрещает водителю записываться на новые смены (взятые смены сохраняются). Звёздочка ★ назначает статус «Админ» (до 4 чел., права как у водителя).
-        </p>
+        <p id="usersPanelHint" style="font-size:12px;color:var(--muted);margin:0 0 10px;"></p>
         <div class="inline-search-wrap">
           <span>🔍</span>
           <input type="text" id="adminUsersSearch" placeholder="Поиск водителя..." oninput="renderUsersAdmin()" autocomplete="off">
@@ -885,7 +849,7 @@
       </div>
     </div>
 
-    <!-- Подвкладка: Смены и лимиты -->
+    <!-- Подвкладка: Смены и лимиты (Только Разработчик и Суперадмин) -->
     <div id="adminLimitsPanel" class="hidden">
       <div class="admin-card">
         <h4 style="margin:0 0 10px;">Добавить или изменить смену в шаблоне</h4>
@@ -989,7 +953,23 @@
     </div>
   </div>
 
-  <div class="footer">Created by Sheriff ✡ Ver.010, december 2026</div>
+  <div class="footer">Created by Sheriff ✡ Ver.011, december 2026</div>
+</div>
+
+<!-- МОДАЛКА: КОММЕНТАРИИ ПО ВОДИТЕЛЮ (✎) -->
+<div id="notesModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('notesModal')">
+  <div class="modal">
+    <h3 id="notesModalTitle">✎ Комментарии</h3>
+    <div id="notesModalList" class="notes-list"></div>
+    <div class="form-group" style="margin-bottom:8px;">
+      <label>Новый комментарий (виден Админам и Суперадмину)</label>
+      <textarea id="newNoteInput" rows="3" maxlength="400" placeholder="Введите заметку по водителю..."></textarea>
+    </div>
+    <button type="button" id="addNoteBtn" class="btn btn-primary btn-sm btn-block" onclick="submitNewNote()">Сохранить комментарий</button>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('notesModal')">Закрыть</button>
+    </div>
+  </div>
 </div>
 
 <!-- МОДАЛКА: ПОРЯДОК ЗАПОЛНЕНИЯ ДЕЖУРКИ -->
@@ -1036,7 +1016,7 @@
   </div>
 </div>
 
-<!-- МОДАЛКА: СТАТИСТИКА ПО ВОДИТЕЛЯМ (ДЛЯ РАЗРАБОТЧИКА И СУПЕРАДМИНА) -->
+<!-- МОДАЛКА: СТАТИСТИКА ПО ВОДИТЕЛЯМ -->
 <div id="statsModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('statsModal')">
   <div class="modal">
     <h3>📊 Статистика по водителям</h3>
@@ -1056,7 +1036,7 @@
   </div>
 </div>
 
-<!-- МОДАЛКА: АРХИВ ЗАПИСЕЙ (ДЛЯ РАЗРАБОТЧИКА И СУПЕРАДМИНА) -->
+<!-- МОДАЛКА: АРХИВ ЗАПИСЕЙ -->
 <div id="archiveModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('archiveModal')">
   <div class="modal">
     <h3>📁 Архив записей</h3>
@@ -1131,6 +1111,7 @@
 
   let currentPin = localStorage.getItem('dezhurka_pin') || '';
   let state = null;
+  let stateFetchedAtMs = Date.now();
   let activeTab = 'cur';
   let selectedDayCur = null;
   let selectedDayNext = 1;
@@ -1139,6 +1120,7 @@
   let lastArchiveBookings = [];
   let lastStatsData = null;
   let installBannerTimer = null;
+  let currentNotesDriver = '';
 
   let pickerTargetValueId = null;
   let pickerTargetTriggerId = null;
@@ -1169,8 +1151,14 @@
   }
 
   function togglePinVisibility() {
-    const inp = document.getElementById('pinInput');
-    inp.classList.toggle('pin-masked');
+    document.getElementById('pinInput').classList.toggle('pin-masked');
+  }
+
+  function setSyncLabel(text, color = '#94a3b8') {
+    const el = document.getElementById('uiSyncTime');
+    if (!el) return;
+    el.textContent = text;
+    el.style.color = color;
   }
 
   function showInstallBanner() {
@@ -1277,6 +1265,17 @@
     return p.length === 3 ? `${p[2]}.${p[1]}.${p[0]}` : ymd;
   }
 
+  function formatNoteTime(ms) {
+    if (!ms) return '';
+    const d = new Date(ms);
+    const dd = String(d.getDate()).padStart(2, '0');
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const yy = String(d.getFullYear()).slice(-2);
+    const hh = String(d.getHours()).padStart(2, '0');
+    const mi = String(d.getMinutes()).padStart(2, '0');
+    return `${dd}.${mm}.${yy} ${hh}:${mi}`;
+  }
+
   function getDayNameFromYMD(ymd) {
     const p = ymd.split('-');
     if (p.length !== 3) return '';
@@ -1297,6 +1296,12 @@
       return '<span class="opt-tag opt-admin">Админ</span>';
     }
     return '';
+  }
+
+  function parseShiftStartMinutes(timeStr) {
+    const m = String(timeStr || '').trim().match(/(\d{1,2})\s*:\s*(\d{2})/);
+    if (!m) return null;
+    return Number(m[1]) * 60 + Number(m[2]);
   }
 
   function getShiftSubtype(category, name, time) {
@@ -1350,6 +1355,12 @@
     return 'shift-day';
   }
 
+  function getShiftIcon(lim) {
+    const sub = getShiftSubtype(lim.category, lim.name, lim.time);
+    if (sub === 'day_main' || sub === 'morning_podhvat') return '☀️';
+    return '🌙';
+  }
+
   function getTodayYMD(stateObj) {
     if (stateObj && stateObj.todayDate) return stateObj.todayDate;
     const offset = (stateObj && stateObj.settings && stateObj.settings.timezone_offset) ? Number(stateObj.settings.timezone_offset) : 8;
@@ -1358,6 +1369,15 @@
     const m = String(d.getUTCMonth() + 1).padStart(2, '0');
     const day = String(d.getUTCDate()).padStart(2, '0');
     return `${y}-${m}-${day}`;
+  }
+
+  function getCurrentLocalMinutes(stateObj) {
+    if (stateObj && typeof stateObj.localMinutes === 'number') {
+      return stateObj.localMinutes + Math.floor((Date.now() - stateFetchedAtMs) / 60000);
+    }
+    const offset = (stateObj && stateObj.settings && stateObj.settings.timezone_offset) ? Number(stateObj.settings.timezone_offset) : 8;
+    const d = new Date(Date.now() + offset * 3600000);
+    return d.getUTCHours() * 60 + d.getUTCMinutes();
   }
 
   function getTodayIsoDay(stateObj) {
@@ -1384,7 +1404,7 @@
             applyState(cached, true);
             document.getElementById('loginScreen').classList.add('hidden');
             document.getElementById('appScreen').classList.remove('hidden');
-            document.getElementById('uiSyncTime').textContent = 'Обновление данных...';
+            setSyncLabel('Обновление данных...', '#fbbf24');
             showInstallBanner();
             refreshState(false);
             return;
@@ -1507,9 +1527,11 @@
     if (!currentPin) return;
     const btn = document.getElementById('refreshBtn');
     if (btn) btn.disabled = true;
+    setSyncLabel('Обновление данных...', '#fbbf24');
     try {
       const res = await apiCall({ action: 'getState', pin: currentPin }, 3, 20000);
       if (!res.ok) {
+        setSyncLabel('Ошибка — нажмите ↻', '#fca5a5');
         showToast(res.error || 'Ошибка обновления', 'err');
         if (res.wrongPin) {
           logout();
@@ -1520,7 +1542,10 @@
       applyState(res, false);
       if (notify) showToast('График обновлён', 'ok');
     } catch (e) {
-      if (!e.isCancelled && notify) showToast(e.message, 'err');
+      if (!e.isCancelled) {
+        setSyncLabel('Нет связи — нажмите ↻', '#fca5a5');
+        if (notify) showToast(e.message, 'err');
+      }
     } finally {
       if (btn) btn.disabled = false;
     }
@@ -1528,8 +1553,9 @@
 
   function applyState(newState, fromCache = false) {
     state = newState;
-    if (!fromCache && currentPin) {
-      localStorage.setItem('dezhurka_cache_' + currentPin, JSON.stringify(newState));
+    if (!fromCache) {
+      stateFetchedAtMs = Date.now();
+      if (currentPin) localStorage.setItem('dezhurka_cache_' + currentPin, JSON.stringify(newState));
     }
 
     const u = state.user;
@@ -1554,16 +1580,32 @@
 
     if (!fromCache) {
       const nowStr = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
-      document.getElementById('uiSyncTime').textContent = 'Обновлено в ' + nowStr;
+      setSyncLabel('Обновлено в ' + nowStr, '#94a3b8');
     }
 
     const isDev = !u.blocked && u.role === 'developer';
-    const isManager = !u.blocked && (u.role === 'superadmin' || u.role === 'developer');
-    document.getElementById('tabAdmin').classList.toggle('hidden', !isManager);
-    document.getElementById('archiveOpenBtn').classList.toggle('hidden', !isManager);
-    document.getElementById('statsOpenBtn').classList.toggle('hidden', !isManager);
+    const isManager = !u.blocked && (u.role === 'superadmin' || isDev);
+    const isStaff = !u.blocked && (isManager || u.role === 'admin');
+
+    const tabAdminEl = document.getElementById('tabAdmin');
+    tabAdminEl.classList.toggle('hidden', !isStaff);
+    tabAdminEl.textContent = isManager ? 'Управление' : 'Водители';
+
+    document.getElementById('archiveOpenBtn').classList.toggle('hidden', !isStaff);
+    document.getElementById('statsOpenBtn').classList.toggle('hidden', !isStaff);
+
+    document.getElementById('adminSubTabs').classList.toggle('hidden', !isManager);
+    document.getElementById('unlockInfoBox').classList.toggle('hidden', !isManager);
     document.getElementById('devAddUserBox').classList.toggle('hidden', !isDev);
     document.getElementById('subSettings').classList.toggle('hidden', !isDev);
+    document.getElementById('adminCounterBadge').classList.toggle('hidden', !isManager);
+
+    const hintEl = document.getElementById('usersPanelHint');
+    if (isManager) {
+      hintEl.textContent = '«Заблок» запрещает запись на новые смены. ✎ — комментарии по водителю. ★ — статус «Админ» (до 4 чел.).';
+    } else {
+      hintEl.textContent = 'Нажмите ✎ рядом с водителем, чтобы посмотреть или оставить комментарий (видят только Админы и Суперадмин).';
+    }
 
     if (isManager && state.settings && state.settings.unlock_code) {
       document.getElementById('uiUnlockCodeView').textContent = state.settings.unlock_code;
@@ -1583,6 +1625,11 @@
     } else {
       renderCurrentTab();
     }
+
+    // Если открыто окно комментариев — обновляем его содержимое
+    if (!document.getElementById('notesModal').classList.contains('hidden') && currentNotesDriver) {
+      renderNotesModalList();
+    }
   }
 
   function openRulesModal() {
@@ -1597,6 +1644,10 @@
 
     document.getElementById('scheduleView').classList.toggle('hidden', tab === 'admin');
     document.getElementById('adminView').classList.toggle('hidden', tab !== 'admin');
+    if (tab === 'admin') {
+      const isManager = state && !state.user.blocked && (state.user.role === 'superadmin' || state.user.role === 'developer');
+      if (!isManager) switchAdminSub('drivers');
+    }
     renderCurrentTab();
   }
 
@@ -1613,8 +1664,11 @@
     if (!state) return;
     if (activeTab === 'admin') {
       renderUsersAdmin();
-      renderLimitsAdmin();
-      renderSettingsAdmin();
+      const isManager = !state.user.blocked && (state.user.role === 'superadmin' || state.user.role === 'developer');
+      if (isManager) {
+        renderLimitsAdmin();
+        renderSettingsAdmin();
+      }
     } else {
       renderSchedule();
     }
@@ -1627,6 +1681,7 @@
     const isBlocked = !!state.user.blocked;
     const canBookRegular = !isBlocked && mode !== 'CLOSED' && mode !== 'VIEW_ONLY';
     const todayYMD = getTodayYMD(state);
+    const currentLocalMin = getCurrentLocalMinutes(state);
 
     const isManager = !isBlocked && (state.user.role === 'superadmin' || state.user.role === 'developer');
 
@@ -1649,6 +1704,7 @@
     }
 
     const isPastDay = d.date < todayYMD;
+    const isToday = d.date === todayYMD;
     const dayLimits = state.limits.filter(l => l.dayOfWeek === d.dayOfWeek);
     const dayBookings = state.bookings.filter(b => b.date === d.date);
     const dayUserBookings = dayBookings.filter(b => b.driverName === state.user.name);
@@ -1666,12 +1722,17 @@
       const freeCount = Math.max(0, lim.capacity - slotBookings.length);
       const alreadyInSlot = slotBookings.some(b => b.driverName === state.user.name);
       const colorClass = getShiftColorClass(lim);
+      const icon = getShiftIcon(lim);
       const dayConflict = !alreadyInSlot ? checkSameDayConflict(dayUserBookings, lim) : null;
+
+      // Правило 1,5 часов (90 мин) от начала смены в текущем дне
+      const startMin = parseShiftStartMinutes(lim.time);
+      const isShiftClosedByTime = isToday && startMin !== null && currentLocalMin >= startMin + 90;
 
       html += `<div class="shift-box ${colorClass}">`;
       html += `<div class="shift-head">
         <div>
-          <div class="shift-name">${esc(lim.name)}</div>
+          <div class="shift-name">${esc(lim.name)} ${icon}</div>
           <div class="shift-time">${esc(lim.time)}</div>
         </div>
         <span class="shift-count ${freeCount === 0 ? 'full' : 'avail'}">${slotBookings.length} / ${lim.capacity}</span>
@@ -1688,7 +1749,9 @@
       html += `</ul>`;
 
       if (!isPastDay && canBookRegular && freeCount > 0 && !alreadyInSlot) {
-        if (dayConflict) {
+        if (isShiftClosedByTime) {
+          html += `<div class="conflict-note">Запись закрыта (прошло 1,5 ч. с начала смены)</div>`;
+        } else if (dayConflict) {
           html += `<div class="conflict-note">${esc(dayConflict)}</div>`;
         } else {
           html += `<button class="btn btn-success btn-sm btn-block" style="margin-top:8px;" onclick="askBook('${d.date}', '${DAY_NAMES[d.dayOfWeek]}', '${lim.id}', '${esc(lim.name)}', '${esc(lim.time)}', '${lim.category}')">
@@ -1697,7 +1760,8 @@
         }
       }
 
-      if (!isPastDay && isManager && state.users && state.users.length > 0) {
+      // Для Разработчика и Супера ручное внесение открыто всегда, включая архивные дни
+      if (isManager && state.users && state.users.length > 0) {
         const valId = `sel_${d.date}_${lim.id}`;
         const trigId = `trig_${d.date}_${lim.id}`;
         html += `<div class="admin-assign-row">
@@ -1738,6 +1802,83 @@
 
     html += `</div></div>`;
     container.innerHTML = html;
+  }
+
+  // --- КОММЕНТАРИИ ПО ВОДИТЕЛЯМ (✎) ---
+  function openNotesModal(btnEl) {
+    currentNotesDriver = btnEl.dataset.name;
+    document.getElementById('notesModalTitle').textContent = `✎ ${currentNotesDriver}`;
+    document.getElementById('newNoteInput').value = '';
+    renderNotesModalList();
+    document.getElementById('notesModal').classList.remove('hidden');
+  }
+
+  function renderNotesModalList() {
+    const listEl = document.getElementById('notesModalList');
+    const isManager = state.user.role === 'developer' || state.user.role === 'superadmin';
+    const notes = (state.notes || [])
+      .filter(n => n.driverName === currentNotesDriver)
+      .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+
+    if (notes.length === 0) {
+      listEl.innerHTML = '<div style="text-align:center;color:var(--muted);padding:14px;font-size:13px;">Комментариев пока нет.</div>';
+      return;
+    }
+
+    listEl.innerHTML = notes.map(n => {
+      const canDel = isManager || n.author === state.user.name;
+      const roleTag = ROLE_LABELS[n.authorRole] || n.authorRole || '';
+      return `<div class="note-card">
+        <div class="note-head">
+          <span><span class="note-author">${esc(n.author)}</span> (${esc(roleTag)}) • ${formatNoteTime(n.createdAtMs)}</span>
+          ${canDel ? `<button type="button" class="btn btn-danger btn-xs" onclick="deleteNote('${esc(n.id)}')">✕</button>` : ''}
+        </div>
+        <div class="note-text">${esc(n.text)}</div>
+      </div>`;
+    }).join('');
+  }
+
+  async function submitNewNote() {
+    const inp = document.getElementById('newNoteInput');
+    const btn = document.getElementById('addNoteBtn');
+    const text = inp.value.trim();
+    if (!text) {
+      showToast('Введите текст комментария', 'err');
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = 'Сохранение...';
+    try {
+      const res = await apiCall({ action: 'addNote', pin: currentPin, targetName: currentNotesDriver, text }, 3, 20000);
+      if (!res.ok) {
+        showToast(res.error || 'Ошибка сохранения', 'err');
+        return;
+      }
+      inp.value = '';
+      applyState(res, false);
+      showToast('Комментарий добавлен', 'ok');
+    } catch (e) {
+      if (!e.isCancelled) showToast(e.message, 'err');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Сохранить комментарий';
+    }
+  }
+
+  async function deleteNote(noteId) {
+    if (!confirm('Удалить этот комментарий?')) return;
+    showToast('Удаляем комментарий...');
+    try {
+      const res = await apiCall({ action: 'deleteNote', pin: currentPin, noteId }, 3, 20000);
+      if (!res.ok) {
+        showToast(res.error || 'Ошибка удаления', 'err');
+        return;
+      }
+      applyState(res, false);
+      showToast('Комментарий удалён', 'ok');
+    } catch (e) {
+      if (!e.isCancelled) showToast(e.message, 'err');
+    }
   }
 
   // --- СТАТИСТИКА ПО ВОДИТЕЛЯМ ---
@@ -2203,7 +2344,7 @@
     showToast('Список скопирован!', 'ok');
   }
 
-  // --- ПАНЕЛЬ УПРАВЛЕНИЯ ---
+  // --- ПАНЕЛЬ УПРАВЛЕНИЯ / ВОДИТЕЛЕЙ ---
   function switchAdminSub(sub) {
     document.getElementById('subDrivers').classList.toggle('active', sub === 'drivers');
     document.getElementById('subLimits').classList.toggle('active', sub === 'limits');
@@ -2250,8 +2391,15 @@
   function renderUsersAdmin() {
     const listEl = document.getElementById('adminUsersList');
     const isDev = state.user.role === 'developer';
-    const adminCount = state.users.filter(u => u.role === 'admin').length;
+    const isManager = isDev || state.user.role === 'superadmin';
+    const adminCount = (state.users || []).filter(u => u.role === 'admin').length;
     document.getElementById('adminCounterBadge').textContent = `Админов: ${adminCount} / 4`;
+
+    // Подсчёт комментариев по каждому водителю
+    const notesCountMap = {};
+    (state.notes || []).forEach(n => {
+      notesCountMap[n.driverName] = (notesCountMap[n.driverName] || 0) + 1;
+    });
 
     const searchInp = document.getElementById('adminUsersSearch');
     const query = searchInp ? searchInp.value.trim().toLowerCase() : '';
@@ -2267,12 +2415,18 @@
 
     let html = '';
     for (const u of filtered) {
-      const pinText = u.pin ? ` • Пароль: <b>${esc(u.pin)}</b>` : ' • Пароль: ••••••';
+      const pinText = isManager
+        ? (u.pin ? ` • Пароль: <b>${esc(u.pin)}</b>` : ' • Пароль: ••••••')
+        : '';
       const roleRu = ROLE_LABELS[u.role] || u.role;
-      const canToggleAdmin = u.role === 'user' || u.role === 'admin';
-      const canBlock = isDev
+      const canToggleAdmin = isManager && (u.role === 'user' || u.role === 'admin');
+      const canBlock = isManager && (isDev
         ? (u.name !== state.user.name)
-        : (u.name !== state.user.name && u.role !== 'superadmin' && u.role !== 'developer');
+        : (u.name !== state.user.name && u.role !== 'superadmin' && u.role !== 'developer'));
+
+      const nCnt = notesCountMap[u.name] || 0;
+      const noteLabel = nCnt > 0 ? `✎ ${nCnt}` : '✎';
+      const noteCls = nCnt > 0 ? 'btn-note-has' : 'btn-outline';
 
       html += `<div class="admin-row">
         <div class="admin-user-left">
@@ -2286,6 +2440,7 @@
           </div>
         </div>
         <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;flex-shrink:0;">
+          <button type="button" class="btn btn-xs ${noteCls}" data-name="${esc(u.name)}" title="Комментарии по водителю" onclick="openNotesModal(this)">${noteLabel}</button>
           ${canToggleAdmin ? `<button class="btn btn-xs btn-star ${u.role === 'admin' ? 'btn-prio' : 'btn-outline'}" title="${u.role === 'admin' ? 'Снять статус Админа' : 'Назначить Админом'}" onclick="toggleAdminRole('${esc(u.name)}')">${u.role === 'admin' ? '★' : '☆'}</button>` : ''}
           ${isDev ? `<button class="btn btn-outline btn-xs" onclick="fillUserForm('${esc(u.pin)}')">Изм.</button>` : ''}
           ${isDev && u.pin !== currentPin ? `<button class="btn btn-danger btn-xs" onclick="deleteUser('${esc(u.pin)}', '${esc(u.name)}')">✕</button>` : ''}
