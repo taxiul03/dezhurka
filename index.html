@@ -242,25 +242,13 @@
     .day-tab .dt-short { font-size: 13px; font-weight: 800; line-height: 1.1; }
     .day-tab .dt-date { font-size: 10px; color: var(--muted); margin-top: 2px; font-weight: 600; }
 
-    .day-tab.day-free {
-      background: #dcfce7;
-      border-color: #86efac;
-      color: #166534;
-    }
+    .day-tab.day-free { background: #dcfce7; border-color: #86efac; color: #166534; }
     .day-tab.day-free .dt-date { color: #15803d; }
 
-    .day-tab.day-full {
-      background: #fee2e2;
-      border-color: #fca5a5;
-      color: #991b1b;
-    }
+    .day-tab.day-full { background: #fee2e2; border-color: #fca5a5; color: #991b1b; }
     .day-tab.day-full .dt-date { color: #b91c1c; }
 
-    .day-tab.past {
-      background: #e2e8f0;
-      border-color: #cbd5e1;
-      color: #94a3b8;
-    }
+    .day-tab.past { background: #e2e8f0; border-color: #cbd5e1; color: #94a3b8; }
     .day-tab.past .dt-date { color: #94a3b8; }
 
     .day-tab.active {
@@ -300,10 +288,7 @@
       box-shadow: 0 1px 3px rgba(0,0,0,0.22);
       z-index: 2;
     }
-    .day-tab.past.has-my::after {
-      background: #fde047;
-      opacity: 0.9;
-    }
+    .day-tab.past.has-my::after { background: #fde047; opacity: 0.9; }
 
     /* Карточка дня */
     .day-card {
@@ -348,31 +333,11 @@
       background: #fff;
     }
     .shift-box:last-child { margin-bottom: 0; }
-    .shift-day {
-      background: #ecfdf5;
-      border-color: #a7f3d0;
-      border-left: 4px solid #059669;
-    }
-    .shift-morning-podhvat {
-      background: #fff7ed;
-      border-color: #fed7aa;
-      border-left: 4px solid #ea580c;
-    }
-    .shift-night {
-      background: #f5f3ff;
-      border-color: #ddd6fe;
-      border-left: 4px solid #7c3aed;
-    }
-    .shift-evening-podhvat {
-      background: #eff6ff;
-      border-color: #bfdbfe;
-      border-left: 4px solid #2563eb;
-    }
-    .shift-prio {
-      background: #fdf2f8;
-      border-color: #fbcfe8;
-      border-left: 4px solid #be185d;
-    }
+    .shift-day { background: #ecfdf5; border-color: #a7f3d0; border-left: 4px solid #059669; }
+    .shift-morning-podhvat { background: #fff7ed; border-color: #fed7aa; border-left: 4px solid #ea580c; }
+    .shift-night { background: #f5f3ff; border-color: #ddd6fe; border-left: 4px solid #7c3aed; }
+    .shift-evening-podhvat { background: #eff6ff; border-color: #bfdbfe; border-left: 4px solid #2563eb; }
+    .shift-prio { background: #fdf2f8; border-color: #fbcfe8; border-left: 4px solid #be185d; }
 
     .shift-head {
       display: flex;
@@ -401,6 +366,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 6px;
       padding: 6px 8px;
       border-radius: 6px;
       font-size: 14px;
@@ -410,6 +376,7 @@
     .driver-item:last-child { margin-bottom: 0; }
     .driver-item.me { background: #dbeafe; font-weight: 700; color: var(--primary); }
     .driver-item.prio-row { background: rgba(255,255,255,0.8); color: #831843; font-weight: 600; }
+    .driver-row-btns { display: inline-flex; gap: 4px; flex-shrink: 0; }
 
     .conflict-note {
       margin-top: 8px;
@@ -431,9 +398,12 @@
     }
 
     .clear-day-wrap {
-      margin-top: 12px;
+      margin-top: 10px;
       padding-top: 10px;
       border-top: 1px dashed #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
 
     .schedule-bottom-bar {
@@ -479,11 +449,7 @@
       font-family: inherit;
     }
 
-    .pin-suggest-row {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
+    .pin-suggest-row { display: flex; gap: 6px; align-items: center; }
 
     /* Модальные окна */
     .modal-backdrop {
@@ -512,6 +478,16 @@
 
     /* Правила */
     .rules-body p { margin: 0 0 10px; font-size: 14px; color: #1e293b; }
+    .rules-vpn-warn {
+      background: #fff7ed;
+      border: 1px solid #fdba74;
+      color: #9a3412;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
     .rules-block {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
@@ -534,12 +510,29 @@
       margin-bottom: 10px;
     }
 
-    /* Архив, Статистика и Комментарии */
+    /* Архив (столбик кнопок) и Статистика */
     .archive-presets { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 10px; }
+    .archive-presets-col {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .archive-presets-col .btn {
+      width: 100%;
+      justify-content: flex-start;
+      padding: 8px 12px;
+      font-size: 13px;
+    }
+    .archive-hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin: -4px 0 10px;
+    }
     .period-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
     .archive-results {
       margin-top: 12px;
-      max-height: 46vh;
+      max-height: 44vh;
       overflow-y: auto;
       border-top: 1px solid #e2e8f0;
       padding-top: 10px;
@@ -634,6 +627,12 @@
     /* Выпадающий список-пикер с лупой сверху */
     .picker-backdrop { z-index: 160; align-items: flex-start; padding-top: 6vh; }
     .picker-modal { padding: 14px; max-height: 78vh; display: flex; flex-direction: column; }
+    .picker-title-note {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
     .picker-search-wrap {
       display: flex;
       align-items: center;
@@ -782,11 +781,8 @@
       flex: 1;
     }
     .admin-user-meta { min-width: 0; flex: 1; }
-    .user-num {
-      color: var(--muted);
-      font-weight: 700;
-      margin-right: 4px;
-    }
+    .user-num { color: var(--muted); font-weight: 700; margin-right: 4px; }
+    .user-last-login { font-size: 11px; color: #94a3b8; margin-top: 2px; }
     .admin-actions-stack {
       display: flex;
       flex-direction: column;
@@ -794,11 +790,7 @@
       gap: 5px;
       flex-shrink: 0;
     }
-    .admin-actions-line {
-      display: flex;
-      gap: 5px;
-      justify-content: flex-end;
-    }
+    .admin-actions-line { display: flex; gap: 5px; justify-content: flex-end; }
     .footer { text-align: center; color: var(--muted); font-size: 12px; padding: 20px 10px 30px; }
   </style>
 </head>
@@ -834,7 +826,7 @@
       </div>
     </div>
   </div>
-  <div class="footer">Created by Sheriff ✡ Ver.013, december 2026</div>
+  <div class="footer">Created by Sheriff ✡ Ver.014, december 2026</div>
 </div>
 
 <!-- ОСНОВНОЕ ПРИЛОЖЕНИЕ -->
@@ -873,12 +865,12 @@
   <div id="scheduleView">
     <div id="daySubTabs" class="day-tabs"></div>
     <div id="daysContainer"></div>
-    <div class="schedule-bottom-bar">
+    <div id="scheduleBottomBar" class="schedule-bottom-bar hidden">
       <div class="schedule-bottom-left">
         <button id="archiveOpenBtn" class="btn btn-outline btn-sm hidden" onclick="openArchiveModal()">📁 Архив</button>
         <button id="statsOpenBtn" class="btn btn-outline btn-sm hidden" onclick="openStatsModal()">📊 Статистика по водителям</button>
       </div>
-      <button class="btn btn-outline btn-sm" style="margin-left:auto;" onclick="copyWeekText()">📋 Скопировать график недели</button>
+      <button id="copyWeekBtn" class="btn btn-outline btn-sm hidden" style="margin-left:auto;" onclick="copyWeekText()">📋 Скопировать график недели</button>
     </div>
   </div>
 
@@ -895,8 +887,9 @@
       <div id="unlockInfoBox" class="unlock-info-box hidden">
         <div>🔑 Код разблокировки устройств (после 5 ошибок пароля): <b id="uiUnlockCodeView">—</b></div>
         <div class="unlock-edit-row">
-          <input type="tel" id="quickUnlockCodeInput" inputmode="numeric" pattern="[0-9]*" maxlength="12" placeholder="Новый код (4–12 цифр)" oninput="this.value=this.value.replace(/\D/g,'').slice(0,12)">
-          <button type="button" id="quickUnlockSaveBtn" class="btn btn-primary btn-sm" style="white-space:nowrap;" onclick="saveQuickUnlockCode()">Изменить</button>
+          <input type="tel" id="quickUnlockCodeInput" inputmode="numeric" pattern="[0-9]*" maxlength="12" placeholder="Например: 741926" oninput="this.value=this.value.replace(/\D/g,'').slice(0,12)">
+          <button type="button" class="btn btn-outline btn-sm" style="white-space:nowrap;flex-shrink:0;" title="Вставить свободный 6-значный код" onclick="applySuggestedUnlockCode()">⚡ Код</button>
+          <button type="button" id="quickUnlockSaveBtn" class="btn btn-primary btn-sm" style="white-space:nowrap;flex-shrink:0;" onclick="saveQuickUnlockCode()">Изменить</button>
         </div>
       </div>
 
@@ -1057,7 +1050,7 @@
     </div>
   </div>
 
-  <div class="footer">Created by Sheriff ✡ Ver.013, december 2026</div>
+  <div class="footer">Created by Sheriff ✡ Ver.014, december 2026</div>
 </div>
 
 <!-- МОДАЛКА: КОММЕНТАРИИ ПО ВОДИТЕЛЮ (✎) -->
@@ -1083,6 +1076,10 @@
     <p><b>Уважаемые коллеги!</b></p>
     <p>Этот сервис создан для автоматизации записи на дежурства.</p>
     <p>Каждому из Вас выдан личный 6-значный пароль для входа в приложение. Пожалуйста, сохраните его, чтобы не потерять доступ.</p>
+
+    <div class="rules-vpn-warn">
+      ⚠️ Пожалуйста, отключите VPN для стабильной работы программы!
+    </div>
 
     <div class="rules-block">
       <div class="rules-block-title">Этапы записи (открытие с 16:00)</div>
@@ -1140,23 +1137,27 @@
   </div>
 </div>
 
-<!-- МОДАЛКА: АРХИВ ЗАПИСЕЙ -->
+<!-- МОДАЛКА: АРХИВ ЗАПИСЕЙ (6 МЕСЯЦЕВ, КНОПКИ СТОЛБИКОМ) -->
 <div id="archiveModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('archiveModal')">
   <div class="modal">
     <h3>📁 Архив записей</h3>
-    <div class="archive-presets">
-      <button type="button" class="btn btn-outline btn-xs" onclick="setArchivePreset('lastWeek')">Прошлая неделя</button>
-      <button type="button" class="btn btn-outline btn-xs" onclick="setArchivePreset('thisMonth')">Этот месяц</button>
-      <button type="button" class="btn btn-outline btn-xs" onclick="setArchivePreset('lastMonth')">Прошлый месяц</button>
+    <div id="archiveRetentionHint" class="archive-hint">Архив хранится 6 месяцев.</div>
+    <div class="archive-presets-col" id="archivePresetBtns">
+      <button type="button" class="btn btn-outline period-btn" data-arch="thisWeek" onclick="selectArchivePreset('thisWeek')">Эта неделя</button>
+      <button type="button" class="btn btn-outline period-btn" data-arch="lastWeek" onclick="selectArchivePreset('lastWeek')">Прошлая неделя</button>
+      <button type="button" class="btn btn-outline period-btn" data-arch="2weeks" onclick="selectArchivePreset('2weeks')">2 недели</button>
+      <button type="button" class="btn btn-outline period-btn" data-arch="3weeks" onclick="selectArchivePreset('3weeks')">3 недели</button>
+      <button type="button" class="btn btn-outline period-btn" data-arch="thisMonth" onclick="selectArchivePreset('thisMonth')">Этот месяц</button>
+      <button type="button" class="btn btn-outline period-btn" data-arch="lastMonth" onclick="selectArchivePreset('lastMonth')">Прошлый месяц</button>
     </div>
     <div style="display:flex;gap:8px;margin-bottom:10px;">
       <div style="flex:1;">
         <label style="font-size:12px;font-weight:600;">С даты</label>
-        <input type="date" id="archFrom">
+        <input type="date" id="archFrom" onchange="clearArchivePresetHighlight()">
       </div>
       <div style="flex:1;">
         <label style="font-size:12px;font-weight:600;">По дату</label>
-        <input type="date" id="archTo">
+        <input type="date" id="archTo" onchange="clearArchivePresetHighlight()">
       </div>
     </div>
     <button type="button" id="archLoadBtn" class="btn btn-primary btn-sm btn-block" onclick="loadArchive()">Показать записи</button>
@@ -1186,6 +1187,7 @@
 <!-- ВЫПАДАЮЩИЙ СПИСОК ВОДИТЕЛЕЙ С ПОИСКОМ (ЛУПА + АЛФАВИТ + АВТОКЛАВИАТУРА) -->
 <div id="driverPickerModal" class="modal-backdrop picker-backdrop hidden" onclick="if(event.target===this) closeModal('driverPickerModal')">
   <div class="modal picker-modal">
+    <div id="pickerTitleNote" class="picker-title-note hidden"></div>
     <div class="picker-search-wrap">
       <span class="picker-search-icon">🔍</span>
       <input type="text" id="driverSearchInput" class="picker-search-input" placeholder="Поиск по имени (нику)..." oninput="renderDriverPickerList()" autocomplete="off">
@@ -1226,9 +1228,12 @@
   let installBannerTimer = null;
   let currentNotesDriver = '';
   let suggestedPin = '';
+  let suggestedUnlockCode = '';
 
+  let pickerMode = 'slot'; // 'slot' | 'append'
   let pickerTargetValueId = null;
   let pickerTargetTriggerId = null;
+  let pickerAppendBookingId = null;
 
   function getAttemptsLeft() {
     const raw = localStorage.getItem('dezhurka_attempts_left');
@@ -1279,8 +1284,9 @@
     return used;
   }
 
-  function generateFreePin() {
+  function generateFreePin(extraExclude = '') {
     const used = getUsedPinsSet();
+    if (extraExclude) used.add(String(extraExclude).trim());
     for (let i = 0; i < 300; i++) {
       const candidate = String(100000 + Math.floor(Math.random() * 900000));
       if (!used.has(candidate) && !/^(\d)\1{5}$/.test(candidate)) {
@@ -1295,7 +1301,7 @@
     if (!inp) return;
     const used = getUsedPinsSet();
     if (forceNew || !suggestedPin || used.has(suggestedPin)) {
-      suggestedPin = generateFreePin();
+      suggestedPin = generateFreePin(suggestedUnlockCode);
     }
     inp.placeholder = `Например: ${suggestedPin}`;
   }
@@ -1305,10 +1311,31 @@
     if (!inp) return;
     const used = getUsedPinsSet();
     if (!suggestedPin || used.has(suggestedPin) || inp.value === suggestedPin) {
-      suggestedPin = generateFreePin();
+      suggestedPin = generateFreePin(suggestedUnlockCode);
     }
     inp.value = suggestedPin;
     inp.placeholder = `Например: ${suggestedPin}`;
+  }
+
+  function refreshUnlockSuggestion(forceNew = false) {
+    const inp = document.getElementById('quickUnlockCodeInput');
+    if (!inp) return;
+    const used = getUsedPinsSet();
+    if (forceNew || !suggestedUnlockCode || used.has(suggestedUnlockCode)) {
+      suggestedUnlockCode = generateFreePin(suggestedPin);
+    }
+    inp.placeholder = `Например: ${suggestedUnlockCode}`;
+  }
+
+  function applySuggestedUnlockCode() {
+    const inp = document.getElementById('quickUnlockCodeInput');
+    if (!inp) return;
+    const used = getUsedPinsSet();
+    if (!suggestedUnlockCode || used.has(suggestedUnlockCode) || inp.value === suggestedUnlockCode) {
+      suggestedUnlockCode = generateFreePin(suggestedPin);
+    }
+    inp.value = suggestedUnlockCode;
+    inp.placeholder = `Например: ${suggestedUnlockCode}`;
   }
 
   function showInstallBanner() {
@@ -1381,7 +1408,7 @@
           throw cancelErr;
         }
         if (attempt === retries) {
-          throw new Error('Нет связи с сервером. Проверьте интернет и попробуйте снова.');
+          throw new Error('Нет связи с сервером. Проверьте интернет и отключите VPN для стабильной работы программы.');
         }
         await new Promise(r => setTimeout(r, 800 * attempt));
       }
@@ -1393,7 +1420,7 @@
     el.textContent = msg;
     el.className = 'toast ' + type;
     clearTimeout(el._t);
-    el._t = setTimeout(() => el.classList.add('hidden'), 3600);
+    el._t = setTimeout(() => el.classList.add('hidden'), 4200);
   }
 
   function esc(str) {
@@ -1403,6 +1430,12 @@
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
+  }
+
+  function bookingHasDriver(b, name) {
+    if (!b || !b.driverName) return false;
+    if (b.driverName === name) return true;
+    return String(b.driverName).split(' / ').includes(name);
   }
 
   function formatShortDate(ymd) {
@@ -1519,6 +1552,14 @@
     const m = String(d.getUTCMonth() + 1).padStart(2, '0');
     const day = String(d.getUTCDate()).padStart(2, '0');
     return `${y}-${m}-${day}`;
+  }
+
+  function getArchiveMinDate(stateObj) {
+    if (stateObj && stateObj.archiveMinDate) return stateObj.archiveMinDate;
+    const todayStr = getTodayYMD(stateObj);
+    const p = todayStr.split('-');
+    const d = new Date(Date.UTC(Number(p[0]), Number(p[1]) - 1 - 6, Number(p[2])));
+    return toYMD(d);
   }
 
   function getCurrentLocalMinutes(stateObj) {
@@ -1741,8 +1782,11 @@
     tabAdminEl.classList.toggle('hidden', !isStaff);
     tabAdminEl.textContent = isManager ? 'Управление' : 'Водители';
 
+    // Нижняя панель с Архивом, Статистикой и Копированием графика видна только Админам, Суперу и Разработчику
+    document.getElementById('scheduleBottomBar').classList.toggle('hidden', !isStaff);
     document.getElementById('archiveOpenBtn').classList.toggle('hidden', !isStaff);
     document.getElementById('statsOpenBtn').classList.toggle('hidden', !isStaff);
+    document.getElementById('copyWeekBtn').classList.toggle('hidden', !isStaff);
 
     document.getElementById('adminSubTabs').classList.toggle('hidden', !isManager);
     document.getElementById('unlockInfoBox').classList.toggle('hidden', !isManager);
@@ -1759,6 +1803,7 @@
 
     if (isManager && state.settings && state.settings.unlock_code) {
       document.getElementById('uiUnlockCodeView').textContent = state.settings.unlock_code;
+      refreshUnlockSuggestion(false);
     }
 
     if (isDev) {
@@ -1842,7 +1887,7 @@
     subTabsEl.innerHTML = weekDates.map(d => {
       const isAct = d.dayOfWeek === selectedDay;
       const isPast = d.date < todayYMD;
-      const hasMy = state.bookings.some(b => b.date === d.date && b.driverName === state.user.name);
+      const hasMy = state.bookings.some(b => b.date === d.date && bookingHasDriver(b, state.user.name));
 
       let availabilityClass = '';
       if (!isPast) {
@@ -1881,7 +1926,7 @@
     const isToday = d.date === todayYMD;
     const dayLimits = state.limits.filter(l => l.dayOfWeek === d.dayOfWeek);
     const dayBookings = state.bookings.filter(b => b.date === d.date);
-    const dayUserBookings = dayBookings.filter(b => b.driverName === state.user.name);
+    const dayUserBookings = dayBookings.filter(b => bookingHasDriver(b, state.user.name));
     const legacyCustomBookings = dayBookings.filter(b => b.isPriority || b.limitId === 'CUSTOM');
 
     let html = `<div class="day-card ${isPastDay ? 'day-archived' : ''}">`;
@@ -1894,7 +1939,7 @@
     for (const lim of dayLimits) {
       const slotBookings = dayBookings.filter(b => b.limitId === lim.id && !b.isPriority);
       const freeCount = Math.max(0, lim.capacity - slotBookings.length);
-      const alreadyInSlot = slotBookings.some(b => b.driverName === state.user.name);
+      const alreadyInSlot = slotBookings.some(b => bookingHasDriver(b, state.user.name));
       const colorClass = getShiftColorClass(lim);
       const icon = getShiftIcon(lim);
       const dayConflict = !alreadyInSlot ? checkSameDayConflict(dayUserBookings, lim) : null;
@@ -1913,10 +1958,15 @@
 
       html += `<ul class="driver-list">`;
       slotBookings.forEach((b, idx) => {
-        const isMe = b.driverName === state.user.name;
+        const isMe = bookingHasDriver(b, state.user.name);
+        const parts = String(b.driverName || '').split(' / ').filter(Boolean);
+        const canAppend = isManager && parts.length < 3;
         html += `<li class="driver-item ${isMe ? 'me' : ''}">
           <span>${idx + 1}. ${esc(b.driverName)}</span>
-          ${isManager ? `<button class="btn btn-danger btn-xs" onclick="adminDeleteBooking('${b.id}', '${esc(b.driverName)}')">✕</button>` : ''}
+          ${isManager ? `<span class="driver-row-btns">
+            ${canAppend ? `<button type="button" class="btn btn-primary btn-xs" data-id="${esc(b.id)}" data-current="${esc(b.driverName)}" title="Добавить водителя на подмену через /" onclick="openAppendDriverPicker(this)">+</button>` : ''}
+            <button type="button" class="btn btn-danger btn-xs" data-id="${esc(b.id)}" data-name="${esc(b.driverName)}" title="Снять со смены" onclick="adminDeleteBooking(this.dataset.id, this.dataset.name)">✕</button>
+          </span>` : ''}
         </li>`;
       });
       html += `</ul>`;
@@ -1958,25 +2008,35 @@
       legacyCustomBookings.forEach((b, idx) => {
         html += `<li class="driver-item prio-row">
           <span>${idx + 1}. ${esc(b.driverName)} <small style="font-weight:400;">(${esc(b.name)}, ${esc(b.time)})</small></span>
-          ${isManager ? `<button class="btn btn-danger btn-xs" onclick="adminDeleteBooking('${b.id}', '${esc(b.driverName)}')">✕</button>` : ''}
+          ${isManager ? `<button class="btn btn-danger btn-xs" data-id="${esc(b.id)}" data-name="${esc(b.driverName)}" onclick="adminDeleteBooking(this.dataset.id, this.dataset.name)">✕</button>` : ''}
         </li>`;
       });
       html += `</ul></div>`;
     }
 
-    if (isManager && dayBookings.length > 0) {
-      html += `<div class="clear-day-wrap">
-        <button class="btn btn-danger btn-sm btn-block" onclick="adminClearDay('${d.date}', '${DAY_NAMES[d.dayOfWeek]} ${formatShortDate(d.date)}')">
+    // Кнопки очистки дня и возврата удалённых записей (резервная копия 2 часа)
+    const hasBackupForDay = isManager && state.dayBackup && state.dayBackup.date === d.date && Date.now() < state.dayBackup.expiresAtMs;
+    if (isManager && (dayBookings.length > 0 || hasBackupForDay)) {
+      html += `<div class="clear-day-wrap">`;
+      if (hasBackupForDay) {
+        const minsLeft = Math.max(1, Math.ceil((state.dayBackup.expiresAtMs - Date.now()) / 60000));
+        html += `<button class="btn btn-primary btn-sm btn-block" onclick="adminRestoreDay('${d.date}', '${DAY_NAMES[d.dayOfWeek]} ${formatShortDate(d.date)}')">
+          ↩ Вернуть все записи (${state.dayBackup.count} шт., ещё ~${minsLeft} мин.)
+        </button>`;
+      }
+      if (dayBookings.length > 0) {
+        html += `<button class="btn btn-danger btn-sm btn-block" onclick="adminClearDay('${d.date}', '${DAY_NAMES[d.dayOfWeek]} ${formatShortDate(d.date)}')">
           Удалить все записи на текущий день
-        </button>
-      </div>`;
+        </button>`;
+      }
+      html += `</div>`;
     }
 
     html += `</div></div>`;
     container.innerHTML = html;
   }
 
-  // --- КОММЕНТАРИИ ПО ВОДИТЕЛЯМ (✎) ---
+  // --- КОММЕНТАРИИ ПО ВОДИТЕЛЯМ (✎, хронологически сверху вниз) ---
   function openNotesModal(el) {
     currentNotesDriver = el.dataset.name;
     document.getElementById('notesModalTitle').textContent = `✎ ${currentNotesDriver}`;
@@ -1990,7 +2050,7 @@
     const isManager = state.user.role === 'developer' || state.user.role === 'superadmin';
     const notes = (state.notes || [])
       .filter(n => n.driverName === currentNotesDriver)
-      .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+      .sort((a, b) => (a.createdAtMs || 0) - (b.createdAtMs || 0));
 
     if (notes.length === 0) {
       listEl.innerHTML = '<div style="text-align:center;color:var(--muted);padding:14px;font-size:13px;">Комментариев пока нет.</div>';
@@ -2008,6 +2068,7 @@
         <div class="note-text">${esc(n.text)}</div>
       </div>`;
     }).join('');
+    listEl.scrollTop = listEl.scrollHeight;
   }
 
   async function submitNewNote() {
@@ -2158,9 +2219,17 @@
     }
   }
 
-  // --- АРХИВ ЗАПИСЕЙ ---
+  // --- АРХИВ ЗАПИСЕЙ (6 МЕСЯЦЕВ, КНОПКИ СТОЛБИКОМ) ---
   function openArchiveModal() {
-    setArchivePreset('lastWeek');
+    const minYMD = getArchiveMinDate(state);
+    const fromInp = document.getElementById('archFrom');
+    const toInp = document.getElementById('archTo');
+    fromInp.min = minYMD;
+    toInp.min = minYMD;
+    document.getElementById('archiveRetentionHint').textContent = `Архив хранится 6 месяцев (с ${formatFullDate(minYMD)}).`;
+
+    clearArchivePresetHighlight();
+    applyArchiveDates('thisWeek');
     document.getElementById('archiveResults').classList.add('hidden');
     document.getElementById('archCopyBtn').classList.add('hidden');
     document.getElementById('archiveModal').classList.remove('hidden');
@@ -2173,17 +2242,32 @@
     return `${y}-${m}-${d}`;
   }
 
-  function setArchivePreset(kind) {
+  function clearArchivePresetHighlight() {
+    document.querySelectorAll('#archivePresetBtns .period-btn').forEach(b => b.classList.remove('active'));
+  }
+
+  function applyArchiveDates(kind) {
     const todayStr = getTodayYMD(state);
+    const minYMD = getArchiveMinDate(state);
     const p = todayStr.split('-');
     const base = new Date(Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2])));
+    const jsDay = base.getUTCDay();
+    const isoDay = jsDay === 0 ? 7 : jsDay;
+    const curMonday = new Date(base.getTime() - (isoDay - 1) * 86400000);
     let fromD, toD;
 
-    if (kind === 'lastWeek') {
-      const jsDay = base.getUTCDay();
-      const isoDay = jsDay === 0 ? 7 : jsDay;
-      fromD = new Date(base.getTime() - (isoDay - 1 + 7) * 86400000);
-      toD = new Date(fromD.getTime() + 6 * 86400000);
+    if (kind === 'thisWeek') {
+      fromD = curMonday;
+      toD = new Date(curMonday.getTime() + 6 * 86400000);
+    } else if (kind === 'lastWeek') {
+      fromD = new Date(curMonday.getTime() - 7 * 86400000);
+      toD = new Date(curMonday.getTime() - 1 * 86400000);
+    } else if (kind === '2weeks') {
+      fromD = new Date(curMonday.getTime() - 14 * 86400000);
+      toD = new Date(curMonday.getTime() - 1 * 86400000);
+    } else if (kind === '3weeks') {
+      fromD = new Date(curMonday.getTime() - 21 * 86400000);
+      toD = new Date(curMonday.getTime() - 1 * 86400000);
     } else if (kind === 'thisMonth') {
       fromD = new Date(Date.UTC(base.getUTCFullYear(), base.getUTCMonth(), 1));
       toD = base;
@@ -2192,12 +2276,26 @@
       toD = new Date(Date.UTC(base.getUTCFullYear(), base.getUTCMonth(), 0));
     }
 
-    document.getElementById('archFrom').value = toYMD(fromD);
-    document.getElementById('archTo').value = toYMD(toD);
+    let fromStr = toYMD(fromD);
+    let toStr = toYMD(toD);
+    if (fromStr < minYMD) fromStr = minYMD;
+    if (toStr < fromStr) toStr = fromStr;
+
+    document.getElementById('archFrom').value = fromStr;
+    document.getElementById('archTo').value = toStr;
+  }
+
+  function selectArchivePreset(kind) {
+    document.querySelectorAll('#archivePresetBtns .period-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.arch === kind);
+    });
+    applyArchiveDates(kind);
+    loadArchive();
   }
 
   async function loadArchive() {
-    const dateFrom = document.getElementById('archFrom').value;
+    const minYMD = getArchiveMinDate(state);
+    let dateFrom = document.getElementById('archFrom').value;
     const dateTo = document.getElementById('archTo').value;
     const btn = document.getElementById('archLoadBtn');
     const resBox = document.getElementById('archiveResults');
@@ -2207,21 +2305,35 @@
       showToast('Выберите даты начала и окончания', 'err');
       return;
     }
+    if (dateFrom < minYMD) {
+      dateFrom = minYMD;
+      document.getElementById('archFrom').value = minYMD;
+    }
+    if (dateFrom > dateTo) {
+      showToast('Начальная дата не может быть позже конечной', 'err');
+      return;
+    }
+
     btn.disabled = true;
     btn.textContent = 'Загрузка архива...';
-    resBox.classList.add('hidden');
+    resBox.classList.remove('hidden');
+    resBox.innerHTML = '<div style="text-align:center;color:var(--muted);padding:14px;font-size:14px;">Загрузка архива...</div>';
     copyBtn.classList.add('hidden');
 
     try {
       const res = await apiCall({ action: 'getArchive', pin: currentPin, dateFrom, dateTo }, 3, 20000);
       if (!res.ok) {
         showToast(res.error || 'Ошибка загрузки архива', 'err');
+        resBox.classList.add('hidden');
         return;
       }
       lastArchiveBookings = res.bookings || [];
       renderArchiveResults(lastArchiveBookings);
     } catch (e) {
-      if (!e.isCancelled) showToast(e.message, 'err');
+      if (!e.isCancelled) {
+        showToast(e.message, 'err');
+        resBox.classList.add('hidden');
+      }
     } finally {
       btn.disabled = false;
       btn.textContent = 'Показать записи';
@@ -2234,7 +2346,7 @@
     resBox.classList.remove('hidden');
 
     if (!list || list.length === 0) {
-      resBox.innerHTML = '<div style="text-align:center;color:var(--muted);padding:14px;font-size:14px;">За выбранный период записей нет.</div>';
+      resBox.innerHTML = '<div style="text-align:center;color:var(--muted);padding:14px;font-size:14px;font-weight:600;">Архив за выбранный период еще не сформирован!</div>';
       copyBtn.classList.add('hidden');
       return;
     }
@@ -2293,15 +2405,38 @@
     }
   }
 
-  // --- ВЫПАДАЮЩИЙ СПИСОК ВОДИТЕЛЕЙ (ПОИСК + АЛФАВИТ + АВТООТКРЫТИЕ КЛАВИАТУРЫ) ---
+  // --- ВЫПАДАЮЩИЙ СПИСОК ВОДИТЕЛЕЙ (ПОИСК + АЛФАВИТ + АВТОКЛАВИАТУРА + ДОБАВЛЕНИЕ ЧЕРЕЗ '/') ---
   function openDriverPicker(valueInputId, triggerBtnId) {
+    pickerMode = 'slot';
     pickerTargetValueId = valueInputId;
     pickerTargetTriggerId = triggerBtnId;
+    pickerAppendBookingId = null;
+
+    const noteEl = document.getElementById('pickerTitleNote');
+    noteEl.textContent = '';
+    noteEl.classList.add('hidden');
+
     const inp = document.getElementById('driverSearchInput');
     inp.value = '';
     renderDriverPickerList();
     document.getElementById('driverPickerModal').classList.remove('hidden');
-    // Синхронный focus() внутри клика сразу открывает клавиатуру на телефоне
+    inp.focus();
+  }
+
+  function openAppendDriverPicker(btnEl) {
+    pickerMode = 'append';
+    pickerAppendBookingId = btnEl.dataset.id;
+    pickerTargetValueId = null;
+    pickerTargetTriggerId = null;
+
+    const noteEl = document.getElementById('pickerTitleNote');
+    noteEl.textContent = `Добавить на подмену к: ${btnEl.dataset.current}`;
+    noteEl.classList.remove('hidden');
+
+    const inp = document.getElementById('driverSearchInput');
+    inp.value = '';
+    renderDriverPickerList();
+    document.getElementById('driverPickerModal').classList.remove('hidden');
     inp.focus();
   }
 
@@ -2336,6 +2471,14 @@
   function selectDriverFromPicker(btnEl) {
     const name = btnEl.dataset.name;
     const role = btnEl.dataset.role;
+
+    if (pickerMode === 'append' && pickerAppendBookingId) {
+      const bId = pickerAppendBookingId;
+      closeModal('driverPickerModal');
+      adminAppendDriver(bId, name);
+      return;
+    }
+
     if (pickerTargetValueId) {
       const valEl = document.getElementById(pickerTargetValueId);
       if (valEl) valEl.value = name;
@@ -2353,6 +2496,21 @@
       }
     }
     closeModal('driverPickerModal');
+  }
+
+  async function adminAppendDriver(bookingId, driverName) {
+    showToast(`Добавляем ${driverName} через / ...`);
+    try {
+      const res = await apiCall({ action: 'adminAppendDriver', pin: currentPin, bookingId, driverName }, 3, 25000);
+      if (!res.ok) {
+        showToast(res.error || 'Ошибка добавления', 'err');
+        return;
+      }
+      applyState(res, false);
+      showToast(`${driverName} добавлен в строку`, 'ok');
+    } catch (e) {
+      if (!e.isCancelled) showToast(e.message, 'err');
+    }
   }
 
   function askBook(date, dayName, limitId, shiftName, shiftTime, category) {
@@ -2409,7 +2567,7 @@
     }
 
     const alreadyInThisSlot = state.bookings.some(b =>
-      b.date === date && b.limitId === limitId && !b.isPriority && b.driverName === driverName
+      b.date === date && b.limitId === limitId && !b.isPriority && bookingHasDriver(b, driverName)
     );
     if (alreadyInThisSlot) {
       const lim = state.limits.find(l => l.id === limitId);
@@ -2434,7 +2592,7 @@
   }
 
   async function adminDeleteBooking(bookingId, driverName) {
-    if (!confirm(`Снять водителя ${driverName} со смены?`)) return;
+    if (!confirm(`Снять «${driverName}» со смены?`)) return;
     showToast('Удаляем...');
     try {
       const res = await apiCall({ action: 'adminDeleteBooking', pin: currentPin, bookingId }, 3, 20000);
@@ -2451,7 +2609,7 @@
 
   async function adminClearDay(date, dayTitle) {
     if (!confirm(`1. Удалить все записи на текущий день (${dayTitle})?`)) return;
-    if (!confirm(`2. Точно удалить? Все записи за ${dayTitle} будут удалены безвозвратно.`)) return;
+    if (!confirm(`2. Точно удалить? Записи за ${dayTitle} можно будет вернуть в течение 2 часов.`)) return;
 
     showToast('Удаляем все записи за день...');
     try {
@@ -2461,7 +2619,24 @@
         return;
       }
       applyState(res, false);
-      showToast('Все записи за день удалены', 'ok');
+      showToast('Записи удалены (можно вернуть в течение 2 часов)', 'ok');
+    } catch (e) {
+      if (!e.isCancelled) showToast(e.message, 'err');
+    }
+  }
+
+  async function adminRestoreDay(date, dayTitle) {
+    if (!confirm(`Вернуть все удалённые записи за ${dayTitle}?`)) return;
+    showToast('Восстанавливаем записи...');
+    try {
+      const res = await apiCall({ action: 'adminRestoreDay', pin: currentPin, date }, 3, 25000);
+      if (!res.ok) {
+        showToast(res.error || 'Не удалось восстановить записи', 'err');
+        refreshState(false);
+        return;
+      }
+      applyState(res, false);
+      showToast('Все записи дня восстановлены!', 'ok');
     } catch (e) {
       if (!e.isCancelled) showToast(e.message, 'err');
     }
@@ -2562,6 +2737,7 @@
       }
       inp.value = '';
       applyState(res, false);
+      refreshUnlockSuggestion(true);
       showToast('Код разблокировки обновлён!', 'ok');
     } catch (e) {
       if (!e.isCancelled) showToast(e.message, 'err');
@@ -2581,14 +2757,16 @@
     document.getElementById('totalUsersCount').textContent = `(${allUsers.length})`;
 
     if (isDev) refreshPinSuggestion(false);
+    if (isManager) refreshUnlockSuggestion(false);
 
+    // Группируем комментарии хронологически (старые сверху, новые снизу)
     const notesByDriver = {};
     (state.notes || []).forEach(n => {
       if (!notesByDriver[n.driverName]) notesByDriver[n.driverName] = [];
       notesByDriver[n.driverName].push(n);
     });
     Object.keys(notesByDriver).forEach(k => {
-      notesByDriver[k].sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+      notesByDriver[k].sort((a, b) => (a.createdAtMs || 0) - (b.createdAtMs || 0));
     });
 
     const searchInp = document.getElementById('adminUsersSearch');
@@ -2609,6 +2787,7 @@
         ? (u.pin ? ` • Пароль: <b>${esc(u.pin)}</b>` : ' • Пароль: ••••••')
         : '';
       const roleRu = ROLE_LABELS[u.role] || u.role;
+      const lastLoginText = u.lastLoginMs ? formatNoteTime(u.lastLoginMs) : 'не входил';
       const canToggleAdmin = isManager && (u.role === 'user' || u.role === 'admin');
       const canBlock = isManager && (isDev
         ? (u.name !== state.user.name)
@@ -2654,6 +2833,7 @@
                 ${u.blocked ? '<span style="color:var(--danger);font-size:12px;">[Заблокирован]</span>' : ''}
               </div>
               <div style="font-size:12px;color:var(--muted);">${esc(roleRu)}${pinText}</div>
+              <div class="user-last-login">Последний вход: ${esc(lastLoginText)}</div>
             </div>
           </div>
           <div class="admin-actions-stack">
