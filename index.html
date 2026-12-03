@@ -376,6 +376,15 @@
     .driver-item:last-child { margin-bottom: 0; }
     .driver-item.me { background: #dbeafe; font-weight: 700; color: var(--primary); }
     .driver-item.prio-row { background: rgba(255,255,255,0.8); color: #831843; font-weight: 600; }
+    .driver-item-info { min-width: 0; flex: 1; }
+    .driver-item-time {
+      font-size: 11px;
+      color: #64748b;
+      font-weight: 400;
+      margin-top: 1px;
+      padding-left: 16px;
+    }
+    .driver-item.me .driver-item-time { color: #2563eb; }
     .driver-row-btns { display: inline-flex; gap: 4px; flex-shrink: 0; }
 
     .conflict-note {
@@ -547,6 +556,7 @@
     .archive-day-title { font-weight: 800; font-size: 14px; margin-bottom: 6px; color: var(--dark); }
     .archive-shift-title { font-weight: 700; font-size: 13px; color: var(--primary); margin: 6px 0 3px; }
     .archive-drivers { font-size: 13px; color: #334155; padding-left: 10px; }
+    .archive-drv-time { font-size: 11px; color: #94a3b8; margin-left: 5px; }
 
     .stats-meta {
       font-size: 12px;
@@ -826,7 +836,7 @@
       </div>
     </div>
   </div>
-  <div class="footer">Created by Sheriff ✡ Ver.014, december 2026</div>
+  <div class="footer">Created by Sheriff ✡ Ver.015, december 2026</div>
 </div>
 
 <!-- ОСНОВНОЕ ПРИЛОЖЕНИЕ -->
@@ -1050,7 +1060,7 @@
     </div>
   </div>
 
-  <div class="footer">Created by Sheriff ✡ Ver.014, december 2026</div>
+  <div class="footer">Created by Sheriff ✡ Ver.015, december 2026</div>
 </div>
 
 <!-- МОДАЛКА: КОММЕНТАРИИ ПО ВОДИТЕЛЮ (✎) -->
@@ -1230,7 +1240,7 @@
   let suggestedPin = '';
   let suggestedUnlockCode = '';
 
-  let pickerMode = 'slot'; // 'slot' | 'append'
+  let pickerMode = 'slot';
   let pickerTargetValueId = null;
   let pickerTargetTriggerId = null;
   let pickerAppendBookingId = null;
@@ -1457,6 +1467,21 @@
     const hh = String(d.getHours()).padStart(2, '0');
     const mi = String(d.getMinutes()).padStart(2, '0');
     return `${dd}.${mm}.${yy} ${hh}:${mi}`;
+  }
+
+  // Единый формат времени записи с точностью до секунды (по часовому поясу таблицы)
+  function formatBookingTime(ms) {
+    const num = Number(ms);
+    if (!num || num <= 0) return '';
+    const offset = (state && state.settings && state.settings.timezone_offset) ? Number(state.settings.timezone_offset) : 8;
+    const d = new Date(num + offset * 3600000);
+    const dd = String(d.getUTCDate()).padStart(2, '0');
+    const mm = String(d.getUTCMonth() + 1).padStart(2, '0');
+    const yy = String(d.getUTCFullYear()).slice(-2);
+    const hh = String(d.getUTCHours()).padStart(2, '0');
+    const mi = String(d.getUTCMinutes()).padStart(2, '0');
+    const ss = String(d.getUTCSeconds()).padStart(2, '0');
+    return `${dd}.${mm}.${yy} ${hh}:${mi}:${ss}`;
   }
 
   function getDayNameFromYMD(ymd) {
@@ -1782,7 +1807,6 @@
     tabAdminEl.classList.toggle('hidden', !isStaff);
     tabAdminEl.textContent = isManager ? 'Управление' : 'Водители';
 
-    // Нижняя панель с Архивом, Статистикой и Копированием графика видна только Админам, Суперу и Разработчику
     document.getElementById('scheduleBottomBar').classList.toggle('hidden', !isStaff);
     document.getElementById('archiveOpenBtn').classList.toggle('hidden', !isStaff);
     document.getElementById('statsOpenBtn').classList.toggle('hidden', !isStaff);
@@ -1961,8 +1985,12 @@
         const isMe = bookingHasDriver(b, state.user.name);
         const parts = String(b.driverName || '').split(' / ').filter(Boolean);
         const canAppend = isManager && parts.length < 3;
+        const bookedAt = formatBookingTime(b.createdAtMs);
         html += `<li class="driver-item ${isMe ? 'me' : ''}">
-          <span>${idx + 1}. ${esc(b.driverName)}</span>
+          <div class="driver-item-info">
+            <div>${idx + 1}. ${esc(b.driverName)}</div>
+            ${bookedAt ? `<div class="driver-item-time">${bookedAt}</div>` : ''}
+          </div>
           ${isManager ? `<span class="driver-row-btns">
             ${canAppend ? `<button type="button" class="btn btn-primary btn-xs" data-id="${esc(b.id)}" data-current="${esc(b.driverName)}" title="Добавить водителя на подмену через /" onclick="openAppendDriverPicker(this)">+</button>` : ''}
             <button type="button" class="btn btn-danger btn-xs" data-id="${esc(b.id)}" data-name="${esc(b.driverName)}" title="Снять со смены" onclick="adminDeleteBooking(this.dataset.id, this.dataset.name)">✕</button>
@@ -2006,15 +2034,18 @@
         </div>
         <ul class="driver-list">`;
       legacyCustomBookings.forEach((b, idx) => {
+        const bookedAt = formatBookingTime(b.createdAtMs);
         html += `<li class="driver-item prio-row">
-          <span>${idx + 1}. ${esc(b.driverName)} <small style="font-weight:400;">(${esc(b.name)}, ${esc(b.time)})</small></span>
+          <div class="driver-item-info">
+            <div>${idx + 1}. ${esc(b.driverName)} <small style="font-weight:400;">(${esc(b.name)}, ${esc(b.time)})</small></div>
+            ${bookedAt ? `<div class="driver-item-time">${bookedAt}</div>` : ''}
+          </div>
           ${isManager ? `<button class="btn btn-danger btn-xs" data-id="${esc(b.id)}" data-name="${esc(b.driverName)}" onclick="adminDeleteBooking(this.dataset.id, this.dataset.name)">✕</button>` : ''}
         </li>`;
       });
       html += `</ul></div>`;
     }
 
-    // Кнопки очистки дня и возврата удалённых записей (резервная копия 2 часа)
     const hasBackupForDay = isManager && state.dayBackup && state.dayBackup.date === d.date && Date.now() < state.dayBackup.expiresAtMs;
     if (isManager && (dayBookings.length > 0 || hasBackupForDay)) {
       html += `<div class="clear-day-wrap">`;
@@ -2356,7 +2387,7 @@
       if (!byDate[b.date]) byDate[b.date] = {};
       const shiftKey = `${b.name} (${b.time})`;
       if (!byDate[b.date][shiftKey]) byDate[b.date][shiftKey] = [];
-      byDate[b.date][shiftKey].push(b.driverName);
+      byDate[b.date][shiftKey].push({ name: b.driverName, time: formatBookingTime(b.createdAtMs) });
     });
 
     let html = '';
@@ -2366,7 +2397,9 @@
       Object.keys(byDate[date]).forEach(shiftTitle => {
         const drivers = byDate[date][shiftTitle];
         html += `<div class="archive-shift-title">${esc(shiftTitle)} — ${drivers.length} чел.</div>`;
-        html += `<div class="archive-drivers">${drivers.map((name, i) => `${i + 1}. ${esc(name)}`).join('<br>')}</div>`;
+        html += `<div class="archive-drivers">${drivers.map((item, i) =>
+          `${i + 1}. ${esc(item.name)}${item.time ? `<span class="archive-drv-time">${item.time}</span>` : ''}`
+        ).join('<br>')}</div>`;
       });
       html += `</div>`;
     });
@@ -2759,7 +2792,6 @@
     if (isDev) refreshPinSuggestion(false);
     if (isManager) refreshUnlockSuggestion(false);
 
-    // Группируем комментарии хронологически (старые сверху, новые снизу)
     const notesByDriver = {};
     (state.notes || []).forEach(n => {
       if (!notesByDriver[n.driverName]) notesByDriver[n.driverName] = [];
