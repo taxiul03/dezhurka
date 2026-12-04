@@ -1,5 +1,11 @@
 <!DOCTYPE html>
 <html lang="ru">
+<!--
+  ДЕЖУРКА — Ver.016 (Фронтенд)
+  ПОСТОЯННЫЕ АРХИТЕКТУРНЫЕ ЗАПРЕТЫ (НЕ НАРУШАТЬ В БУДУЩИХ ВЕРСИЯХ):
+  1. ЗАПРЕЩЕНО добавлять автообновление экрана по таймеру (polling).
+  2. ЗАПРЕЩЕНО добавлять встроенные чаты и push-уведомления.
+-->
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -160,6 +166,7 @@
     .btn-success { background: var(--success); color: #fff; }
     .btn-danger { background: var(--danger); color: #fff; }
     .btn-prio { background: var(--prio); color: #fff; }
+    .btn-warn { background: #d97706; color: #fff; }
     .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
     .btn-sm { padding: 6px 10px; font-size: 13px; border-radius: 7px; }
     .btn-xs { padding: 4px 8px; font-size: 12px; border-radius: 6px; }
@@ -216,6 +223,61 @@
     }
     .tab.active { background: #fff; color: var(--primary); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
 
+    /* Сворачиваемая плашка «Мои смены» */
+    .my-shifts-wrap {
+      background: #fff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    .my-shifts-toggle {
+      width: 100%;
+      border: none;
+      background: #eff6ff;
+      color: #1e3a8a;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .my-shifts-body {
+      padding: 8px 10px;
+      border-top: 1px solid #dbeafe;
+      background: #fff;
+    }
+    .my-shifts-group-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin: 6px 0 4px;
+    }
+    .my-shifts-group-title:first-child { margin-top: 0; }
+    .my-shift-chip {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 9px;
+      margin-bottom: 4px;
+      border-radius: 7px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 13px;
+      text-align: left;
+      cursor: pointer;
+    }
+    .my-shift-chip:last-child { margin-bottom: 0; }
+    .my-shift-chip:active { background: #dbeafe; }
+
     /* Подвкладки дней недели */
     .day-tabs {
       display: grid;
@@ -267,7 +329,6 @@
     }
     .day-tab.past.active .dt-date { color: #e2e8f0 !important; }
 
-    /* Жёлтая отметка с галочкой — водитель записан в этот день */
     .day-tab.has-my::after {
       content: '✓';
       position: absolute;
@@ -519,7 +580,7 @@
       margin-bottom: 10px;
     }
 
-    /* Архив (столбик кнопок) и Статистика */
+    /* Архив, Статистика, История водителя */
     .archive-presets { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 10px; }
     .archive-presets-col {
       display: flex;
@@ -533,11 +594,7 @@
       padding: 8px 12px;
       font-size: 13px;
     }
-    .archive-hint {
-      font-size: 12px;
-      color: var(--muted);
-      margin: -4px 0 10px;
-    }
+    .archive-hint { font-size: 12px; color: var(--muted); margin: -4px 0 10px; }
     .period-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
     .archive-results {
       margin-top: 12px;
@@ -557,6 +614,20 @@
     .archive-shift-title { font-weight: 700; font-size: 13px; color: var(--primary); margin: 6px 0 3px; }
     .archive-drivers { font-size: 13px; color: #334155; padding-left: 10px; }
     .archive-drv-time { font-size: 11px; color: #94a3b8; margin-left: 5px; }
+
+    .history-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 3px solid var(--primary);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 7px;
+    }
+    .history-item:last-child { margin-bottom: 0; }
+    .history-item.podhvat { border-left-color: #ea580c; }
+    .history-item-top { font-weight: 700; font-size: 13px; color: var(--dark); }
+    .history-item-sub { font-size: 12px; color: #475569; margin-top: 2px; }
+    .history-item-split { font-size: 11px; color: #9a3412; font-weight: 600; margin-top: 2px; }
 
     .stats-meta {
       font-size: 12px;
@@ -790,6 +861,14 @@
       min-width: 0;
       flex: 1;
     }
+    .admin-left-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 4px;
+      flex-shrink: 0;
+      min-width: 60px;
+    }
     .admin-user-meta { min-width: 0; flex: 1; }
     .user-num { color: var(--muted); font-weight: 700; margin-right: 4px; }
     .user-last-login { font-size: 11px; color: #94a3b8; margin-top: 2px; }
@@ -836,7 +915,7 @@
       </div>
     </div>
   </div>
-  <div class="footer">Created by Sheriff ✡ Ver.015, december 2026</div>
+  <div class="footer">Created by Sheriff ✡ Ver.016, december 2026</div>
 </div>
 
 <!-- ОСНОВНОЕ ПРИЛОЖЕНИЕ -->
@@ -873,6 +952,15 @@
 
   <!-- ВКЛАДКА РАСПИСАНИЯ -->
   <div id="scheduleView">
+    <!-- Сворачиваемая плашка «Мои смены» (без нагрузки на сервер) -->
+    <div id="myShiftsWrap" class="my-shifts-wrap">
+      <button type="button" class="my-shifts-toggle" onclick="toggleMyShifts()">
+        <span id="myShiftsSummary">📅 Мои смены</span>
+        <span id="myShiftsArrow">▾</span>
+      </button>
+      <div id="myShiftsBody" class="my-shifts-body hidden"></div>
+    </div>
+
     <div id="daySubTabs" class="day-tabs"></div>
     <div id="daysContainer"></div>
     <div id="scheduleBottomBar" class="schedule-bottom-bar hidden">
@@ -892,7 +980,7 @@
       <button class="tab hidden" id="subSettings" onclick="switchAdminSub('settings')">Настройки</button>
     </div>
 
-    <!-- Подвкладка: Водители, комментарии и Админы -->
+    <!-- Подвкладка: Водители, комментарии, просмотр записей и Админы -->
     <div id="adminDriversPanel">
       <div id="unlockInfoBox" class="unlock-info-box hidden">
         <div>🔑 Код разблокировки устройств (после 5 ошибок пароля): <b id="uiUnlockCodeView">—</b></div>
@@ -1060,7 +1148,27 @@
     </div>
   </div>
 
-  <div class="footer">Created by Sheriff ✡ Ver.015, december 2026</div>
+  <div class="footer">Created by Sheriff ✡ Ver.016, december 2026</div>
+</div>
+
+<!-- МОДАЛКА: ЗАПИСИ КОНКРЕТНОГО ВОДИТЕЛЯ (КНОПКА 👁) -->
+<div id="driverHistoryModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('driverHistoryModal')">
+  <div class="modal">
+    <h3 id="driverHistoryTitle">👁 Записи водителя</h3>
+    <div class="archive-presets" id="driverHistoryBtns">
+      <button type="button" class="btn btn-outline btn-xs period-btn active" data-hperiod="cur" onclick="loadDriverHistory('cur')">Текущая нед.</button>
+      <button type="button" class="btn btn-outline btn-xs period-btn" data-hperiod="next" onclick="loadDriverHistory('next')">Следующая нед.</button>
+      <button type="button" class="btn btn-outline btn-xs period-btn" data-hperiod="prev_week" onclick="loadDriverHistory('prev_week')">Прошлая нед.</button>
+      <button type="button" class="btn btn-outline btn-xs period-btn" data-hperiod="month" onclick="loadDriverHistory('month')">Месяц</button>
+      <button type="button" class="btn btn-outline btn-xs period-btn" data-hperiod="all" onclick="loadDriverHistory('all')">Все (6 мес.)</button>
+    </div>
+    <div id="driverHistoryMeta" class="stats-meta hidden"></div>
+    <div id="driverHistoryList" class="archive-results" style="margin-top:6px;"></div>
+    <div class="modal-actions">
+      <button type="button" id="driverHistoryCopyBtn" class="btn btn-outline btn-sm hidden" onclick="copyDriverHistoryText()">📋 Скопировать</button>
+      <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('driverHistoryModal')">Закрыть</button>
+    </div>
+  </div>
 </div>
 
 <!-- МОДАЛКА: КОММЕНТАРИИ ПО ВОДИТЕЛЮ (✎) -->
@@ -1127,11 +1235,12 @@
   </div>
 </div>
 
-<!-- МОДАЛКА: СТАТИСТИКА ПО ВОДИТЕЛЯМ -->
+<!-- МОДАЛКА: СТАТИСТИКА ПО ВОДИТЕЛЯМ (ВКЛЮЧАЯ ТЕКУЩУЮ НЕДЕЛЮ) -->
 <div id="statsModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('statsModal')">
   <div class="modal">
     <h3>📊 Статистика по водителям</h3>
     <div class="archive-presets" id="statsPeriodBtns">
+      <button type="button" class="btn btn-outline btn-xs period-btn" data-period="cur" onclick="loadStats('cur')">Текущая нед.</button>
       <button type="button" class="btn btn-outline btn-xs period-btn active" data-period="1w" onclick="loadStats('1w')">Прошедшая нед.</button>
       <button type="button" class="btn btn-outline btn-xs period-btn" data-period="2w" onclick="loadStats('2w')">2 недели</button>
       <button type="button" class="btn btn-outline btn-xs period-btn" data-period="1m" onclick="loadStats('1m')">1 месяц</button>
@@ -1194,7 +1303,7 @@
   </div>
 </div>
 
-<!-- ВЫПАДАЮЩИЙ СПИСОК ВОДИТЕЛЕЙ С ПОИСКОМ (ЛУПА + АЛФАВИТ + АВТОКЛАВИАТУРА) -->
+<!-- ВЫПАДАЮЩИЙ СПИСОК ВОДИТЕЛЕЙ (ПОИСК + АЛФАВИТ + АВТОКЛАВИАТУРА) -->
 <div id="driverPickerModal" class="modal-backdrop picker-backdrop hidden" onclick="if(event.target===this) closeModal('driverPickerModal')">
   <div class="modal picker-modal">
     <div id="pickerTitleNote" class="picker-title-note hidden"></div>
@@ -1227,23 +1336,30 @@
 
   let currentPin = localStorage.getItem('dezhurka_pin') || '';
   let state = null;
+  let limitsById = {};
   let stateFetchedAtMs = Date.now();
   let activeTab = 'cur';
   let selectedDayCur = null;
   let selectedDayNext = 1;
+  let myShiftsOpen = false;
   let sessionCounter = 0;
+  let refreshReqSeq = 0;
   let activeControllers = new Set();
+  let taggedControllers = {};
   let lastArchiveBookings = [];
   let lastStatsData = null;
+  let lastDriverHistoryData = null;
   let installBannerTimer = null;
   let currentNotesDriver = '';
+  let currentHistoryDriver = '';
   let suggestedPin = '';
   let suggestedUnlockCode = '';
 
-  let pickerMode = 'slot';
+  let pickerMode = 'slot'; // 'slot' | 'append' | 'replace'
   let pickerTargetValueId = null;
   let pickerTargetTriggerId = null;
-  let pickerAppendBookingId = null;
+  let pickerActionBookingId = null;
+  let pickerActionOldName = '';
 
   function getAttemptsLeft() {
     const raw = localStorage.getItem('dezhurka_attempts_left');
@@ -1279,6 +1395,22 @@
     if (!el) return;
     el.textContent = text;
     el.style.color = color;
+  }
+
+  function rebuildLimitsMap(stateObj) {
+    limitsById = {};
+    if (stateObj && stateObj.limits) {
+      stateObj.limits.forEach(l => { limitsById[l.id] = l; });
+    }
+  }
+
+  function resolveBookingMeta(b) {
+    const lim = limitsById[b.limitId];
+    return {
+      category: lim ? lim.category : (b.category || 'main'),
+      name: lim ? lim.name : (b.name || ''),
+      time: lim ? lim.time : (b.time || '')
+    };
   }
 
   function getUsedPinsSet() {
@@ -1372,15 +1504,26 @@
     document.getElementById('installHintBanner').classList.add('hidden');
   }
 
+  function abortTaggedRequest(tag) {
+    if (tag && taggedControllers[tag]) {
+      try { taggedControllers[tag].abort(); } catch (e) {}
+      delete taggedControllers[tag];
+    }
+  }
+
   function abortAllRequests() {
     activeControllers.forEach(c => {
       try { c.abort(); } catch (e) {}
     });
     activeControllers.clear();
+    taggedControllers = {};
   }
 
-  async function apiCall(payload, retries = 3, timeoutMs = 20000) {
+  // Оптимизированный сетевой клиент: 2 попытки по 12 сек (для записи — 18 сек), мгновенная отмена подвисшего обновления
+  async function apiCall(payload, retries = 2, timeoutMs = 12000, tag = '') {
     const mySession = sessionCounter;
+    if (tag) abortTaggedRequest(tag);
+
     for (let attempt = 1; attempt <= retries; attempt++) {
       if (mySession !== sessionCounter) {
         const cancelErr = new Error('CANCELLED');
@@ -1388,8 +1531,15 @@
         throw cancelErr;
       }
       const controller = new AbortController();
+      let timedOut = false;
       activeControllers.add(controller);
-      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      if (tag) taggedControllers[tag] = controller;
+
+      const timer = setTimeout(() => {
+        timedOut = true;
+        controller.abort();
+      }, timeoutMs);
+
       try {
         const urlWithTs = API_URL + '?t=' + Date.now() + '_' + attempt;
         const res = await fetch(urlWithTs, {
@@ -1402,6 +1552,8 @@
         });
         clearTimeout(timer);
         activeControllers.delete(controller);
+        if (tag && taggedControllers[tag] === controller) delete taggedControllers[tag];
+
         if (mySession !== sessionCounter) {
           const cancelErr = new Error('CANCELLED');
           cancelErr.isCancelled = true;
@@ -1412,7 +1564,10 @@
       } catch (err) {
         clearTimeout(timer);
         activeControllers.delete(controller);
-        if (mySession !== sessionCounter) {
+        const wasReplacedByNewTag = tag && taggedControllers[tag] && taggedControllers[tag] !== controller;
+        if (tag && taggedControllers[tag] === controller) delete taggedControllers[tag];
+
+        if (mySession !== sessionCounter || wasReplacedByNewTag || (controller.signal.aborted && !timedOut)) {
           const cancelErr = new Error('CANCELLED');
           cancelErr.isCancelled = true;
           throw cancelErr;
@@ -1420,7 +1575,7 @@
         if (attempt === retries) {
           throw new Error('Нет связи с сервером. Проверьте интернет и отключите VPN для стабильной работы программы.');
         }
-        await new Promise(r => setTimeout(r, 800 * attempt));
+        await new Promise(r => setTimeout(r, 600 * attempt));
       }
     }
   }
@@ -1469,7 +1624,6 @@
     return `${dd}.${mm}.${yy} ${hh}:${mi}`;
   }
 
-  // Единый формат времени записи с точностью до секунды (по часовому поясу таблицы)
   function formatBookingTime(ms) {
     const num = Number(ms);
     if (!num || num <= 0) return '';
@@ -1490,6 +1644,14 @@
     const d = new Date(Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2])));
     const jsDay = d.getUTCDay();
     return DAY_NAMES[jsDay === 0 ? 7 : jsDay] || '';
+  }
+
+  function getDayShortFromYMD(ymd) {
+    const p = ymd.split('-');
+    if (p.length !== 3) return '';
+    const d = new Date(Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2])));
+    const jsDay = d.getUTCDay();
+    return DAY_SHORT[jsDay === 0 ? 7 : jsDay] || '';
   }
 
   function sortByNameRu(list) {
@@ -1533,8 +1695,9 @@
   function checkSameDayConflict(dayUserBookings, newLimit) {
     const newSub = getShiftSubtype(newLimit.category, newLimit.name, newLimit.time);
     for (const b of dayUserBookings) {
-      const exSub = getShiftSubtype(b.category, b.name, b.time);
-      if (newLimit.category === 'main' && b.category === 'main') {
+      const meta = resolveBookingMeta(b);
+      const exSub = getShiftSubtype(meta.category, meta.name, meta.time);
+      if (newLimit.category === 'main' && meta.category === 'main') {
         return 'Вы уже взяли основное дежурство в этот день';
       }
       if (newSub === 'morning_podhvat' && exSub === 'morning_podhvat') {
@@ -1656,7 +1819,7 @@
     btn.textContent = 'Вход...';
 
     try {
-      const res = await apiCall({ action: 'login', pin }, 3, 20000);
+      const res = await apiCall({ action: 'login', pin }, 2, 12000, 'login');
       if (!res.ok) {
         if (res.wrongPin && !silent) {
           const left = getAttemptsLeft() - 1;
@@ -1699,7 +1862,7 @@
     btn.disabled = true;
     btn.textContent = 'Проверка...';
     try {
-      const res = await apiCall({ action: 'unlockDevice', code }, 3, 20000);
+      const res = await apiCall({ action: 'unlockDevice', code }, 2, 12000);
       if (!res.ok) {
         errEl.textContent = res.error || 'Неверный код';
         return;
@@ -1726,9 +1889,11 @@
     localStorage.removeItem('dezhurka_pin');
     currentPin = '';
     state = null;
+    limitsById = {};
     window._tabInitialized = false;
     selectedDayCur = null;
     selectedDayNext = 1;
+    myShiftsOpen = false;
     const btn = document.getElementById('loginBtn');
     btn.disabled = false;
     btn.textContent = 'Войти';
@@ -1739,13 +1904,14 @@
     updateLockUI();
   }
 
+  // Кнопка ↻ Обновить никогда не блокируется: повторное нажатие обрывает подвисший запрос и запускает новый
   async function refreshState(notify = false) {
     if (!currentPin) return;
-    const btn = document.getElementById('refreshBtn');
-    if (btn) btn.disabled = true;
+    const mySeq = ++refreshReqSeq;
     setSyncLabel('Обновление данных...', '#fbbf24');
     try {
-      const res = await apiCall({ action: 'getState', pin: currentPin }, 3, 20000);
+      const res = await apiCall({ action: 'getState', pin: currentPin }, 2, 12000, 'refresh');
+      if (mySeq !== refreshReqSeq) return;
       if (!res.ok) {
         setSyncLabel('Ошибка — нажмите ↻', '#fca5a5');
         showToast(res.error || 'Ошибка обновления', 'err');
@@ -1758,17 +1924,17 @@
       applyState(res, false);
       if (notify) showToast('График обновлён', 'ok');
     } catch (e) {
-      if (!e.isCancelled) {
+      if (!e.isCancelled && mySeq === refreshReqSeq) {
         setSyncLabel('Нет связи — нажмите ↻', '#fca5a5');
         if (notify) showToast(e.message, 'err');
       }
-    } finally {
-      if (btn) btn.disabled = false;
     }
   }
 
   function applyState(newState, fromCache = false) {
     state = newState;
+    rebuildLimitsMap(state);
+
     if (!fromCache) {
       stateFetchedAtMs = Date.now();
       if (currentPin) localStorage.setItem('dezhurka_cache_' + currentPin, JSON.stringify(newState));
@@ -1820,7 +1986,7 @@
 
     const hintEl = document.getElementById('usersPanelHint');
     if (isManager) {
-      hintEl.textContent = '«Заблок» запрещает запись на новые смены. ✎ — комментарии (видны сразу в списке). ★ — статус «Админ» (до 4 чел.).';
+      hintEl.textContent = '👁 — все смены водителя. «Заблок» запрещает запись. ✎ — комментарии. ★ — статус «Админ» (до 4 чел.).';
     } else {
       hintEl.textContent = 'Комментарии видны прямо под именами водителей. Нажмите ✎, чтобы добавить или удалить заметку.';
     }
@@ -1896,7 +2062,85 @@
     }
   }
 
+  // --- СВОРАЧИВАЕМАЯ ПЛАШКА «МОИ СМЕНЫ» ---
+  function toggleMyShifts() {
+    myShiftsOpen = !myShiftsOpen;
+    document.getElementById('myShiftsBody').classList.toggle('hidden', !myShiftsOpen);
+    document.getElementById('myShiftsArrow').textContent = myShiftsOpen ? '▴' : '▾';
+  }
+
+  function jumpToMyShift(weekTab, dayOfWeek) {
+    if (weekTab === 'cur') selectedDayCur = dayOfWeek;
+    else selectedDayNext = dayOfWeek;
+    switchTab(weekTab);
+  }
+
+  function renderMyShifts() {
+    const summaryEl = document.getElementById('myShiftsSummary');
+    const bodyEl = document.getElementById('myShiftsBody');
+    const arrowEl = document.getElementById('myShiftsArrow');
+    if (!state || !summaryEl || !bodyEl) return;
+
+    const myName = state.user.name;
+    const curMap = {};
+    const nextMap = {};
+    (state.currentWeekDates || []).forEach(d => curMap[d.date] = d.dayOfWeek);
+    (state.nextWeekDates || []).forEach(d => nextMap[d.date] = d.dayOfWeek);
+
+    const curMine = [];
+    const nextMine = [];
+    (state.bookings || []).forEach(b => {
+      if (!bookingHasDriver(b, myName)) return;
+      if (curMap[b.date]) curMine.push({ b, dow: curMap[b.date], tab: 'cur' });
+      else if (nextMap[b.date]) nextMine.push({ b, dow: nextMap[b.date], tab: 'next' });
+    });
+
+    const sortFn = (a, b) => {
+      if (a.b.date !== b.b.date) return a.b.date.localeCompare(b.b.date);
+      return Number(a.b.limitId || 999) - Number(b.b.limitId || 999);
+    };
+    curMine.sort(sortFn);
+    nextMine.sort(sortFn);
+
+    const total = curMine.length + nextMine.length;
+    if (total === 0) {
+      summaryEl.textContent = '📅 Мои смены: записей пока нет';
+    } else {
+      summaryEl.textContent = `📅 Мои смены: тек. нед. — ${curMine.length}, след. нед. — ${nextMine.length}`;
+    }
+
+    arrowEl.textContent = myShiftsOpen ? '▴' : '▾';
+    bodyEl.classList.toggle('hidden', !myShiftsOpen);
+
+    if (total === 0) {
+      bodyEl.innerHTML = '<div style="font-size:13px;color:var(--muted);text-align:center;padding:4px 0;">На текущую и следующую недели у вас нет записей.</div>';
+      return;
+    }
+
+    const buildListHtml = (title, items) => {
+      if (items.length === 0) return '';
+      let out = `<div class="my-shifts-group-title">${title}</div>`;
+      items.forEach(item => {
+        const meta = resolveBookingMeta(item.b);
+        const icon = getShiftIcon({ category: meta.category, name: meta.name, time: meta.time });
+        const isSplit = String(item.b.driverName || '').includes(' / ');
+        out += `<button type="button" class="my-shift-chip" onclick="jumpToMyShift('${item.tab}', ${item.dow})">
+          <div>
+            <b>${DAY_SHORT[item.dow]} ${formatShortDate(item.b.date)}</b> — ${esc(meta.name)} ${icon}
+            <div style="font-size:11px;color:var(--muted);">${esc(meta.time)}${isSplit ? ` • подмена: ${esc(item.b.driverName)}` : ''}</div>
+          </div>
+          <span style="color:var(--primary);font-size:12px;">›</span>
+        </button>`;
+      });
+      return out;
+    };
+
+    bodyEl.innerHTML = buildListHtml('Текущая неделя', curMine) + buildListHtml('Следующая неделя', nextMine);
+  }
+
   function renderSchedule() {
+    renderMyShifts();
+
     const weekDates = activeTab === 'cur' ? state.currentWeekDates : state.nextWeekDates;
     const selectedDay = activeTab === 'cur' ? (selectedDayCur || 1) : (selectedDayNext || 1);
     const mode = activeTab === 'cur' ? state.rules.currentWeekMode : state.rules.nextWeekMode;
@@ -1992,6 +2236,7 @@
             ${bookedAt ? `<div class="driver-item-time">${bookedAt}</div>` : ''}
           </div>
           ${isManager ? `<span class="driver-row-btns">
+            <button type="button" class="btn btn-warn btn-xs" data-id="${esc(b.id)}" data-current="${esc(b.driverName)}" title="Заменить водителя в 1 клик" onclick="openReplaceDriverPicker(this)">⇄</button>
             ${canAppend ? `<button type="button" class="btn btn-primary btn-xs" data-id="${esc(b.id)}" data-current="${esc(b.driverName)}" title="Добавить водителя на подмену через /" onclick="openAppendDriverPicker(this)">+</button>` : ''}
             <button type="button" class="btn btn-danger btn-xs" data-id="${esc(b.id)}" data-name="${esc(b.driverName)}" title="Снять со смены" onclick="adminDeleteBooking(this.dataset.id, this.dataset.name)">✕</button>
           </span>` : ''}
@@ -2034,10 +2279,11 @@
         </div>
         <ul class="driver-list">`;
       legacyCustomBookings.forEach((b, idx) => {
+        const meta = resolveBookingMeta(b);
         const bookedAt = formatBookingTime(b.createdAtMs);
         html += `<li class="driver-item prio-row">
           <div class="driver-item-info">
-            <div>${idx + 1}. ${esc(b.driverName)} <small style="font-weight:400;">(${esc(b.name)}, ${esc(b.time)})</small></div>
+            <div>${idx + 1}. ${esc(b.driverName)} <small style="font-weight:400;">(${esc(meta.name)}, ${esc(meta.time)})</small></div>
             ${bookedAt ? `<div class="driver-item-time">${bookedAt}</div>` : ''}
           </div>
           ${isManager ? `<button class="btn btn-danger btn-xs" data-id="${esc(b.id)}" data-name="${esc(b.driverName)}" onclick="adminDeleteBooking(this.dataset.id, this.dataset.name)">✕</button>` : ''}
@@ -2065,6 +2311,142 @@
 
     html += `</div></div>`;
     container.innerHTML = html;
+  }
+
+  // --- ПРОСМОТР ЗАПИСЕЙ ВОДИТЕЛЯ ПО КНОПКЕ 👁 ---
+  function openDriverHistoryModal(btnEl) {
+    currentHistoryDriver = btnEl.dataset.name;
+    document.getElementById('driverHistoryTitle').textContent = `👁 ${currentHistoryDriver}`;
+    document.getElementById('driverHistoryModal').classList.remove('hidden');
+    loadDriverHistory('cur');
+  }
+
+  async function loadDriverHistory(period) {
+    document.querySelectorAll('#driverHistoryBtns .period-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.hperiod === period);
+    });
+
+    const metaEl = document.getElementById('driverHistoryMeta');
+    const listEl = document.getElementById('driverHistoryList');
+    const copyBtn = document.getElementById('driverHistoryCopyBtn');
+
+    // Текущая и следующая недели уже в памяти телефона — показываем мгновенно (0 запросов к серверу)
+    if (period === 'cur' || period === 'next') {
+      const weekDates = period === 'cur' ? (state.currentWeekDates || []) : (state.nextWeekDates || []);
+      const datesSet = new Set(weekDates.map(d => d.date));
+      const bookings = (state.bookings || [])
+        .filter(b => datesSet.has(b.date) && bookingHasDriver(b, currentHistoryDriver))
+        .map(b => {
+          const meta = resolveBookingMeta(b);
+          return {
+            date: b.date,
+            limitId: b.limitId,
+            category: meta.category,
+            name: meta.name,
+            time: meta.time,
+            driverName: b.driverName,
+            createdAtMs: b.createdAtMs
+          };
+        });
+      bookings.sort((a, b) => {
+        if (a.date !== b.date) return a.date.localeCompare(b.date);
+        return Number(a.limitId || 999) - Number(b.limitId || 999);
+      });
+
+      const localData = {
+        ok: true,
+        targetName: currentHistoryDriver,
+        period: period,
+        dateFrom: weekDates[0] ? weekDates[0].date : '',
+        dateTo: weekDates[weekDates.length - 1] ? weekDates[weekDates.length - 1].date : '',
+        bookings: bookings
+      };
+      lastDriverHistoryData = localData;
+      renderDriverHistoryResults(localData);
+      return;
+    }
+
+    metaEl.classList.add('hidden');
+    copyBtn.classList.add('hidden');
+    listEl.innerHTML = '<div style="text-align:center;color:var(--muted);padding:16px;font-size:14px;">Загрузка записей...</div>';
+
+    try {
+      const res = await apiCall({
+        action: 'getDriverHistory',
+        pin: currentPin,
+        targetName: currentHistoryDriver,
+        period: period
+      }, 2, 15000, 'driverHistory');
+
+      if (!res.ok) {
+        listEl.innerHTML = `<div style="text-align:center;color:var(--danger);padding:14px;">${esc(res.error || 'Ошибка')}</div>`;
+        return;
+      }
+      lastDriverHistoryData = res;
+      renderDriverHistoryResults(res);
+    } catch (e) {
+      if (!e.isCancelled) {
+        listEl.innerHTML = `<div style="text-align:center;color:var(--danger);padding:14px;">${esc(e.message)}</div>`;
+      }
+    }
+  }
+
+  function renderDriverHistoryResults(data) {
+    const metaEl = document.getElementById('driverHistoryMeta');
+    const listEl = document.getElementById('driverHistoryList');
+    const copyBtn = document.getElementById('driverHistoryCopyBtn');
+    const bookings = data.bookings || [];
+
+    const mainCnt = bookings.filter(b => b.category === 'main' && !String(b.driverName || '').includes(' / ')).length;
+    const podhvatCnt = bookings.filter(b => b.category === 'podhvat' && !String(b.driverName || '').includes(' / ')).length;
+    const splitCnt = bookings.filter(b => String(b.driverName || '').includes(' / ')).length;
+
+    const rangeStr = (data.dateFrom && data.dateTo)
+      ? `${formatFullDate(data.dateFrom)} – ${formatFullDate(data.dateTo)}`
+      : 'Весь доступный период';
+
+    metaEl.innerHTML = `
+      <div><b>Период:</b> ${rangeStr}</div>
+      <div style="margin-top:3px;">Всего записей: <b>${bookings.length}</b> (${mainCnt} осн., ${podhvatCnt} подхв.${splitCnt > 0 ? `, подмен через /: ${splitCnt}` : ''})</div>
+    `;
+    metaEl.classList.remove('hidden');
+
+    if (bookings.length === 0) {
+      listEl.innerHTML = '<div style="text-align:center;color:var(--muted);padding:14px;font-size:14px;">За выбранный период записей нет.</div>';
+      copyBtn.classList.add('hidden');
+      return;
+    }
+
+    listEl.innerHTML = bookings.map(b => {
+      const icon = getShiftIcon({ category: b.category, name: b.name, time: b.time });
+      const bookedAt = formatBookingTime(b.createdAtMs);
+      const isSplit = String(b.driverName || '').includes(' / ');
+      return `<div class="history-item ${b.category === 'podhvat' ? 'podhvat' : ''}">
+        <div class="history-item-top">${getDayShortFromYMD(b.date)} ${formatFullDate(b.date)} — ${esc(b.name)} ${icon}</div>
+        <div class="history-item-sub">${esc(b.time)}${bookedAt ? ` • записан: ${bookedAt}` : ''}</div>
+        ${isSplit ? `<div class="history-item-split">Подмена: ${esc(b.driverName)}</div>` : ''}
+      </div>`;
+    }).join('');
+
+    copyBtn.classList.remove('hidden');
+  }
+
+  function copyDriverHistoryText() {
+    if (!lastDriverHistoryData || !lastDriverHistoryData.bookings || lastDriverHistoryData.bookings.length === 0) return;
+    const d = lastDriverHistoryData;
+    const lines = [
+      `📅 Записи водителя «${d.targetName}» (${formatFullDate(d.dateFrom)} – ${formatFullDate(d.dateTo)}):\n`
+    ];
+    d.bookings.forEach((b, idx) => {
+      const isSplit = String(b.driverName || '').includes(' / ');
+      lines.push(`${idx + 1}. ${getDayShortFromYMD(b.date)} ${formatShortDate(b.date)} — ${b.name} (${b.time})${isSplit ? ` [${b.driverName}]` : ''}`);
+    });
+    const text = lines.join('\n');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast('Список записей скопирован!', 'ok')).catch(() => fallbackCopy(text));
+    } else {
+      fallbackCopy(text);
+    }
   }
 
   // --- КОММЕНТАРИИ ПО ВОДИТЕЛЯМ (✎, хронологически сверху вниз) ---
@@ -2113,7 +2495,7 @@
     btn.disabled = true;
     btn.textContent = 'Сохранение...';
     try {
-      const res = await apiCall({ action: 'addNote', pin: currentPin, targetName: currentNotesDriver, text }, 3, 20000);
+      const res = await apiCall({ action: 'addNote', pin: currentPin, targetName: currentNotesDriver, text }, 2, 18000);
       if (!res.ok) {
         showToast(res.error || 'Ошибка сохранения', 'err');
         return;
@@ -2133,7 +2515,7 @@
     if (!confirm('Удалить этот комментарий?')) return;
     showToast('Удаляем комментарий...');
     try {
-      const res = await apiCall({ action: 'deleteNote', pin: currentPin, noteId }, 3, 20000);
+      const res = await apiCall({ action: 'deleteNote', pin: currentPin, noteId }, 2, 18000);
       if (!res.ok) {
         showToast(res.error || 'Ошибка удаления', 'err');
         return;
@@ -2145,7 +2527,7 @@
     }
   }
 
-  // --- СТАТИСТИКА ПО ВОДИТЕЛЯМ ---
+  // --- СТАТИСТИКА ПО ВОДИТЕЛЯМ (ВКЛЮЧАЯ ТЕКУЩУЮ НЕДЕЛЮ) ---
   function openStatsModal() {
     document.getElementById('statsModal').classList.remove('hidden');
     loadStats('1w');
@@ -2165,7 +2547,7 @@
     resBox.innerHTML = '<div style="text-align:center;color:var(--muted);padding:18px;font-size:14px;">Подсчёт статистики...</div>';
 
     try {
-      const res = await apiCall({ action: 'getStats', pin: currentPin, period }, 3, 20000);
+      const res = await apiCall({ action: 'getStats', pin: currentPin, period }, 2, 15000, 'stats');
       if (!res.ok) {
         resBox.innerHTML = `<div style="text-align:center;color:var(--danger);padding:14px;">${esc(res.error || 'Ошибка')}</div>`;
         return;
@@ -2188,9 +2570,10 @@
     const greenCnt = rows.filter(r => r.status === 'green').length;
     const orangeCnt = rows.filter(r => r.status === 'orange').length;
     const redCnt = rows.filter(r => r.status === 'red' || r.status === 'red_excl').length;
+    const labelCur = data.period === 'cur' ? ' (текущая неделя)' : '';
 
     metaBox.innerHTML = `
-      <div><b>Период:</b> ${formatFullDate(data.dateFrom)} – ${formatFullDate(data.dateTo)} (${data.weeksCount} нед., норма: ${data.normTotal})</div>
+      <div><b>Период${labelCur}:</b> ${formatFullDate(data.dateFrom)} – ${formatFullDate(data.dateTo)} (${data.weeksCount} нед., норма: ${data.normTotal})</div>
       <div style="margin-top:4px;">🟢 Норма: <b>${greenCnt}</b> • 🟠 Недобор: <b>${orangeCnt}</b> • 🔴 Нарушение / 0: <b>${redCnt}</b></div>
     `;
     metaBox.classList.remove('hidden');
@@ -2352,7 +2735,7 @@
     copyBtn.classList.add('hidden');
 
     try {
-      const res = await apiCall({ action: 'getArchive', pin: currentPin, dateFrom, dateTo }, 3, 20000);
+      const res = await apiCall({ action: 'getArchive', pin: currentPin, dateFrom, dateTo }, 2, 15000, 'archive');
       if (!res.ok) {
         showToast(res.error || 'Ошибка загрузки архива', 'err');
         resBox.classList.add('hidden');
@@ -2438,12 +2821,13 @@
     }
   }
 
-  // --- ВЫПАДАЮЩИЙ СПИСОК ВОДИТЕЛЕЙ (ПОИСК + АЛФАВИТ + АВТОКЛАВИАТУРА + ДОБАВЛЕНИЕ ЧЕРЕЗ '/') ---
+  // --- ВЫПАДАЮЩИЙ СПИСОК ВОДИТЕЛЕЙ (ВПИСАТЬ / ПОДМЕНА / ЗАМЕНА В 1 КЛИК) ---
   function openDriverPicker(valueInputId, triggerBtnId) {
     pickerMode = 'slot';
     pickerTargetValueId = valueInputId;
     pickerTargetTriggerId = triggerBtnId;
-    pickerAppendBookingId = null;
+    pickerActionBookingId = null;
+    pickerActionOldName = '';
 
     const noteEl = document.getElementById('pickerTitleNote');
     noteEl.textContent = '';
@@ -2458,12 +2842,31 @@
 
   function openAppendDriverPicker(btnEl) {
     pickerMode = 'append';
-    pickerAppendBookingId = btnEl.dataset.id;
+    pickerActionBookingId = btnEl.dataset.id;
+    pickerActionOldName = btnEl.dataset.current;
     pickerTargetValueId = null;
     pickerTargetTriggerId = null;
 
     const noteEl = document.getElementById('pickerTitleNote');
-    noteEl.textContent = `Добавить на подмену к: ${btnEl.dataset.current}`;
+    noteEl.textContent = `Добавить на подмену к: ${pickerActionOldName}`;
+    noteEl.classList.remove('hidden');
+
+    const inp = document.getElementById('driverSearchInput');
+    inp.value = '';
+    renderDriverPickerList();
+    document.getElementById('driverPickerModal').classList.remove('hidden');
+    inp.focus();
+  }
+
+  function openReplaceDriverPicker(btnEl) {
+    pickerMode = 'replace';
+    pickerActionBookingId = btnEl.dataset.id;
+    pickerActionOldName = btnEl.dataset.current;
+    pickerTargetValueId = null;
+    pickerTargetTriggerId = null;
+
+    const noteEl = document.getElementById('pickerTitleNote');
+    noteEl.textContent = `⇄ Заменить водителя: ${pickerActionOldName}`;
     noteEl.classList.remove('hidden');
 
     const inp = document.getElementById('driverSearchInput');
@@ -2505,10 +2908,23 @@
     const name = btnEl.dataset.name;
     const role = btnEl.dataset.role;
 
-    if (pickerMode === 'append' && pickerAppendBookingId) {
-      const bId = pickerAppendBookingId;
+    if (pickerMode === 'append' && pickerActionBookingId) {
+      const bId = pickerActionBookingId;
       closeModal('driverPickerModal');
       adminAppendDriver(bId, name);
+      return;
+    }
+
+    if (pickerMode === 'replace' && pickerActionBookingId) {
+      const bId = pickerActionBookingId;
+      const oldName = pickerActionOldName;
+      closeModal('driverPickerModal');
+      if (oldName === name) {
+        showToast(`«${name}» уже указан в этой строке`, 'err');
+        return;
+      }
+      if (!confirm(`Заменить «${oldName}» на «${name}»?`)) return;
+      adminReplaceDriver(bId, name);
       return;
     }
 
@@ -2534,13 +2950,28 @@
   async function adminAppendDriver(bookingId, driverName) {
     showToast(`Добавляем ${driverName} через / ...`);
     try {
-      const res = await apiCall({ action: 'adminAppendDriver', pin: currentPin, bookingId, driverName }, 3, 25000);
+      const res = await apiCall({ action: 'adminAppendDriver', pin: currentPin, bookingId, driverName }, 2, 18000);
       if (!res.ok) {
         showToast(res.error || 'Ошибка добавления', 'err');
         return;
       }
       applyState(res, false);
       showToast(`${driverName} добавлен в строку`, 'ok');
+    } catch (e) {
+      if (!e.isCancelled) showToast(e.message, 'err');
+    }
+  }
+
+  async function adminReplaceDriver(bookingId, newDriverName) {
+    showToast(`Заменяем на ${newDriverName}...`);
+    try {
+      const res = await apiCall({ action: 'adminReplaceDriver', pin: currentPin, bookingId, newDriverName }, 2, 18000);
+      if (!res.ok) {
+        showToast(res.error || 'Ошибка замены', 'err');
+        return;
+      }
+      applyState(res, false);
+      showToast(`Заменено на ${newDriverName}`, 'ok');
     } catch (e) {
       if (!e.isCancelled) showToast(e.message, 'err');
     }
@@ -2553,8 +2984,13 @@
     }
     const weekDatesSet = (activeTab === 'cur' ? state.currentWeekDates : state.nextWeekDates).map(d => d.date);
     const userWeekBookings = state.bookings.filter(b => weekDatesSet.includes(b.date) && b.driverName === state.user.name);
-    const mainCount = userWeekBookings.filter(b => b.category === 'main').length;
-    const podhvatCount = userWeekBookings.filter(b => b.category === 'podhvat').length;
+    let mainCount = 0;
+    let podhvatCount = 0;
+    userWeekBookings.forEach(b => {
+      const cat = resolveBookingMeta(b).category;
+      if (cat === 'main') mainCount++;
+      else if (cat === 'podhvat') podhvatCount++;
+    });
 
     if (category === 'main' && mainCount >= state.rules.maxMain) {
       showToast(`На текущем этапе можно занять максимум ${state.rules.maxMain} осн. дежурств.`, 'err');
@@ -2572,7 +3008,7 @@
       closeModal('confirmModal');
       showToast('Записываем...');
       try {
-        const res = await apiCall({ action: 'book', pin: currentPin, date, limitId }, 3, 25000);
+        const res = await apiCall({ action: 'book', pin: currentPin, date, limitId }, 2, 18000);
         if (!res.ok) {
           showToast(res.error || 'Не удалось записаться', 'err');
           refreshState(false);
@@ -2603,7 +3039,7 @@
       b.date === date && b.limitId === limitId && !b.isPriority && bookingHasDriver(b, driverName)
     );
     if (alreadyInThisSlot) {
-      const lim = state.limits.find(l => l.id === limitId);
+      const lim = limitsById[limitId];
       const shiftName = lim ? lim.name : 'эту смену';
       if (!confirm(`⚠️ Водитель «${driverName}» уже есть в списке «${shiftName}».\n\nВы уверены, что хотите внести его повторно?`)) {
         return;
@@ -2612,7 +3048,7 @@
 
     showToast('Записываем водителя...');
     try {
-      const res = await apiCall({ action: 'adminAssign', pin: currentPin, date, limitId, driverName }, 3, 25000);
+      const res = await apiCall({ action: 'adminAssign', pin: currentPin, date, limitId, driverName }, 2, 18000);
       if (!res.ok) {
         showToast(res.error || 'Ошибка', 'err');
         return;
@@ -2628,12 +3064,12 @@
     if (!confirm(`Снять «${driverName}» со смены?`)) return;
     showToast('Удаляем...');
     try {
-      const res = await apiCall({ action: 'adminDeleteBooking', pin: currentPin, bookingId }, 3, 20000);
+      const res = await apiCall({ action: 'adminDeleteBooking', pin: currentPin, bookingId }, 2, 18000);
       if (!res.ok) {
         showToast(res.error || 'Ошибка', 'err');
         return;
       }
-      await refreshState(false);
+      applyState(res, false);
       showToast('Запись удалена', 'ok');
     } catch (e) {
       if (!e.isCancelled) showToast(e.message, 'err');
@@ -2646,7 +3082,7 @@
 
     showToast('Удаляем все записи за день...');
     try {
-      const res = await apiCall({ action: 'adminClearDay', pin: currentPin, date }, 3, 25000);
+      const res = await apiCall({ action: 'adminClearDay', pin: currentPin, date }, 2, 18000);
       if (!res.ok) {
         showToast(res.error || 'Ошибка очистки дня', 'err');
         return;
@@ -2662,7 +3098,7 @@
     if (!confirm(`Вернуть все удалённые записи за ${dayTitle}?`)) return;
     showToast('Восстанавливаем записи...');
     try {
-      const res = await apiCall({ action: 'adminRestoreDay', pin: currentPin, date }, 3, 25000);
+      const res = await apiCall({ action: 'adminRestoreDay', pin: currentPin, date }, 2, 18000);
       if (!res.ok) {
         showToast(res.error || 'Не удалось восстановить записи', 'err');
         refreshState(false);
@@ -2701,7 +3137,8 @@
       if (custom.length > 0) {
         lines.push('Дополнительно:');
         custom.forEach((b, idx) => {
-          lines.push(`${idx + 1}. ${b.driverName} (${b.time})`);
+          const meta = resolveBookingMeta(b);
+          lines.push(`${idx + 1}. ${b.driverName} (${meta.time})`);
         });
       }
       lines.push('');
@@ -2763,7 +3200,7 @@
     btn.disabled = true;
     showToast('Сохраняем код разблокировки...');
     try {
-      const res = await apiCall({ action: 'managerSaveUnlockCode', pin: currentPin, code: newCode }, 3, 20000);
+      const res = await apiCall({ action: 'managerSaveUnlockCode', pin: currentPin, code: newCode }, 2, 18000);
       if (!res.ok) {
         showToast(res.error || 'Ошибка сохранения кода', 'err');
         return;
@@ -2830,15 +3267,23 @@
       const noteLabel = nCnt > 0 ? `✎ ${nCnt}` : '✎';
       const noteCls = nCnt > 0 ? 'btn-note-has' : 'btn-outline';
 
+      // Левый двухэтажный блок для Разработчика/Супера: сверху 👁 (история смен), снизу Заблок
+      const leftStackHtml = isManager ? `
+        <div class="admin-left-stack">
+          <button type="button" class="btn btn-outline btn-xs" data-name="${esc(u.name)}" title="Просмотреть все записи водителя" onclick="openDriverHistoryModal(this)">👁</button>
+          ${canBlock ? `<button type="button" class="btn btn-xs ${u.blocked ? 'btn-success' : 'btn-danger'}" data-name="${esc(u.name)}" data-blocked="${u.blocked ? '1' : '0'}" onclick="toggleBlockUser(this.dataset.name, this.dataset.blocked === '1')">${u.blocked ? 'Разблок' : 'Заблок'}</button>` : ''}
+        </div>
+      ` : '';
+
       const topButtons = `
         <button type="button" class="btn btn-xs ${noteCls}" data-name="${esc(u.name)}" title="Комментарии по водителю" onclick="openNotesModal(this)">${noteLabel}</button>
-        ${canToggleAdmin ? `<button class="btn btn-xs btn-star ${u.role === 'admin' ? 'btn-prio' : 'btn-outline'}" title="${u.role === 'admin' ? 'Снять статус Админа' : 'Назначить Админом'}" onclick="toggleAdminRole('${esc(u.name)}')">${u.role === 'admin' ? '★' : '☆'}</button>` : ''}
+        ${canToggleAdmin ? `<button type="button" class="btn btn-xs btn-star ${u.role === 'admin' ? 'btn-prio' : 'btn-outline'}" data-name="${esc(u.name)}" title="${u.role === 'admin' ? 'Снять статус Админа' : 'Назначить Админом'}" onclick="toggleAdminRole(this.dataset.name)">${u.role === 'admin' ? '★' : '☆'}</button>` : ''}
       `;
 
       const bottomButtons = isDev ? `
         <div class="admin-actions-line">
-          <button class="btn btn-outline btn-xs" onclick="fillUserForm('${esc(u.pin)}')">Изм.</button>
-          ${u.pin !== currentPin ? `<button class="btn btn-danger btn-xs" onclick="deleteUser('${esc(u.pin)}', '${esc(u.name)}')">✕</button>` : ''}
+          <button type="button" class="btn btn-outline btn-xs" onclick="fillUserForm('${esc(u.pin)}')">Изм.</button>
+          ${u.pin !== currentPin ? `<button type="button" class="btn btn-danger btn-xs" data-pin="${esc(u.pin)}" data-name="${esc(u.name)}" onclick="deleteUser(this.dataset.pin, this.dataset.name)">✕</button>` : ''}
         </div>
       ` : '';
 
@@ -2858,7 +3303,7 @@
       html += `<div class="admin-user-entry">
         <div class="admin-user-top">
           <div class="admin-user-left">
-            ${canBlock ? `<button class="btn btn-xs ${u.blocked ? 'btn-success' : 'btn-danger'}" style="flex-shrink:0;" onclick="toggleBlockUser('${esc(u.name)}', ${u.blocked ? 'true' : 'false'})">${u.blocked ? 'Разблок' : 'Заблок'}</button>` : ''}
+            ${leftStackHtml}
             <div class="admin-user-meta">
               <div style="font-weight:700;">
                 <span class="user-num">${u._num}.</span>${esc(u.name)}
@@ -2887,7 +3332,7 @@
 
     showToast(currentlyBlocked ? 'Разблокируем...' : 'Блокируем...');
     try {
-      const res = await apiCall({ action: 'managerToggleBlock', pin: currentPin, targetName }, 3, 20000);
+      const res = await apiCall({ action: 'managerToggleBlock', pin: currentPin, targetName }, 2, 18000);
       if (!res.ok) {
         showToast(res.error || 'Ошибка', 'err');
         return;
@@ -2902,12 +3347,12 @@
   async function toggleAdminRole(targetName) {
     showToast('Обновляем роль...');
     try {
-      const res = await apiCall({ action: 'managerToggleAdmin', pin: currentPin, targetName }, 3, 20000);
+      const res = await apiCall({ action: 'managerToggleAdmin', pin: currentPin, targetName }, 2, 18000);
       if (!res.ok) {
         showToast(res.error || 'Ошибка', 'err');
         return;
       }
-      await refreshState(false);
+      applyState(res, false);
       showToast('Роль обновлена', 'ok');
     } catch (e) {
       if (!e.isCancelled) showToast(e.message, 'err');
@@ -2947,13 +3392,18 @@
     }
     showToast('Сохраняем...');
     try {
-      const res = await apiCall({ action: 'devSaveUser', pin: currentPin, oldPin, newPin, name, role, blocked }, 3, 20000);
+      const res = await apiCall({ action: 'devSaveUser', pin: currentPin, oldPin, newPin, name, role, blocked }, 2, 18000);
       if (!res.ok) {
         showToast(res.error || 'Ошибка', 'err');
         return;
       }
+      if (oldPin && oldPin === currentPin && newPin !== currentPin) {
+        localStorage.removeItem('dezhurka_cache_' + currentPin);
+        currentPin = newPin;
+        localStorage.setItem('dezhurka_pin', newPin);
+      }
       resetUserForm();
-      await refreshState(false);
+      applyState(res, false);
       showToast('Пользователь сохранён!', 'ok');
     } catch (e) {
       if (!e.isCancelled) showToast(e.message, 'err');
@@ -2962,12 +3412,15 @@
 
   async function deleteUser(oldPin, name) {
     if (!confirm(`Удалить пользователя ${name}?`)) return;
+    showToast('Удаляем...');
     try {
-      const res = await apiCall({ action: 'devDeleteUser', pin: currentPin, oldPin }, 3, 20000);
-      if (res.ok) {
-        await refreshState(false);
-        showToast('Удалено', 'ok');
+      const res = await apiCall({ action: 'devDeleteUser', pin: currentPin, oldPin }, 2, 18000);
+      if (!res.ok) {
+        showToast(res.error || 'Ошибка удаления', 'err');
+        return;
       }
+      applyState(res, false);
+      showToast('Удалено', 'ok');
     } catch (e) {
       if (!e.isCancelled) showToast(e.message, 'err');
     }
@@ -3029,13 +3482,15 @@
     }
     showToast('Сохраняем смену...');
     try {
-      const res = await apiCall({ action: 'adminSaveLimit', pin: currentPin, id, dayOfWeek, category, name, time, capacity }, 3, 20000);
-      if (res.ok) {
-        document.getElementById('filterLimitDay').value = String(dayOfWeek);
-        resetLimitForm();
-        await refreshState(false);
-        showToast('Смена сохранена!', 'ok');
+      const res = await apiCall({ action: 'adminSaveLimit', pin: currentPin, id, dayOfWeek, category, name, time, capacity }, 2, 18000);
+      if (!res.ok) {
+        showToast(res.error || 'Ошибка сохранения', 'err');
+        return;
       }
+      document.getElementById('filterLimitDay').value = String(dayOfWeek);
+      resetLimitForm();
+      applyState(res, false);
+      showToast('Смена сохранена!', 'ok');
     } catch (e) {
       if (!e.isCancelled) showToast(e.message, 'err');
     }
@@ -3043,12 +3498,15 @@
 
   async function deleteLimit(limitId) {
     if (!confirm('Удалить эту смену из шаблона недели?')) return;
+    showToast('Удаляем смену...');
     try {
-      const res = await apiCall({ action: 'adminDeleteLimit', pin: currentPin, limitId }, 3, 20000);
-      if (res.ok) {
-        await refreshState(false);
-        showToast('Смена удалена', 'ok');
+      const res = await apiCall({ action: 'adminDeleteLimit', pin: currentPin, limitId }, 2, 18000);
+      if (!res.ok) {
+        showToast(res.error || 'Ошибка удаления', 'err');
+        return;
       }
+      applyState(res, false);
+      showToast('Смена удалена', 'ok');
     } catch (e) {
       if (!e.isCancelled) showToast(e.message, 'err');
     }
@@ -3077,12 +3535,12 @@
     };
     showToast('Сохраняем настройки...');
     try {
-      const res = await apiCall({ action: 'devSaveSettings', pin: currentPin, settings }, 3, 20000);
+      const res = await apiCall({ action: 'devSaveSettings', pin: currentPin, settings }, 2, 18000);
       if (!res.ok) {
         showToast(res.error || 'Ошибка сохранения настроек', 'err');
         return;
       }
-      await refreshState(false);
+      applyState(res, false);
       showToast('Настройки применены!', 'ok');
     } catch (e) {
       if (!e.isCancelled) showToast(e.message, 'err');
